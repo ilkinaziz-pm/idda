@@ -1677,10 +1677,15 @@ body.td-dragging,body.td-dragging *{user-select:none;-webkit-user-select:none;cu
 :root{--z:1}
 html[data-size="m"]{--z:.9}
 html[data-size="s"]{--z:.82}
-html[data-size="m"] body,html[data-size="s"] body{zoom:var(--z)}
+html[data-size="xs"]{--z:.75}
+html[data-size="xxs"]{--z:.7}
+html[data-size="m"] body,html[data-size="s"] body,html[data-size="xs"] body,html[data-size="xxs"] body{zoom:var(--z)}
+/* a smaller scale also widens the content, so the extra room is used instead of left empty */
+html[data-size] .col{max-width:calc(780px / var(--z))}
+html[data-size] .col--wide{max-width:calc(1060px / var(--z))}
 @media (min-width:900px){
-  html[data-size="m"] .frame,html[data-size="s"] .frame{min-height:calc(100vh / var(--z) - var(--bar))}
-  html[data-size="m"] .side,html[data-size="s"] .side{height:calc(100vh / var(--z) - var(--bar))}
+  html[data-size] .frame{min-height:calc(100vh / var(--z) - var(--bar))}
+  html[data-size] .side{height:calc(100vh / var(--z) - var(--bar))}
 }
 .sizebtn span{font:700 15px/1 var(--font-display);letter-spacing:-.02em}
 .sizebtn small{font-size:11px}
@@ -1700,6 +1705,15 @@ html.rail-min .side__tog .ic{transform:scaleX(-1)}
 @media (min-width:641px){.tdl--home .td__row{grid-template-columns:auto auto minmax(0,1fr) auto auto}}
 @media (max-width:640px){.tdl--home .td__row{grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"chk t t" ". st due"}}
 
+/* the text size menu under «Aa» */
+.sizepop{position:fixed;z-index:90;min-width:220px;padding:8px;border-radius:16px;background:var(--surface);box-shadow:var(--shadow);border:1px solid var(--line)}
+.sizepop__h{font:600 11.5px/1 var(--font-body);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:6px 8px 8px}
+.sizepop button{display:grid;grid-template-columns:34px 1fr auto;align-items:center;gap:8px;width:100%;padding:8px;border-radius:10px;text-align:left;font-size:14px}
+.sizepop button:hover{background:var(--bg-2)}
+.sizepop button[aria-checked="true"]{background:var(--accent-soft);color:var(--accent-ink);font-weight:700}
+.sizepop__a{font-family:var(--font-display);font-weight:700;text-align:center}
+.sizepop em{font-style:normal;font-size:12px;color:var(--muted)}
+
 </style>
 <header class="bar">
   <a class="brand" href="#home" aria-label="İRİA Bələdçisi, ana səhifə">
@@ -1718,7 +1732,7 @@ html.rail-min .side__tog .ic{transform:scaleX(-1)}
   <button type="button" class="iconbtn" id="search-x" aria-label="Axtarışı bağla">
     <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
   </button>
-  <button type="button" class="iconbtn sizebtn" id="size-btn" aria-label="Yazı ölçüsü" title="Yazı ölçüsü: böyük · orta · kiçik"><span aria-hidden="true">A<small>a</small></span></button>
+  <button type="button" class="iconbtn sizebtn" id="size-btn" aria-label="Yazı ölçüsü" title="Yazı ölçüsü" aria-haspopup="menu"><span aria-hidden="true">A<small>a</small></span></button>
   <button type="button" class="iconbtn langbtn" id="lang-btn" aria-label="Dil: English">EN</button>
   <button type="button" class="iconbtn" id="theme-btn" aria-label="Açıq və tünd mövzu arasında keç">
     <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M19 5l-1.5 1.5M6.5 17.5 5 19"/></svg>
@@ -1852,7 +1866,7 @@ html.rail-min .side__tog .ic{transform:scaleX(-1)}
   }
 
   /* ── text size and the side rail: per device, set before the first paint ── */
-  var SIZES = [['l', 'Böyük', 'Large'], ['m', 'Orta', 'Medium'], ['s', 'Kiçik', 'Small']];
+  var SIZES = [['l', 'Böyük', 'Large', 100], ['m', 'Orta', 'Medium', 90], ['s', 'Kiçik', 'Small', 82], ['xs', 'Çox kiçik', 'Extra small', 75], ['xxs', 'Ən kiçik', 'Smallest', 70]];
   function applyLook() {
     var sz = store.get('ui:size', 'm'); if (!SIZES.some(function (x) { return x[0] === sz; })) sz = 'm';
     document.documentElement.setAttribute('data-size', sz);
@@ -5195,10 +5209,17 @@ html.rail-min .side__tog .ic{transform:scaleX(-1)}
     if (t.closest('#lang-btn')) { try { localStorage.setItem('iria:lang', JSON.stringify(EN ? 'az' : 'en')); } catch (e3) { /* private */ } setLang(!EN); return; }
     if (t.closest('#mode-btn')) { simple = !simple; try { localStorage.setItem('iria:simple', JSON.stringify(simple)); } catch (e2) { /* private */ } document.documentElement.classList.toggle('simple', simple); paint({ keepScroll: true }); return; }
     if (t.closest('#rail-tog')) { store.set('ui:rail', !document.documentElement.classList.contains('rail-min')); applyLook(); paintRail(); return; }
+    var sz = t.closest('[data-size-pick]');
+    if (sz) { store.set('ui:size', sz.dataset.sizePick); applyLook(); var pk = document.getElementById('size-pop'); if (pk) pk.remove(); return; }
     if (t.closest('#size-btn')) {
-      var cur = document.documentElement.getAttribute('data-size') || 'm', i = SIZES.map(function (x) { return x[0]; }).indexOf(cur), nx = SIZES[(i + 1) % SIZES.length];
-      store.set('ui:size', nx[0]); applyLook(); toast(T('Yazı ölçüsü: ', 'Text size: ') + T(nx[1], nx[2])); return;
+      var old = document.getElementById('size-pop'); if (old) { old.remove(); return; }
+      var cur = document.documentElement.getAttribute('data-size') || 'm', btn = document.getElementById('size-btn'), r = btn.getBoundingClientRect(), z = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--z')) || 1;
+      var pop = document.createElement('div'); pop.id = 'size-pop'; pop.className = 'sizepop'; pop.setAttribute('role', 'menu');
+      pop.style.top = ((r.bottom + 6) / z) + 'px'; pop.style.right = ((document.documentElement.clientWidth - r.right) / z) + 'px';
+      pop.innerHTML = '<div class="sizepop__h">' + T('Yazı ölçüsü', 'Text size') + '</div>' + SIZES.map(function (x) { return '<button type="button" role="menuitemradio" aria-checked="' + (x[0] === cur) + '" data-size-pick="' + x[0] + '"><span class="sizepop__a" style="font-size:' + Math.round(x[3] * 0.16) + 'px">Aa</span><span>' + esc(T(x[1], x[2])) + '</span><em>' + x[3] + '%</em></button>'; }).join('');
+      document.body.appendChild(pop); return;
     }
+    if (!t.closest('#size-pop')) { var op = document.getElementById('size-pop'); if (op) op.remove(); }
     if (t.closest('#theme-btn')) {
       var dark = document.documentElement.getAttribute('data-theme') === 'dark' ||
         (!document.documentElement.hasAttribute('data-theme') && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
