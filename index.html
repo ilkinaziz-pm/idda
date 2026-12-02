@@ -4759,19 +4759,21 @@ html.rail-min .side__tog .ic{transform:scaleX(-1)}
     var M = EN ? ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'] : ['yan', 'fev', 'mar', 'apr', 'may', 'iyn', 'iyl', 'avq', 'sen', 'okt', 'noy', 'dek'];
     return (+m[3]) + ' ' + M[+m[2] - 1] + (m[1] !== today().slice(0, 4) ? ' ' + m[1] : '');
   }
+  function tdNowHM() { var n = new Date(); return ('0' + n.getHours()).slice(-2) + ':' + ('0' + n.getMinutes()).slice(-2); }
+  function tdLate(it) { var t = today(); return !!it.due && (it.due < t || (it.due === t && !!it.tm && it.tm < tdNowHM())); }   // a time that has passed today counts as late
   function tdDueTxt(it) {
     if (!it.due) return '';
-    var n = Math.round((new Date(it.due + 'T00:00:00') - new Date(today() + 'T00:00:00')) / 864e5);
-    if (!tdLive(it)) return tdShort(it.due);
+    var n = Math.round((new Date(it.due + 'T00:00:00') - new Date(today() + 'T00:00:00')) / 864e5), tm = it.tm ? ' ' + it.tm : '';
+    if (!tdLive(it)) return tdShort(it.due) + tm;
     if (n < 0) return T(-n + ' gün gecikir', -n + (n === -1 ? ' day late' : ' days late'));
-    if (n === 0) return T('bu gün', 'today');
-    if (n === 1) return T('sabah', 'tomorrow');
-    return tdShort(it.due);
+    if (n === 0) return it.tm && tdLate(it) ? T('bu gün ' + it.tm + ' keçib', 'today ' + it.tm + ' passed') : T('bu gün', 'today') + tm;
+    if (n === 1) return T('sabah', 'tomorrow') + tm;
+    return tdShort(it.due) + tm;
   }
   function tdBucket(it) {
     var t = today();
     if (!it.due) return 'none';
-    if (it.due < t) return 'late';
+    if (tdLate(it)) return 'late';
     if (it.due === t) return 'today';
     if (it.due <= tdWeekEnd()) return 'week';
     return 'later';
@@ -4783,7 +4785,8 @@ html.rail-min .side__tog .ic{transform:scaleX(-1)}
     if (ao && bo && a.ord !== b.ord) return a.ord - b.ord;
     if (ao !== bo) return ao ? -1 : 1;
     var pr = { h: 0, m: 1, l: 2 };
-    return ((a.due || '9999') < (b.due || '9999') ? -1 : (a.due || '9999') > (b.due || '9999') ? 1 : 0) || ((pr[a.pri] == null ? 1 : pr[a.pri]) - (pr[b.pri] == null ? 1 : pr[b.pri])) || ((+a.no || 0) - (+b.no || 0));
+    var ad = (a.due || '9999') + ' ' + (a.tm || '99:99'), bd = (b.due || '9999') + ' ' + (b.tm || '99:99');
+    return (ad < bd ? -1 : ad > bd ? 1 : 0) || ((pr[a.pri] == null ? 1 : pr[a.pri]) - (pr[b.pri] == null ? 1 : pr[b.pri])) || ((+a.no || 0) - (+b.no || 0));
   }
   function tdStats(items) {
     var t = today(), we = tdWeekEnd(), wkStart = tdAdd(t, -((new Date(t + 'T00:00:00').getDay() + 6) % 7));
@@ -4794,7 +4797,7 @@ html.rail-min .side__tog .ic{transform:scaleX(-1)}
       if (x.st === 'canceled') return;
       if (tdHold(x)) { s.wait++; if ((x.fu && x.fu <= t) || (x.due && x.due < t)) s.waitDue++; return; }
       s.open++;
-      if (x.due && x.due < t) s.late++; else if (x.due === t) s.today++; else if (x.due && x.due <= we) s.week++;
+      if (tdLate(x)) s.late++; else if (x.due === t) s.today++; else if (x.due && x.due <= we) s.week++;
     });
     return s;
   }
@@ -4806,6 +4809,7 @@ html.rail-min .side__tog .ic{transform:scaleX(-1)}
     if ((m = /(?:^|\s)@([^\s#@!]+)/.exec(o.t))) { o.who = m[1].replace(/_/g, ' '); o.t = o.t.replace(m[0], ' '); }
     if ((m = /(?:^|\s)!(h|y|yüksək|yuksek|high|!|m|o|orta|l|a|aşağı|asagi|low)?(?=\s|$)/i.exec(o.t))) { var k = fold(m[1] || 'h'); o.pri = /^(h|y|yuksek|high|!)$/.test(k) ? 'h' : /^(l|a|asagi|low)$/.test(k) ? 'l' : 'm'; o.t = o.t.replace(m[0], ' '); }
     var low = fold(o.t);
+    if ((m = /(?:^|\s)(?:saat|at)?\s*([01]?\d|2[0-3])[:](\d{2})(?=\s|$)/i.exec(o.t)) || (m = /(?:^|\s)(?:saat|at)\s+([01]?\d|2[0-3])(?:[.:](\d{2}))?(?=\s|$)/i.exec(o.t))) { o.tm = ('0' + m[1]).slice(-2) + ':' + (m[2] || '00'); o.t = o.t.replace(m[0], ' '); low = fold(o.t); }
     if ((m = /(?:^|\s)(bu gun|today)(?=\s|$)/.exec(low))) { o.due = today(); o.t = o.t.slice(0, m.index) + o.t.slice(m.index + m[0].length); }
     else if ((m = /(?:^|\s)(sabah|tomorrow)(?=\s|$)/.exec(low))) { o.due = tdAdd(today(), 1); o.t = o.t.slice(0, m.index) + o.t.slice(m.index + m[0].length); }
     else if ((m = /(?:^|\s)(\d{1,2})[./](\d{1,2})(?:[./](20\d\d))?(?=\s|$)/.exec(o.t))) {
@@ -4818,7 +4822,8 @@ html.rail-min .side__tog .ic{transform:scaleX(-1)}
   }
   function tdCreate(o) {
     var items = tdAll();
-    var it = { id: tdId(), no: tdNextNo(items), t: o.t, st: o.st || (o.who && !tdMine({ who: o.who }) ? 'hold' : 'todo'), due: o.due || '', who: o.who || '', pri: o.pri || 'm', cat: o.cat || '', note: o.note || '', subs: o.subs || [], rep: o.rep || '', fu: o.fu || '', u: Date.now() };
+    var it = { id: tdId(), no: tdNextNo(items), t: o.t, st: o.st || (o.who && !tdMine({ who: o.who }) ? 'hold' : 'todo'), due: o.due || '', who: o.who || '', pri: o.pri || 'm', cat: o.cat || '', note: o.note || '', subs: o.subs || [], rep: o.rep || '', fu: o.fu || '', tm: o.tm || '', u: Date.now() };
+    if (it.tm && !it.due) it.due = today();
     var mo = items.reduce(function (m, x) { return x.ord != null ? Math.max(m, x.ord) : m; }, -1); if (mo >= 0) it.ord = mo + 10;   // with a hand-made order, a new task joins at the end
     items.push(it); tdSave(items); return it;
   }
@@ -4855,7 +4860,7 @@ html.rail-min .side__tog .ic{transform:scaleX(-1)}
     var dmy = function (iso) { return iso ? iso.split('-').reverse().join('.') : ''; };
     var rows = [TD_COLS.map(function (c) { return c[1]; })];
     tdAll().slice().sort(function (a, b) { return (+a.no || 0) - (+b.no || 0); }).forEach(function (x) {
-      rows.push([x.no, x.t, (TD_ST.filter(function (s) { return s[0] === x.st; })[0] || TD_ST[0])[1], dmy(x.due), x.who, (TD_PRI.filter(function (p) { return p[0] === x.pri; })[0] || TD_PRI[1])[2], x.cat, x.note,
+      rows.push([x.no, x.t, (TD_ST.filter(function (s) { return s[0] === x.st; })[0] || TD_ST[0])[1], dmy(x.due) + (x.due && x.tm ? ' ' + x.tm : ''), x.who, (TD_PRI.filter(function (p) { return p[0] === x.pri; })[0] || TD_PRI[1])[2], x.cat, x.note,
         (x.subs || []).map(function (s) { return (s.d ? '[x] ' : '[ ] ') + s.t; }).join('\n'), x.rep || '', dmy(x.fu)]);
     });
     return '﻿' + rows.map(function (r) { return r.map(q).join(';'); }).join('\r\n') + '\r\n';
@@ -4872,7 +4877,7 @@ html.rail-min .side__tog .ic{transform:scaleX(-1)}
       var it = items.filter(function (x) { return fold(x.t).trim() === fold(o.t).trim(); })[0] || (o.no ? items.filter(function (x) { return String(x.no) === o.no && fold(x.t).slice(0, 12) === fold(o.t).slice(0, 12); })[0] : null);
       var v = { t: o.t };
       if (o.st != null) v.st = tdStatusOf(o.st);
-      if (o.due != null) v.due = tdDateOf(o.due);
+      if (o.due != null) { var tmm = /\b([01]?\d|2[0-3]):(\d{2})\b/.exec(o.due); v.tm = tmm ? ('0' + tmm[1]).slice(-2) + ':' + tmm[2] : ''; v.due = tdDateOf(tmm ? o.due.replace(tmm[0], '').trim() : o.due); }
       if (o.who != null) v.who = o.who;
       if (o.pri) v.pri = tdPriOf(o.pri);
       if (o.cat != null) v.cat = o.cat;
@@ -4911,6 +4916,8 @@ html.rail-min .side__tog .ic{transform:scaleX(-1)}
     var sel = function (key, opts, val) { return '<select data-tdf="' + key + '" data-id="' + x.id + '">' + opts.map(function (o) { return '<option value="' + o[0] + '"' + (String(val || '') === o[0] ? ' selected' : '') + '>' + esc(T(o[1], o[2])) + '</option>'; }).join('') + '</select>'; };
     return '<div class="td__ed">' +
       '<label class="tdf tdf--wide"><span>' + T('İş', 'Task') + '</span><input type="text" data-tdf="t" data-id="' + x.id + '" value="' + esc(x.t) + '"></label>' +
+      '<label class="tdf"><span>' + T('Son tarix', 'Deadline') + '</span><input type="date" data-tdf="due" data-id="' + x.id + '" value="' + esc(x.due || '') + '"></label>' +
+      '<label class="tdf"><span>' + T('Saat', 'Time') + '</span><input type="time" data-tdf="tm" data-id="' + x.id + '" value="' + esc(x.tm || '') + '"></label>' +
       '<label class="tdf"><span>' + T('Prioritet', 'Priority') + '</span>' + sel('pri', TD_PRI.map(function (p) { return [p[0], p[1], p[2]]; }), x.pri || 'm') + '</label>' +
       '<label class="tdf"><span>' + T('Kateqoriya', 'Category') + '</span><input type="text" list="td-cats" data-tdf="cat" data-id="' + x.id + '" value="' + esc(x.cat || '') + '" placeholder="PMO, Jira…"></label>' +
       '<label class="tdf"><span>' + T('Məsul', 'Owner') + '</span><input type="text" list="td-people" data-tdf="who" data-id="' + x.id + '" value="' + esc(x.who || '') + '" placeholder="' + esc(tdMe() || T('Mən', 'Me')) + '"></label>' +
@@ -5127,7 +5134,7 @@ html.rail-min .side__tog .ic{transform:scaleX(-1)}
     if (t.dataset.tdst) { tdPatch(t.dataset.tdst, { st: t.value }); tdRepaint(); return; }
     if (t.dataset.tddue != null && t.dataset.tddue !== undefined && t.matches('input[data-tddue]')) { tdPatch(t.dataset.tddue, { due: t.value }); tdRepaint(); return; }
     if (t.dataset.tdsub) { var it = tdGet(t.dataset.tdsub); if (it) { var subs = (it.subs || []).slice(); subs[+t.dataset.i].d = t.checked; tdPatch(it.id, { subs: subs }); tdRepaint(); } return; }
-    if (t.dataset.tdf && (t.tagName === 'SELECT' || t.type === 'date')) { var p = {}; p[t.dataset.tdf] = t.value; tdPatch(t.dataset.id, p); tdRepaint(); return; }
+    if (t.dataset.tdf && (t.tagName === 'SELECT' || t.type === 'date' || t.type === 'time')) { var p = {}; p[t.dataset.tdf] = t.value; if (t.dataset.tdf === 'tm' && t.value && !(tdGet(t.dataset.id) || {}).due) p.due = today(); tdPatch(t.dataset.id, p); tdRepaint(); return; }
     if (t.dataset.tdf && (t.dataset.tdf === 'who' || t.dataset.tdf === 'cat')) {   // save first, then repaint: a choice from the list must not be lost
       clearTimeout(tdTimers[t.dataset.id + t.dataset.tdf]); var pc = {}; pc[t.dataset.tdf] = t.value.trim(); tdPatch(t.dataset.id, pc); tdRepaint(); return;
     }
@@ -5142,7 +5149,7 @@ html.rail-min .side__tog .ic{transform:scaleX(-1)}
   document.addEventListener('input', function (ev) {
     var t = ev.target; if (!(t instanceof Element)) return;
     if (t.id === 'td-q') { tdUi.q = t.value; clearTimeout(tdTimers.q); tdTimers.q = setTimeout(function () { var pos = t.selectionStart; paint({ keepScroll: true }); var n = document.getElementById('td-q'); if (n) { n.focus(); try { n.setSelectionRange(pos, pos); } catch (e) { /* search */ } } }, 160); return; }
-    if (t.dataset.tdf && t.tagName !== 'SELECT' && t.type !== 'date') {
+    if (t.dataset.tdf && t.tagName !== 'SELECT' && t.type !== 'date' && t.type !== 'time') {
       var id = t.dataset.id, f = t.dataset.tdf, v = t.value, k = id + f;
       clearTimeout(tdTimers[k]); tdTimers[k] = setTimeout(function () { var p = {}; p[f] = f === 't' ? v.trim() || (tdGet(id) || {}).t : v; tdPatch(id, p); }, 400);
     }
