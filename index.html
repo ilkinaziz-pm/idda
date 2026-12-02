@@ -1973,6 +1973,64 @@ html.rail-min .side__tog .ic{transform:scaleX(-1)}
   .tdrv__h .btn{margin-left:0}
   .tdrv__p em{white-space:normal}
 }
+/* ── the assistant ── */
+.aihome{margin-bottom:14px}
+.sec__h h2 .aibadge,.aibadge{color:#fff !important;font:700 11px/1 var(--font-body);letter-spacing:0;text-transform:none;background:var(--accent);color:var(--on-accent);padding:4px 8px;border-radius:99px;margin-left:6px}
+.side__badge--ai{background:var(--pro)}
+.aiform{display:flex;flex-direction:column;gap:8px}
+.aikinds{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.aikind{flex:none;display:inline-flex;align-items:center;gap:5px;height:30px;padding:0 11px;border-radius:99px;border:1px solid var(--line);background:var(--surface);color:var(--text-soft);font-size:12.5px;font-weight:600;cursor:pointer;white-space:nowrap}
+.aikind[aria-pressed="true"]{background:var(--text);color:var(--bg);border-color:var(--text)}
+.aibox{border:1.5px solid var(--line);border-radius:14px;background:var(--bg);overflow:hidden}
+.aibox:focus-within{border-color:var(--accent)}
+.aibox textarea{display:block;width:100%;border:0;background:transparent;padding:10px 12px;font:14px/1.45 var(--font-body);resize:vertical;outline:none;color:var(--text)}
+.aibox__a{display:flex;align-items:center;gap:8px;padding:6px 8px 8px 10px}
+.aibox__a .btn{margin-left:auto;height:34px}
+.aiattach{display:inline-flex;align-items:center;gap:6px;max-width:60%;font-size:12.5px;font-weight:600;color:var(--muted);cursor:pointer}
+.aiattach span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.aiattach:hover{color:var(--accent-ink)}
+.aiwarn{display:flex;align-items:center;gap:6px;margin:0;font-size:12.5px;color:var(--warn)}
+.aireqs{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
+.aireqs li{display:flex;align-items:flex-start;gap:8px;padding:8px 10px;border-radius:12px;background:var(--pro-bg);color:var(--pro);font-size:13px}
+.aireqs li.is-err{background:var(--warn-bg);color:var(--warn)}
+.aireqs__t{flex:1;min-width:0;color:var(--text)}
+.aireqs__t small{display:block;font-size:11.5px;color:var(--muted);margin-top:2px}
+.aicard{margin-top:10px;padding:12px 14px;border-radius:16px;background:var(--surface);border:1.5px solid color-mix(in srgb,var(--pro) 30%,transparent);box-shadow:var(--card)}
+.aihome .aicard{background:var(--bg)}
+.aicard.is-closed{border-color:var(--line);opacity:.8}
+.aicard__h{display:flex;align-items:center;gap:8px;color:var(--pro)}
+.aicard__h b{color:var(--text);font-size:14.5px}
+.aicard__h small{margin-left:auto;font-size:11.5px;color:var(--muted)}
+.aicard__st{font-size:11.5px;font-weight:700;padding:3px 8px;border-radius:99px}
+.aicard__st--ok{background:var(--ok-bg);color:var(--ok)}.aicard__st--no{background:var(--bg-2);color:var(--muted)}
+.aicard__why{margin:6px 0 0;font-size:13px;color:var(--text-soft)}
+.aicard__tk{display:flex;align-items:center;gap:5px;margin:6px 0 0;font-size:12.5px;font-weight:600;color:var(--muted)}
+.aicard__note{display:flex;align-items:center;gap:6px;margin:8px 0 0;font-size:12.5px;color:var(--ok)}
+.aicard__a{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.aicard__a .btn{height:36px;font-size:13.5px}
+.airows{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
+.airows li{display:flex;align-items:flex-start;gap:10px;padding:8px 10px;border-radius:12px;background:var(--surface);border:1px solid var(--line-2)}
+.aihome .airows li{background:var(--surface)}
+.airows li.is-gone{opacity:.5}
+.airows input[type="checkbox"]{width:18px;height:18px;margin-top:8px;accent-color:var(--accent);flex:none}
+.airows__b{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
+.airows__b b{font-size:14px}
+.airows__b small{font-size:12px;color:var(--muted)}
+.airows__b input[type="text"],.airows__m input,.airows__m select,.aidraft input,.aidraft textarea{width:100%;min-height:34px;border-radius:9px;border:1.5px solid var(--line);background:var(--bg);padding:5px 9px;font-size:14px;color:var(--text)}
+.airows__m{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.airows__m input[type="date"]{width:150px}.airows__m input[type="time"]{width:110px}.airows__m input[type="text"]{width:140px}.airows__m select{width:auto}
+.aidraft{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.aidraft label{display:flex;flex-direction:column;gap:4px}
+.aidraft span{font-size:11.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.aidraft textarea{line-height:1.5;resize:vertical}
+.aitext{margin-top:10px;white-space:pre-wrap;font-size:14px;line-height:1.55;color:var(--text);max-height:420px;overflow:auto}
+.aimore{display:inline-block;margin-top:10px;font-size:13px;font-weight:700;color:var(--accent-ink);text-decoration:none}
+.aiprops{margin-top:18px}
+.tdqd__b--ai{color:var(--pro);border-color:color-mix(in srgb,var(--pro) 35%,transparent)}
+@media (max-width:640px){
+  .airows__m input[type="date"],.airows__m input[type="time"],.airows__m input[type="text"]{width:calc(50% - 3px)}
+  .aicard__a .btn{flex:1 1 auto}
+}
 
 </style>
 <header class="bar">
@@ -2355,7 +2413,7 @@ html.rail-min .side__tog .ic{transform:scaleX(-1)}
     if (SYNTH[id]) return Object.assign({ id: id, blocks: [] }, SYNTH[id]);
     return null;
   }
-  var VIEWS = { home: 1, topics: 1, tasks: 1, acts: 1, plantable: 1, my: 1, charters: 1, files: 1, videos: 1, sync: 1, library: 1, learn: 1, area: 1 };
+  var VIEWS = { home: 1, topics: 1, tasks: 1, acts: 1, plantable: 1, my: 1, charters: 1, files: 1, videos: 1, sync: 1, library: 1, learn: 1, area: 1, asistent: 1 };
   function isCharter(id) { return /^c-./.test(id || '') && !!chGet(id.slice(2)); }
   function isMeasure(id) { return /^t-\d/.test(id || '') && !!areaItem(id.slice(2)); }
   function isWeek(id) { var m = /^h(\d+)$/.exec(id || ''); return m && +m[1] >= 1 && +m[1] <= NW ? +m[1] : 0; }
@@ -3111,7 +3169,7 @@ html.rail-min .side__tog .ic{transform:scaleX(-1)}
     var nx = W.reads.filter(function (id) { return !isRead(id); });
     var wkc = over ? '' : '<section class="sec lite"><div class="sec__h"><h2>' + ic('graduation-cap', 17) + (d < 1 ? T('Hazırlıq', 'Preparation') + ' · ' + T((1 - d) + ' gün qalıb', (1 - d) + ' days to go') : wLabel(n) + ' / ' + NW + ' · ' + T('gün ', 'day ') + d) + '</h2><a href="#h' + n + '">' + T('Həftəyə keç', 'Open the week') + ic('chevron-right', 14) + '</a></div>' +
       '<p class="lite__t">' + esc(W.title) + '</p>' + (nx.length ? '<div class="lite__chips">' + nx.slice(0, 3).map(function (id) { return '<a class="tchip" href="#' + id + '">' + ic(ticon(id), 14) + '<span>' + esc(tname(id)) + '</span></a>'; }).join('') + '</div>' : '<p class="lite__ok">' + ic('circle-check', 15) + T('Bu həftənin mövzuları oxunub.', 'This week’s topics are read.') + '</p>') + '</section>';
-    return '<div class="col col--wide home home--lite">' + head + add + '<div class="home2"><div class="home2__main">' + (typeof tdCalCard === 'function' ? tdCalCard() : '') + tasks + '</div><div class="home2__side">' + pfSnapshot() + dates + wkc + '</div></div>' + foot + '</div>';
+    return '<div class="col col--wide home home--lite">' + head + add + '<div class="home2"><div class="home2__main">' + aiHome() + (typeof tdCalCard === 'function' ? tdCalCard() : '') + tasks + '</div><div class="home2__side">' + pfSnapshot() + dates + wkc + '</div></div>' + foot + '</div>';
   }
   function pfSnapshot() {
     var items = areaItems(), late = 0, red = 0, nonext = 0;
@@ -5088,6 +5146,7 @@ html.rail-min .side__tog .ic{transform:scaleX(-1)}
       }).join('') + '</ul><form class="tdsubform" data-tdsubform="' + x.id + '" autocomplete="off"><input type="text" class="tdsubadd" data-tdsubadd="' + x.id + '" enterkeyhint="enter" placeholder="' + T('Alt addım yazın…', 'Type a subtask…') + '" aria-label="' + T('Yeni alt addım', 'New subtask') + '"><button type="submit" class="tdsubbtn" aria-label="' + T('Alt addımı əlavə et', 'Add subtask') + '">' + ic('plus', 18) + '</button></form></div>' +
       '<div class="td__eda"><div class="td__edx"><button type="button" class="tdqd__b" data-tdfocus="' + x.id + '">' + ic('timer', 14) + T('Fokus 25 dəq', 'Focus 25 min') + (+x.spent ? ' · ' + T('sərf: ', 'spent: ') + tdMinTxt(x.spent) : '') + '</button>' +
         (x.due ? '<a class="tdqd__b" href="' + esc(tdGcal(x)) + '" target="_blank" rel="noopener">' + ic('calendar-plus', 14) + 'Google ' + T('Təqvim', 'Calendar') + '</a><button type="button" class="tdqd__b" data-tdics="' + x.id + '">' + ic('calendar-plus', 14) + '.ics (Outlook)</button>' : '') +
+        '<button type="button" class="tdqd__b tdqd__b--ai" data-aitask="split" data-id="' + x.id + '">' + ic('sparkles', 14) + T('Asistent: alt addımlar təklif et', 'Assistant: suggest subtasks') + '</button>' + (tdHold(x) ? '<button type="button" class="tdqd__b tdqd__b--ai" data-aitask="mail" data-id="' + x.id + '">' + ic('sparkles', 14) + T('Asistent: xatırlatma məktubu', 'Assistant: reminder email') + '</button>' : '') +
         '<button type="button" class="tdqd__b" data-tdtplsave="' + x.id + '">' + ic('copy', 14) + T('Şablon kimi saxla', 'Save as a template') + '</button></div><button type="button" class="btn btn--ghost" data-tddel="' + x.id + '">' + ic('trash-2', 15) + T('Sil', 'Delete') + '</button><button type="button" class="btn" data-tdopen="' + x.id + '">' + T('Bağla', 'Close') + '</button></div>' +
       '<datalist id="td-cats">' + cats.map(function (c) { return '<option value="' + esc(c) + '">'; }).join('') + '</datalist><datalist id="td-people">' + people.map(function (c) { return '<option value="' + esc(c) + '">'; }).join('') + '</datalist>' +
       '</div>';
@@ -5666,7 +5725,7 @@ html.rail-min .side__tog .ic{transform:scaleX(-1)}
     }
     var nc = tdUi.nc;
     if (!nc) return wrap(T('İclas qeydindən işlər', 'Tasks from meeting notes'), '<p class="tdxs__p">' + T('Qeydi bura yapışdırın. Sistem «Action:», «Tapşırıq:», «Ad: iş», @ad, tarix olan və «[ ]» ilə başlayan sətirləri tapır. Hansıların əlavə olunacağını siz seçirsiniz.', 'Paste the notes here. Lines with “Action:”, “Name: task”, @name, a date or “[ ]” are found. You choose which ones to add.') + '</p>' +
-      '<textarea class="tdrep" id="td-notes" rows="12" placeholder="' + esc(T('Action items:\n- Nigar: büdcə cədvəlini yenilə 05.12\n- Rəhbərə status göndər sabah\n[ ] Riskləri yoxla', 'Action items:\n- Anna: update the budget table 05.12\n- Send the status tomorrow\n[ ] Check the risks')) + '">' + esc(tdUi.notesText || '') + '</textarea>' +
+      '<textarea class="tdrep" id="td-notes" rows="12" placeholder="' + esc(T('Action items:\n- Anna: büdcə cədvəlini yenilə 05.12\n- Rəhbərə status göndər sabah\n[ ] Riskləri yoxla', 'Action items:\n- Anna: update the budget table 05.12\n- Send the status tomorrow\n[ ] Check the risks')) + '">' + esc(tdUi.notesText || '') + '</textarea>' +
       '<div class="tdxs__a"><button type="button" class="btn btn--pri" data-tdncfind>' + ic('sparkles', 15) + T('Tapşırıqları tap', 'Find the tasks') + '</button></div>');
     var on = nc.filter(function (o) { return o.on; }).length;
     return wrap(T('İclas qeydindən işlər', 'Tasks from meeting notes'), (nc.length ? '<p class="tdxs__p">' + T('Lazım olanları işarələyin, adı düzəldə bilərsiniz. Başqasının işi «On Hold» statusuna düşür.', 'Tick what you need; you can edit the names. Someone else’s task goes to “Waiting”.') + '</p><ul class="tdnc">' + nc.map(function (o, i) {
@@ -5950,6 +6009,200 @@ html.rail-min .side__tog .ic{transform:scaleX(-1)}
   window.addEventListener('hashchange', function () { tdUi.selMode = false; tdUi.sel = {}; tdUi.report = false; tdUi.tpl = false; tdUi.notes = false; });
   window.__td = { imp: tdImport, exp: tdExport, quick: tdParseQuick, notes: tdParseNotes, paste: tdPasteLines, report: tdReport, ics: tdIcs, load: tdLoad, review: tdReviewSets };
 
+  /* ── the assistant ─────────────────────────────────────────────────────────────────────────
+     Requests are saved under «ai:req» in the synced data (the private «data» branch). A scheduled Claude task
+     reads them every hour on weekdays and answers with proposals under «ai:prop». Nothing changes by itself:
+     every proposal is edited here and then approved or rejected. A document is used only when the owner
+     attaches it to a request; it goes to «files/» on the same private branch. */
+  MERGE['ai:req'] = MERGE.todo2; MERGE['ai:prop'] = MERGE.todo2;   // item by item, like the task list
+  var aiUi = { kind: 'free', file: null, busy: false, showOld: false, draft: '' };
+  var AI_KINDS = [
+    ['free', 'sparkles', 'Sərbəst', 'Anything', '', 'Asistentdən nə istəyirsiniz? Məs. «Sabahkı görüş üçün 3 sual hazırla»', 'What do you need?'],
+    ['plan', 'zap', 'Günü planla', 'Plan my day', 'Bu günün planını təklif et: nəyə fokuslanım, nəyi sabaha keçirim.', '', ''],
+    ['task', 'list-todo', 'İş yaz', 'Write tasks', '', 'Adi dillə yazın: «Cümə maliyyədən büdcəni soruşmağı xatırlat, yüksək prioritet»', 'Plain words: “Remind me to ask Anna about the budget on Friday”'],
+    ['mail', 'notebook-pen', 'Məktub', 'Email', '', 'Kimə, nə haqqında? Məs. «Hüquq şöbəsinə müqavilə rəyini nəzakətlə xatırlat»', 'To whom, about what?'],
+    ['meet', 'users', 'Görüşə hazırla', 'Prepare a meeting', '', 'Hansı görüş? Məs. «Sabah 14:00 Steering Committee»', 'Which meeting?'],
+    ['report', 'file-text', 'Hesabat', 'Report', 'Bu həftənin status hesabatını rəhbər üçün yaz.', '', ''],
+    ['review', 'check-check', 'Həftəlik baxış', 'Weekly review', 'Həftəlik baxış üçün hər iş üzrə təklif ver: saxla, keçir, ləğv et.', '', ''],
+    ['portfolio', 'folder-kanban', 'Portfel', 'Portfolio', 'Portfelin riskli yerlərini və qərar gözləyən məsələləri göstər.', '', ''],
+    ['ask', 'circle-help', 'Sual', 'Question', '', 'Sualınız: Fəaliyyət Planı, aktlar, işləriniz… Məs. «8.2.10-un son müddəti nədir?»', 'Your question']
+  ];
+  function aiList(k) { var d = store.get(k, null); return d && Array.isArray(d.items) ? d.items : []; }
+  function aiSave(k, items, del) { var d = store.get(k, null) || {}; store.set(k, { items: items, del: del || d.del || {} }); }
+  function aiReqs() { return aiList('ai:req'); }
+  function aiProps() { return aiList('ai:prop'); }
+  function aiProp(id) { return aiProps().filter(function (x) { return x.id === id; })[0] || null; }
+  function aiPatch(id, p) { var L = aiProps(); L.forEach(function (x) { if (x.id === id) { Object.keys(p).forEach(function (k) { x[k] = p[k]; }); x.u = Date.now(); } }); aiSave('ai:prop', L); }
+  function aiNewN() { return aiProps().filter(function (x) { return x.st === 'new'; }).length; }
+  function aiKind(k) { return AI_KINDS.filter(function (x) { return x[0] === k; })[0] || AI_KINDS[0]; }
+  function aiId(p) { return p + Date.now().toString(36) + Math.random().toString(36).slice(2, 5); }
+  function aiSend(kind, text, task, file, id) {
+    var L = aiReqs(), r = { id: id || aiId('r'), at: Date.now(), k: kind, text: String(text || '').slice(0, 4000), st: 'new', u: Date.now() };
+    if (task) r.task = task; if (file) r.file = file;
+    L.push(r); aiSave('ai:req', L); return r;
+  }
+  function aiWhen(ms) { var d = new Date(ms), t = ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2), iso = d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); return iso === today() ? t : tdShort(iso) + ' ' + t; }
+  function aiUpload(file, reqId) {   // a document for one request → files/ on the private data branch
+    var c = ghCfg(); if (!c) return Promise.reject(new Error('nosync'));
+    if (file.size > 8 * 1024 * 1024) return Promise.reject(new Error('big'));
+    var safe = fold(file.name).replace(/[^a-z0-9.\-]+/g, '-').replace(/-+/g, '-').replace(/^-|-$/g, '').slice(-60) || 'file', path = 'files/' + reqId + '-' + safe;
+    return file.arrayBuffer().then(function (buf) {
+      var b = new Uint8Array(buf), s = ''; for (var i = 0; i < b.length; i += 0x8000) s += String.fromCharCode.apply(null, b.subarray(i, i + 0x8000));
+      return fetch('https://api.github.com/repos/' + c.repo + '/contents/' + path, { method: 'PUT', headers: ghHead(c, true), body: JSON.stringify({ message: 'assistant file', content: btoa(s), branch: c.branch }) });
+    }).then(function (r) { if (!r.ok) throw ghErr(r, 'file'); return { name: file.name, path: path, size: file.size }; });
+  }
+
+  /* ── views ── */
+  function aiForm(compact) {
+    var k = aiKind(aiUi.kind);
+    return '<form class="aiform" id="ai-form" autocomplete="off"><div class="aikinds" role="group" aria-label="' + T('Nə lazımdır', 'What you need') + '">' + AI_KINDS.map(function (x) { return '<button type="button" class="aikind" data-aikind="' + x[0] + '" aria-pressed="' + (x[0] === k[0]) + '">' + ic(x[1], 14) + esc(T(x[2], x[3])) + '</button>'; }).join('') + '</div>' +
+      '<div class="aibox"><textarea id="ai-text" rows="' + (compact ? 2 : 3) + '" placeholder="' + esc(T(k[5] || 'Əlavə izah (istəyə bağlı)…', k[6] || 'Anything to add (optional)…')) + '" aria-label="' + T('Asistentə yazın', 'Write to the assistant') + '">' + esc(aiUi.draft || '') + '</textarea>' +
+      '<div class="aibox__a"><label class="aiattach" title="' + esc(T('Sənəd əlavə edin: asistent yalnız bu sorğu üçün oxuyacaq (PDF, Word, Excel, PowerPoint, mətn; 8 MB-a qədər)', 'Attach a document: used only for this request (PDF, Word, Excel, PowerPoint, text; up to 8 MB)')) + '">' + ic('upload', 15) + '<span>' + (aiUi.file ? esc(aiUi.file.name) : T('Sənəd əlavə et', 'Attach a document')) + '</span><input type="file" id="ai-file" hidden accept=".pdf,.docx,.doc,.xlsx,.xls,.csv,.pptx,.txt,.md,.png,.jpg,.jpeg"></label>' +
+      (aiUi.file ? '<button type="button" class="tdx" data-aifilex aria-label="' + T('Sənədi çıxar', 'Remove the document') + '">' + ic('x', 14) + '</button>' : '') +
+      '<button type="submit" class="btn btn--pri"' + (aiUi.busy ? ' disabled' : '') + '>' + ic('sparkles', 15) + (aiUi.busy ? T('Göndərilir…', 'Sending…') : T('Göndər', 'Send')) + '</button></div></div>' +
+      (ghCfg() ? '' : '<p class="aiwarn">' + ic('cloud-off', 14) + T('Asistent GitHub sinxronu ilə işləyir. Əvvəl <a href="#sync">Sinxron</a> səhifəsində qoşun.', 'The assistant works through GitHub sync. Connect it on the <a href="#sync">Sync</a> page first.') + '</p>') + '</form>';
+  }
+  function aiPending() {
+    var L = aiReqs().filter(function (r) { return r.st === 'new' || r.st === 'err'; }).sort(function (a, b) { return b.at - a.at; });
+    if (!L.length) return '';
+    return '<ul class="aireqs">' + L.map(function (r) {
+      var k = aiKind(r.k), tk = r.task && tdGet(r.task);
+      return '<li class="' + (r.st === 'err' ? 'is-err' : '') + '">' + ic(r.st === 'err' ? 'triangle-alert' : 'clock', 14) + '<span class="aireqs__t"><b>' + esc(T(k[2], k[3])) + '</b>' + (r.text ? ' · ' + esc(r.text.length > 90 ? r.text.slice(0, 89) + '…' : r.text) : '') + (tk ? ' · «' + esc(tk.t) + '»' : '') + (r.file ? ' · 📎 ' + esc(r.file.name) : '') +
+        '<small>' + (r.st === 'err' ? esc(r.note || T('Asistent bunu edə bilmədi.', 'The assistant could not do this.')) : T('göndərildi ', 'sent ') + aiWhen(r.at) + ' · ' + T('asistent iş saatlarında hər saat baxır', 'checked every hour in work hours')) + '</small></span>' +
+        '<button type="button" class="tdx" data-aireqx="' + r.id + '" aria-label="' + T('Sorğunu ləğv et', 'Cancel the request') + '">' + ic('x', 14) + '</button></li>';
+    }).join('') + '</ul>';
+  }
+  var AI_PICON = { tasks: 'list-todo', subs: 'list-checks', patch: 'calendar-clock', draft: 'notebook-pen', text: 'file-text' };
+  function aiCard(p) {
+    var open = p.st === 'new', tk = p.task && tdGet(p.task), items = p.items || [], on = function (x) { return x.on !== false; };
+    var head = '<div class="aicard__h">' + ic(AI_PICON[p.k] || 'sparkles', 16) + '<b>' + esc(p.title || T('Təklif', 'Proposal')) + '</b><small>' + aiWhen(p.at || p.u) + '</small>' + (open ? '' : '<span class="aicard__st aicard__st--' + p.st + '">' + (p.st === 'ok' ? T('təsdiqləndi', 'approved') : T('imtina edildi', 'rejected')) + '</span>') + '</div>' +
+      (p.why ? '<p class="aicard__why">' + esc(p.why) + '</p>' : '') + (tk ? '<p class="aicard__tk">' + ic('list-checks', 13) + esc(tk.t) + '</p>' : '');
+    var body = '', dis = open ? '' : ' disabled';
+    if (p.k === 'tasks') body = '<ul class="airows">' + items.map(function (x, i) {
+      return '<li><input type="checkbox" data-aion="' + p.id + '" data-i="' + i + '"' + (on(x) ? ' checked' : '') + dis + ' aria-label="' + esc(x.t) + '"><div class="airows__b"><input type="text" data-aif="t" data-pid="' + p.id + '" data-i="' + i + '" value="' + esc(x.t) + '"' + dis + ' aria-label="' + T('İş', 'Task') + '">' +
+        '<div class="airows__m"><input type="date" data-aif="due" data-pid="' + p.id + '" data-i="' + i + '" value="' + esc(x.due || '') + '"' + dis + ' aria-label="' + T('Son tarix', 'Deadline') + '"><input type="time" data-aif="tm" data-pid="' + p.id + '" data-i="' + i + '" value="' + esc(x.tm || '') + '"' + dis + ' aria-label="' + T('Saat', 'Time') + '">' +
+        '<input type="text" data-aif="who" data-pid="' + p.id + '" data-i="' + i + '" value="' + esc(x.who || '') + '" placeholder="' + T('məsul', 'owner') + '"' + dis + ' aria-label="' + T('Məsul', 'Owner') + '">' +
+        '<select data-aif="pri" data-pid="' + p.id + '" data-i="' + i + '"' + dis + ' aria-label="' + T('Prioritet', 'Priority') + '">' + TD_PRI.map(function (q) { return '<option value="' + q[0] + '"' + ((x.pri || 'm') === q[0] ? ' selected' : '') + '>' + esc(T(q[1], q[2])) + '</option>'; }).join('') + '</select>' +
+        (x.st === 'hold' ? '<span class="tdchip">On Hold</span>' : '') + (x.cat ? '<span class="tdchip tdchip--cat">' + esc(x.cat) + '</span>' : '') + '</div></div></li>';
+    }).join('') + '</ul>';
+    else if (p.k === 'subs') body = '<ul class="airows">' + items.map(function (x, i) {
+      return '<li><input type="checkbox" data-aion="' + p.id + '" data-i="' + i + '"' + (on(x) ? ' checked' : '') + dis + ' aria-label="' + esc(x.t) + '"><div class="airows__b"><input type="text" data-aif="t" data-pid="' + p.id + '" data-i="' + i + '" value="' + esc(x.t) + '"' + dis + ' aria-label="' + T('Alt addım', 'Subtask') + '">' + (+x.est ? '<small>≈ ' + tdMinTxt(x.est) + '</small>' : '') + '</div></li>';
+    }).join('') + '</ul>';
+    else if (p.k === 'patch') body = '<ul class="airows">' + items.map(function (x, i) {
+      var t0 = tdGet(x.id), s = x.set || {}, bits = [];
+      if (s.due != null) bits.push(s.due ? T('tarix → ', 'date → ') + tdShort(s.due) + (s.tm ? ' ' + s.tm : '') : T('tarixsiz', 'no date'));
+      if (s.st) { var sn = TD_ST.filter(function (q) { return q[0] === s.st; })[0]; bits.push(T('status → ', 'status → ') + (sn ? T(sn[1], sn[2]) : s.st)); }
+      if (s.pri) bits.push(T('prioritet → ', 'priority → ') + (s.pri === 'h' ? T('yüksək', 'high') : s.pri === 'l' ? T('aşağı', 'low') : T('orta', 'medium')));
+      if (s.fu) bits.push(T('soruş → ', 'follow up → ') + tdShort(s.fu));
+      return '<li' + (t0 ? '' : ' class="is-gone"') + '><input type="checkbox" data-aion="' + p.id + '" data-i="' + i + '"' + (on(x) && t0 ? ' checked' : '') + (t0 ? dis : ' disabled') + ' aria-label="' + esc(t0 ? t0.t : '') + '"><div class="airows__b"><b>' + esc(t0 ? t0.t : T('(iş silinib)', '(task deleted)')) + '</b><small>' + esc(bits.join(' · ')) + (x.why ? ' — ' + esc(x.why) : '') + '</small></div></li>';
+    }).join('') + '</ul>';
+    else if (p.k === 'draft') { var d = p.draft || {}; body = '<div class="aidraft"><label><span>' + T('Kimə', 'To') + '</span><input type="text" data-aif="to" data-pid="' + p.id + '" value="' + esc(d.to || '') + '"' + dis + '></label><label><span>' + T('Mövzu', 'Subject') + '</span><input type="text" data-aif="subject" data-pid="' + p.id + '" value="' + esc(d.subject || '') + '"' + dis + '></label><label><span>' + T('Mətn', 'Text') + '</span><textarea rows="7" data-aif="body" data-pid="' + p.id + '"' + dis + '>' + esc(d.body || '') + '</textarea></label></div>' +
+      (p.st === 'ok' ? '<p class="aicard__note">' + ic(p.gmail === 'made' ? 'circle-check' : 'clock', 13) + (p.gmail === 'made' ? T('Gmail qaralaması yaradıldı — göndərmək sizdədir.', 'The Gmail draft is ready — sending is up to you.') : T('Gmail qaralaması asistentin növbəti yoxlamasında yaranacaq.', 'The Gmail draft will be made at the assistant’s next check.')) + '</p>' : ''); }
+    else body = '<div class="aitext">' + esc(p.text || '') + '</div>';
+    var nOn = items.filter(function (x) { return on(x); }).length;
+    var acts = !open ? '' : '<div class="aicard__a">' +
+      (p.k === 'tasks' ? '<button type="button" class="btn btn--pri" data-aiok="' + p.id + '">' + ic('check', 15) + T('Seçilənləri əlavə et', 'Add the ticked ones') + ' (' + nOn + ')</button>'
+        : p.k === 'subs' ? '<button type="button" class="btn btn--pri" data-aiok="' + p.id + '"' + (tk ? '' : ' disabled') + '>' + ic('check', 15) + T('Alt addımlara əlavə et', 'Add as subtasks') + ' (' + nOn + ')</button>'
+        : p.k === 'patch' ? '<button type="button" class="btn btn--pri" data-aiok="' + p.id + '">' + ic('check', 15) + T('Seçilənləri tətbiq et', 'Apply the ticked ones') + ' (' + nOn + ')</button>'
+        : p.k === 'draft' ? '<button type="button" class="btn btn--pri" data-aiok="' + p.id + '">' + ic('check', 15) + T('Təsdiqlə → Gmail qaralaması', 'Approve → Gmail draft') + '</button><button type="button" class="btn" data-aicopy="' + p.id + '">' + ic('copy', 15) + T('Kopyala', 'Copy') + '</button>'
+        : '<button type="button" class="btn btn--pri" data-aiok="' + p.id + '">' + ic('check', 15) + T('Oxudum, saxla', 'Read, keep it') + '</button><button type="button" class="btn" data-aicopy="' + p.id + '">' + ic('copy', 15) + T('Kopyala', 'Copy') + '</button>' + (tk ? '<button type="button" class="btn" data-ainote="' + p.id + '">' + ic('notebook-pen', 15) + T('İşin qeydinə əlavə et', 'Add to the task’s note') + '</button>' : '')) +
+      '<button type="button" class="btn btn--ghost" data-aino="' + p.id + '">' + ic('x', 15) + T('İmtina', 'Reject') + '</button></div>';
+    return '<article class="aicard aicard--' + p.k + (open ? '' : ' is-closed') + '" data-pid="' + p.id + '">' + head + body + acts + '</article>';
+  }
+  function aiNewList(limit) {
+    var L = aiProps().filter(function (x) { return x.st === 'new'; }).sort(function (a, b) { return (b.at || 0) - (a.at || 0); });
+    return { html: L.slice(0, limit || 99).map(aiCard).join(''), n: L.length };
+  }
+  function aiHome() {
+    var nl = aiNewList(2);
+    return '<section class="sec lite aihome"><div class="sec__h"><h2>' + ic('sparkles', 17) + T('Asistent', 'Assistant') + (nl.n ? '<span class="aibadge">' + nl.n + T(' təklif', ' proposals') + '</span>' : '') + '</h2><a href="#asistent">' + T('Hamısı', 'All') + ic('chevron-right', 14) + '</a></div>' +
+      aiForm(true) + aiPending() + nl.html + (nl.n > 2 ? '<a class="aimore" href="#asistent">' + T('+' + (nl.n - 2) + ' təklif daha', '+' + (nl.n - 2) + ' more proposals') + '</a>' : '') + '</section>';
+  }
+  function aiView() {
+    var nl = aiNewList(), old = aiProps().filter(function (x) { return x.st !== 'new'; }).sort(function (a, b) { return (b.u || 0) - (a.u || 0); }).slice(0, 30);
+    return '<div class="col col--wide aipage">' + pageHead('sparkles', T('Asistent', 'Assistant'), T('Yazın, sənəd əlavə edin — asistent iş saatlarında hər saat baxır və təklif hazırlayır. Heç nə özü dəyişmir: hər təklifi düzəldib təsdiqləyirsiniz və ya imtina edirsiniz.', 'Write, attach a document — the assistant checks every hour in work hours and prepares proposals. Nothing changes by itself: edit each proposal, then approve or reject it.')) +
+      '<section class="sec lite">' + aiForm(false) + aiPending() + '</section>' +
+      '<section class="aiprops"><h3 class="tdg__h">' + ic('sparkles', 16) + T('Yeni təkliflər', 'New proposals') + '<span class="tdg__n">' + nl.n + '</span></h3>' + (nl.html || '<div class="emptybox">' + ic('sparkles', 24) + T('Yeni təklif yoxdur. Yuxarıdan istəyinizi yazın.', 'No new proposals. Write a request above.') + '</div>') + '</section>' +
+      (old.length ? '<section class="aiprops"><button type="button" class="tdg__h tdg__tog" data-aiold aria-expanded="' + aiUi.showOld + '">' + ic('archive', 16) + T('Əvvəlki təkliflər', 'Earlier proposals') + '<span class="tdg__n">' + old.length + '</span>' + ic('chevron-down', 16, 'chev') + '</button>' + (aiUi.showOld ? old.map(aiCard).join('') : '') + '</section>' : '') + '</div>';
+  }
+
+  /* ── approve / reject ── */
+  function aiApprove(id) {
+    var p = aiProp(id); if (!p || p.st !== 'new') return;
+    var items = (p.items || []).filter(function (x) { return x.on !== false; }), n = 0;
+    if (p.k === 'tasks') items.forEach(function (x) { if (!String(x.t || '').trim()) return; tdCreate({ t: x.t.trim(), due: x.due || '', tm: x.tm || '', who: x.who || '', pri: x.pri || 'm', cat: x.cat || '', est: x.est || '', st: x.st || '', note: x.note || '', subs: (x.subs || []).map(function (s) { return { t: String(s), d: false }; }) }); n++; });
+    else if (p.k === 'subs') { var tk = tdGet(p.task); if (!tk) { toast(T('İş tapılmadı.', 'The task was not found.')); return; } var add = items.filter(function (x) { return String(x.t || '').trim(); }).map(function (x) { return { t: x.t.trim(), d: false }; }); tdPatch(tk.id, { subs: (tk.subs || []).concat(add) }); n = add.length; }
+    else if (p.k === 'patch') { tdQuiet = true; items.forEach(function (x) { if (!tdGet(x.id)) return; var s = {}; ['due', 'tm', 'st', 'pri', 'fu'].forEach(function (k) { if (x.set && x.set[k] != null) s[k] = x.set[k]; }); tdPatch(x.id, s); n++; }); tdQuiet = false; }
+    var patch = { st: 'ok', dec: Date.now() }; if (p.k === 'draft') patch.gmail = 'ask';
+    aiPatch(id, patch);
+    toast(p.k === 'tasks' ? n + T(' iş əlavə olundu.', ' tasks added.') : p.k === 'subs' ? n + T(' alt addım əlavə olundu.', ' subtasks added.') : p.k === 'patch' ? n + T(' dəyişiklik tətbiq olundu.', ' changes applied.') : p.k === 'draft' ? T('Təsdiqləndi: Gmail qaralaması növbəti yoxlamada yaranacaq.', 'Approved: the Gmail draft comes at the next check.') : T('Saxlanıldı.', 'Kept.'));
+  }
+  function aiDraftText(p) { var d = p.draft || {}; return (d.to ? T('Kimə: ', 'To: ') + d.to + '\n' : '') + (d.subject ? T('Mövzu: ', 'Subject: ') + d.subject + '\n\n' : '') + (d.body || ''); }
+
+  /* ── events ── */
+  var aiTimers = {};
+  document.addEventListener('click', function (ev) {
+    var t = ev.target; if (!(t instanceof Element)) return;
+    var b;
+    if ((b = t.closest('[data-aikind]'))) {
+      var ta = document.getElementById('ai-text'), cur = ta ? ta.value : aiUi.draft, old = aiKind(aiUi.kind);
+      aiUi.kind = b.dataset.aikind; var k = aiKind(aiUi.kind);
+      aiUi.draft = !cur || cur === old[4] ? k[4] : cur;   // a preset fills an empty box; your own text stays
+      paint({ keepScroll: true }); var n = document.getElementById('ai-text'); if (n) { n.focus(); try { n.setSelectionRange(n.value.length, n.value.length); } catch (e) { /* ok */ } } return;
+    }
+    if (t.closest('[data-aifilex]')) { aiUi.file = null; paint({ keepScroll: true }); return; }
+    if ((b = t.closest('[data-aireqx]'))) {
+      var d = (store.get('ai:req', null) || {}).del || {}; d[b.dataset.aireqx] = Date.now();
+      aiSave('ai:req', aiReqs().filter(function (r) { return r.id !== b.dataset.aireqx; }), d); paint({ keepScroll: true }); return;
+    }
+    if ((b = t.closest('[data-aiok]'))) { aiApprove(b.dataset.aiok); paint({ keepScroll: true }); return; }
+    if ((b = t.closest('[data-aino]'))) { aiPatch(b.dataset.aino, { st: 'no', dec: Date.now() }); toast(T('İmtina edildi.', 'Rejected.')); paint({ keepScroll: true }); return; }
+    if ((b = t.closest('[data-aicopy]'))) { var p = aiProp(b.dataset.aicopy); if (p) copyText(p.k === 'draft' ? aiDraftText(p) : p.text || '', T('Kopyalandı.', 'Copied.')); return; }
+    if ((b = t.closest('[data-ainote]'))) { var q = aiProp(b.dataset.ainote), tk = q && tdGet(q.task); if (tk) { tdPatch(tk.id, { note: (tk.note ? tk.note + '\n\n' : '') + (q.text || '') }); aiPatch(q.id, { st: 'ok', dec: Date.now() }); toast(T('İşin qeydinə əlavə olundu.', 'Added to the task’s note.')); paint({ keepScroll: true }); } return; }
+    if (t.closest('[data-aiold]')) { aiUi.showOld = !aiUi.showOld; paint({ keepScroll: true }); return; }
+    if ((b = t.closest('[data-aitask]'))) {
+      var x = tdGet(b.dataset.id); if (!x) return;
+      if (!ghCfg()) { toast(T('Asistent üçün əvvəl GitHub sinxronunu qoşun.', 'Connect GitHub sync first.')); return; }
+      var kind = b.dataset.aitask;
+      aiSend(kind === 'split' ? 'split' : 'mail', kind === 'split' ? T('Bu işi alt addımlara böl, hər birinə təxmini vaxt yaz.', 'Split this task into subtasks with estimates.') : T('Bu iş üzrə ', 'A polite reminder to ') + (x.who || T('məsul şəxsə', 'the owner')) + T(' nəzakətli xatırlatma məktubu qaralaması hazırla.', ' about this task.'), x.id);
+      toast(T('Asistentə göndərildi: təklif bir saata qədər gələcək.', 'Sent to the assistant: a proposal comes within an hour.')); return;
+    }
+  });
+  document.addEventListener('submit', function (ev) {
+    if (!ev.target || ev.target.id !== 'ai-form') return;
+    ev.preventDefault();
+    var ta = document.getElementById('ai-text'), text = (ta ? ta.value : '').trim(), k = aiKind(aiUi.kind);
+    if (!text && !aiUi.file && !k[4]) { toast(T('Nə lazım olduğunu yazın.', 'Write what you need.')); if (ta) ta.focus(); return; }
+    if (!ghCfg()) { toast(T('Asistent üçün əvvəl GitHub sinxronunu qoşun.', 'Connect GitHub sync first.')); return; }
+    var id = aiId('r'), file = aiUi.file, done = function (meta) {
+      aiSend(k[0], text || k[4], null, meta, id); aiUi.draft = ''; aiUi.file = null; aiUi.busy = false; aiUi.kind = 'free';
+      toast(T('Asistentə göndərildi: təklif bir saata qədər gələcək.', 'Sent to the assistant: a proposal comes within an hour.')); paint({ keepScroll: true });
+    };
+    if (!file) { done(null); return; }
+    aiUi.busy = true; aiUi.draft = text; paint({ keepScroll: true });
+    aiUpload(file, id).then(done, function (e) {
+      aiUi.busy = false; paint({ keepScroll: true });
+      toast(e && e.message === 'big' ? T('Sənəd 8 MB-dan böyükdür.', 'The document is over 8 MB.') : e && e.message === 'nosync' ? T('Əvvəl GitHub sinxronunu qoşun.', 'Connect GitHub sync first.') : T('Sənəd yüklənmədi: tokenin «Contents: write» icazəsini yoxlayın.', 'The document was not uploaded: check the token’s “Contents: write”.'));
+    });
+  });
+  document.addEventListener('change', function (ev) {
+    var t = ev.target; if (!(t instanceof Element)) return;
+    if (t.id === 'ai-file') { var ta = document.getElementById('ai-text'); if (ta) aiUi.draft = ta.value; aiUi.file = t.files && t.files[0] || null; paint({ keepScroll: true }); return; }
+    if (t.dataset && t.dataset.aion) { var p = aiProp(t.dataset.aion); if (!p) return; var it = (p.items || [])[+t.dataset.i]; if (it) { it.on = t.checked; aiPatch(p.id, { items: p.items }); paint({ keepScroll: true }); } return; }
+    if (t.dataset && t.dataset.aif && (t.tagName === 'SELECT' || t.type === 'date' || t.type === 'time')) aiField(t);
+  });
+  function aiField(t) {
+    var p = aiProp(t.dataset.pid); if (!p) return;
+    if (p.k === 'draft') { var d = p.draft || {}; d[t.dataset.aif] = t.value; aiPatch(p.id, { draft: d }); return; }
+    var it = (p.items || [])[+t.dataset.i]; if (!it) return; it[t.dataset.aif] = t.value; aiPatch(p.id, { items: p.items });
+  }
+  document.addEventListener('input', function (ev) {
+    var t = ev.target; if (!(t instanceof Element)) return;
+    if (t.id === 'ai-text') { aiUi.draft = t.value; return; }
+    if (t.dataset && t.dataset.aif && t.tagName !== 'SELECT' && t.type !== 'date' && t.type !== 'time') { var k = t.dataset.pid + t.dataset.aif + (t.dataset.i || ''); clearTimeout(aiTimers[k]); aiTimers[k] = setTimeout(function () { aiField(t); }, 350); }
+  });
+  window.__ai = { send: aiSend, props: aiProps, reqs: aiReqs };
+
 
   /* ── routing + paint ────────────────────────────────── */
   var current = 'home';
@@ -5962,11 +6215,12 @@ html.rail-min .side__tog .ic{transform:scaleX(-1)}
     return (id && exists(id)) ? id : 'home';
   }
   function paintRail() {
-    var act = current === 'home' || current === 'tasks' || current === 'sync' ? current : (current === 'my' || current === 'charters' || isMeasure(current) || isCharter(current)) ? 'my' : 'library';
+    var act = current === 'asistent' ? 'home' : current === 'home' || current === 'tasks' || current === 'sync' ? current : (current === 'my' || current === 'charters' || isMeasure(current) || isCharter(current)) ? 'my' : 'library';
     var main = [['home', 'house', T('Bu gün', 'Today')], ['tasks', 'list-checks', T('İşlər', 'Tasks')], ['my', 'folder-kanban', T('Portfel', 'Portfolio')], ['library', 'library', T('Kitabxana', 'Library')]];
     var more = [];
     var late = 0; try { late = tdStats(tdAll()).late || 0; } catch (e) { late = 0; }   // overdue tasks as a badge on «İşlər»
-    var link = function (x, cls) { var bdg = x[0] === 'tasks' && late ? '<i class="side__badge" aria-label="' + late + T(' gecikən iş', ' overdue') + '">' + late + '</i>' : ''; return '<a href="#' + x[0] + '"' + (cls ? ' class="' + cls + '"' : '') + (x[0] === act ? ' aria-current="page"' : '') + ' title="' + esc(x[2]) + '"><span class="side__ic">' + ic(x[1], 22) + bdg + '</span><span>' + esc(x[2]) + '</span></a>'; };
+    var aiN = 0; try { aiN = aiNewN(); } catch (e) { aiN = 0; }
+    var link = function (x, cls) { var bdg = x[0] === 'home' && aiN ? '<i class="side__badge side__badge--ai" aria-label="' + aiN + T(' yeni təklif', ' new proposals') + '">' + aiN + '</i>' : x[0] === 'tasks' && late ? '<i class="side__badge" aria-label="' + late + T(' gecikən iş', ' overdue') + '">' + late + '</i>' : ''; return '<a href="#' + x[0] + '"' + (cls ? ' class="' + cls + '"' : '') + (x[0] === act ? ' aria-current="page"' : '') + ' title="' + esc(x[2]) + '"><span class="side__ic">' + ic(x[1], 22) + bdg + '</span><span>' + esc(x[2]) + '</span></a>'; };
     var mini = document.documentElement.classList.contains('rail-min');
     rail.innerHTML = '<div class="side__in">' + main.map(function (x) { return link(x, ''); }).join('') + '</div>' +
       '<div class="side__foot">' + T('Şəxsi hazırlıq materialıdır, rəsmi sənəd deyil.', 'A personal guide, not an official document.') + '</div>' +
@@ -5991,6 +6245,7 @@ html.rail-min .side__tog .ic{transform:scaleX(-1)}
     else if (isMeasure(current)) html = measureView(current.slice(2));
     else if (current === 'files') html = filesView();
     else if (current === 'sync') html = syncView();
+    else if (current === 'asistent') html = aiView();
     else if (current === 'videos') html = videosView();
     else if (sections[current]) html = topicView(current);
     else html = pageView(current);
@@ -6000,7 +6255,7 @@ html.rail-min .side__tog .ic{transform:scaleX(-1)}
     if (current === 'plantable') paintPlan();
     if (current === 'glossary') paintGlossary();
     if (current === 'quiz') paintQuiz();
-    var tl = current === 'home' ? '' : current === 'topics' ? T('13 həftə', '13 weeks') : isWeek(current) ? wLabel(isWeek(current)) : current === 'my' ? T('Portfelim', 'My portfolio') : current === 'charters' ? T('Charterlər', 'Charters') : isCharter(current) ? (chGet(current.slice(2)) || {}).name : isMeasure(current) ? current.slice(2) + ' · ' + T('Tədbir', 'Measure') : current === 'files' ? T('Fayllar', 'Files') : current === 'sync' ? T('Sinxron', 'Sync') : current === 'videos' ? T('Videolar', 'Videos') : current === 'tasks' ? T('İşlər', 'Tasks') : current === 'learn' ? T('90 gün: işlər və suallar', '90 days: tasks and questions') : current === 'library' ? T('Kitabxana', 'Library') : current === 'area' ? T('Mənim sahəm', 'My area') : sections[current] ? tname(current) : (secMeta(current) || {}).title;
+    var tl = current === 'home' ? '' : current === 'topics' ? T('13 həftə', '13 weeks') : isWeek(current) ? wLabel(isWeek(current)) : current === 'my' ? T('Portfelim', 'My portfolio') : current === 'charters' ? T('Charterlər', 'Charters') : isCharter(current) ? (chGet(current.slice(2)) || {}).name : isMeasure(current) ? current.slice(2) + ' · ' + T('Tədbir', 'Measure') : current === 'files' ? T('Fayllar', 'Files') : current === 'sync' ? T('Sinxron', 'Sync') : current === 'asistent' ? T('Asistent', 'Assistant') : current === 'videos' ? T('Videolar', 'Videos') : current === 'tasks' ? T('İşlər', 'Tasks') : current === 'learn' ? T('90 gün: işlər və suallar', '90 days: tasks and questions') : current === 'library' ? T('Kitabxana', 'Library') : current === 'area' ? T('Mənim sahəm', 'My area') : sections[current] ? tname(current) : (secMeta(current) || {}).title;
     document.title = (tl ? tl + ' · ' : '') + 'İRİA Bələdçisi';
     if (!opts.keepScroll) window.scrollTo(0, 0);
     Array.prototype.forEach.call(document.querySelectorAll('.gt__scroll'), function (g) { g.scrollLeft = Math.max(0, +g.dataset.today - g.clientWidth * 0.35); });
