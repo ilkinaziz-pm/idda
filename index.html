@@ -4858,7 +4858,7 @@ html.rail-min .side__tog .ic{transform:scaleX(-1)}
   /* ── my to-do list: own tasks and tasks I wait on, list and board, CSV in/out ─────────────
      Stored under the synced key «todo2» as { items: [...] }. Nothing personal is in the code:
      the owner adds tasks on the page or imports them from Excel. */
-  var TD_ST = [['backlog', 'Backlog', 'Backlog'], ['todo', 'To Do', 'To Do'], ['doing', 'In Progress', 'In Progress'], ['hold', 'Gözləyirəm', 'On hold'], ['done', 'Done', 'Done'], ['canceled', 'Canceled', 'Canceled']];
+  var TD_ST = [['backlog', 'Backlog', 'Backlog'], ['todo', 'To Do', 'To Do'], ['doing', 'In Progress', 'In Progress'], ['hold', 'On Hold', 'On Hold'], ['done', 'Done', 'Done'], ['canceled', 'Canceled', 'Canceled']];
   function tdHold(x) { return x.st === 'hold'; }   // on hold: it does not depend on me right now
   function tdLive(x) { return x.st !== 'done' && x.st !== 'backlog' && x.st !== 'canceled'; }   // the tasks that count today: not done, not parked, not canceled
   var TD_PRI = [['h', 'Yüksək', 'High'], ['m', 'Orta', 'Medium'], ['l', 'Aşağı', 'Low']];
@@ -5160,7 +5160,7 @@ html.rail-min .side__tog .ic{transform:scaleX(-1)}
       '<div class="tdstlist">' + TD_ST.map(function (st) { return '<button type="button" class="tdstbtn st-' + st[0] + '" data-tdsetst="' + st[0] + '" data-id="' + x.id + '" aria-pressed="' + (x.st === st[0]) + '">' + esc(T(st[1], st[2])) + (x.st === st[0] ? ic('check', 16) : '') + '</button>'; }).join('') + '</div><div class="tdsnz"><span>' + T('Vaxtı keçir', 'Move the date') + '</span>' + tdQdBtns(x) + '</div></div></div>';
   }
   function tdBoardView(items) {
-    var cols = [['todo', 'To Do', 'list-todo'], ['doing', 'In Progress', 'timer'], ['wait', T('Gözləyirəm', 'Waiting'), 'user-check'], ['done', 'Done', 'circle-check']];
+    var cols = [['todo', 'To Do', 'list-todo'], ['doing', 'In Progress', 'timer'], ['wait', 'On Hold', 'user-check'], ['done', 'Done', 'circle-check']];
     var wkAgo = tdAdd(today(), -14), bl = items.filter(function (x) { return x.st === 'backlog'; }).sort(tdOrder);
     var strip = '<section class="tdcol tdcol--backlog' + (tdUi.showBacklog ? ' is-open' : '') + '" data-tddrop="backlog"><button type="button" class="tdcol__h tdbl__tog" data-tdshowbl aria-expanded="' + tdUi.showBacklog + '">' + ic('layers', 16) + 'Backlog<span class="tdg__n">' + bl.length + '</span><small>' + T('kartı bura ataraq sonraya saxlayın', 'drop a card here to park it') + '</small>' + ic('chevron-down', 16, 'chev') + '</button>' +
       (tdUi.showBacklog ? '<div class="tdcol__b">' + (bl.map(tdCard).join('') || '<div class="tdcol__e">' + T('Backlog boşdur', 'The backlog is empty') + '</div>') + '</div>' : '') + '</section>';
@@ -5194,10 +5194,10 @@ html.rail-min .side__tog .ic{transform:scaleX(-1)}
     var all = tdAll(), items = tdFilter(all), s = tdStats(all), cats = tdCats();
     var stat = function (n, label, cls, f) { return '<button type="button" class="tds' + (cls ? ' ' + cls : '') + (n ? '' : ' is-zero') + '" data-tdwho="' + f + '" aria-pressed="' + (tdUi.who === f) + '"><b>' + n + '</b><span>' + esc(label) + '</span></button>'; };
     var head = '<div class="tdstats">' + stat(s.open, T('mənim açıq işim', 'my open tasks'), '', 'me') + stat(s.late, T('gecikir', 'overdue'), s.late ? 'is-hot' : '', 'me') + stat(s.today, T('bu gün', 'today'), s.today ? 'is-warm' : '', 'me') +
-      stat(s.week, T('bu həftə', 'this week'), '', 'me') + stat(s.wait, T('gözləyirəm', 'waiting'), s.waitDue ? 'is-warm' : '', 'wait') + '<div class="tds tds--ok"><b>' + s.doneWk + '</b><span>' + T('bu həftə bitdi', 'done this week') + '</span></div></div>';
+      stat(s.week, T('bu həftə', 'this week'), '', 'me') + stat(s.wait, T('on hold', 'on hold'), s.waitDue ? 'is-warm' : '', 'wait') + '<div class="tds tds--ok"><b>' + s.doneWk + '</b><span>' + T('bu həftə bitdi', 'done this week') + '</span></div></div>';
     var add = '<form class="tdadd" id="td-add" autocomplete="off"><span class="tdadd__ic">' + ic('plus', 18) + '</span><input type="text" id="td-new" enterkeyhint="done" placeholder="' + T('Yeni iş… (məs. «Büdcəni dəqiqləşdir #Maliyyə !y 02.12 14:00 ~30 @PMO»)', 'New task… (e.g. “Check budgets #Finance !h 02.12 14:00 ~30 @PMO”)') + '" title="' + T('#kateqoriya · !y yüksək prioritet · 27.11, bu gün, sabah — son tarix · 14:00 — saat · ~30 — təxmini vaxt (dəq) · @ad — başqasının işi · bir neçə sətri yapışdırsanız, hər sətir ayrıca iş olur', '#category · !h high priority · 27.11, today, tomorrow — deadline · 14:00 — time · ~30 — estimate (min) · @name — someone else’s task · paste several lines to add one task per line') + '" aria-label="' + T('Yeni iş', 'New task') + '"><button type="submit" class="btn btn--pri">' + T('Əlavə et', 'Add') + '</button></form>' +
-      '<p class="tdadd__h">' + T('Qısa yollar: <b>#kateqoriya</b> · <b>!y</b> yüksək prioritet · <b>27.11</b>, <b>bu gün</b>, <b>sabah</b> son tarix · <b>14:00</b> saat · <b>~30</b> təxmini vaxt · <b>@ad</b> başqasının işi («Gözləyirəm»). Bir neçə sətri yapışdırsanız, hər biri ayrıca iş olur.', 'Shortcuts: <b>#category</b> · <b>!h</b> high priority · <b>27.11</b>, <b>today</b>, <b>tomorrow</b> deadline · <b>@name</b> someone else’s task (“Waiting”).') + '</p>';
-    var who = [['', T('Hamısı', 'All')], ['me', T('Mənim', 'Mine')], ['wait', T('Gözləyirəm', 'Waiting')]];
+      '<p class="tdadd__h">' + T('Qısa yollar: <b>#kateqoriya</b> · <b>!y</b> yüksək prioritet · <b>27.11</b>, <b>bu gün</b>, <b>sabah</b> son tarix · <b>14:00</b> saat · <b>~30</b> təxmini vaxt · <b>@ad</b> başqasının işi («On Hold»). Bir neçə sətri yapışdırsanız, hər biri ayrıca iş olur.', 'Shortcuts: <b>#category</b> · <b>!h</b> high priority · <b>27.11</b>, <b>today</b>, <b>tomorrow</b> deadline · <b>@name</b> someone else’s task (“Waiting”).') + '</p>';
+    var who = [['', T('Hamısı', 'All')], ['me', T('Mənim', 'Mine')], ['wait', 'On Hold']];
     var tools = '<div class="tdtools"><div class="chsearch">' + ic('search', 16) + '<input type="search" id="td-q" placeholder="' + T('İşlərdə axtar', 'Search tasks') + '" value="' + esc(tdUi.q) + '"></div>' +
       '<div class="chips">' + who.map(function (w) { return '<button type="button" class="chip" data-tdwho="' + w[0] + '" aria-pressed="' + (tdUi.who === w[0]) + '">' + esc(w[1]) + '</button>'; }).join('') + '</div>' +
       (tdAll().some(function (x) { return x.ord != null; }) ? '<button type="button" class="chip" data-tdauto title="' + T('Əl ilə qoyulan sıranı silib tarix və prioritetə görə düz', 'Drop the hand-made order and sort by deadline and priority') + '">' + ic('rotate-ccw', 14) + T('Avtomatik sıra', 'Auto order') + '</button>' : '') +
@@ -5412,7 +5412,7 @@ html.rail-min .side__tog .ic{transform:scaleX(-1)}
 
   /* ── lighter task management ─────────────────────────────────────────────────────────────
      quick dates and snooze, estimates and the day's load, «next step?» after done, follow-up
-     prompt for «Gözləyirəm», paste many lines, bulk select, keyboard, weekly review and report,
+     prompt for «On Hold», paste many lines, bulk select, keyboard, weekly review and report,
      templates, meeting notes → tasks, charter links, a focus timer, reminders, calendar files,
      an archive for old done tasks and today's meetings (written by the morning routine). */
   var tdQuiet = false;   // bulk changes and the review do not ask questions
@@ -5479,7 +5479,7 @@ html.rail-min .side__tog .ic{transform:scaleX(-1)}
   }
   function tdAskFu(it) {
     setTimeout(function () {
-      tdBar('<div class="tdbar__f"><span class="tdbar__t">' + ic('user-check', 16) + '<span>' + T('«Gözləyirəm»ə keçdi. Nə vaxt soruşum?', 'On hold. When should I follow up?') + '</span></span>' +
+      tdBar('<div class="tdbar__f"><span class="tdbar__t">' + ic('user-check', 16) + '<span>' + T('«On Hold» statusuna keçdi. Nə vaxt soruşum?', 'On hold. When should I follow up?') + '</span></span>' +
         [[2, '2 gün', '2 days'], [3, '3 gün', '3 days'], [7, '1 həftə', '1 week'], [14, '2 həftə', '2 weeks']].map(function (d) { return '<button type="button" class="tdqd__b" data-tdfu="' + d[0] + '" data-id="' + it.id + '">' + esc(T(d[1], d[2])) + '</button>'; }).join('') +
         '<button type="button" class="tdbar__no" data-tdbarx>' + T('Lazım deyil', 'No need') + '</button></div>', 12000);
     }, 40);
@@ -5551,7 +5551,7 @@ html.rail-min .side__tog .ic{transform:scaleX(-1)}
       if (multi && w !== last) { last = w; html += '<li class="tdwho-h">' + ic('circle-user', 14) + '<span>' + esc(w || T('Sahibi yazılmayıb', 'No owner')) + '</span><b>' + cnt[w] + '</b>' + (w ? '<button type="button" class="tdqd__b" data-tdperson="' + esc(w) + '">' + T('yalnız bunlar', 'only these') + '</button>' : '') + '</li>'; }
       html += tdRow(x);
     });
-    return '<section class="tdg tdg--wait"><h3 class="tdg__h">' + ic('user-check', 16) + esc(T('Gözləyirəm — məndən asılı olmayan', 'On hold — not up to me')) + '<span class="tdg__n">' + list.length + '</span><small>' + T('«Nə vaxt soruşum» tarixi gələndə «Bu gün»ə qalxır', 'moves to “Today” when the follow-up date comes') + '</small></h3><ul class="tdl">' + html + '</ul></section>';
+    return '<section class="tdg tdg--wait"><h3 class="tdg__h">' + ic('user-check', 16) + esc(T('On Hold — məndən asılı olmayan', 'On hold — not up to me')) + '<span class="tdg__n">' + list.length + '</span><small>' + T('«Nə vaxt soruşum» tarixi gələndə «Bu gün»ə qalxır', 'moves to “Today” when the follow-up date comes') + '</small></h3><ul class="tdl">' + html + '</ul></section>';
   }
 
   /* weekly review: one decision per task; a reviewed task does not come back this week */
@@ -5669,7 +5669,7 @@ html.rail-min .side__tog .ic{transform:scaleX(-1)}
       '<textarea class="tdrep" id="td-notes" rows="12" placeholder="' + esc(T('Action items:\n- Nigar: büdcə cədvəlini yenilə 05.12\n- Rəhbərə status göndər sabah\n[ ] Riskləri yoxla', 'Action items:\n- Anna: update the budget table 05.12\n- Send the status tomorrow\n[ ] Check the risks')) + '">' + esc(tdUi.notesText || '') + '</textarea>' +
       '<div class="tdxs__a"><button type="button" class="btn btn--pri" data-tdncfind>' + ic('sparkles', 15) + T('Tapşırıqları tap', 'Find the tasks') + '</button></div>');
     var on = nc.filter(function (o) { return o.on; }).length;
-    return wrap(T('İclas qeydindən işlər', 'Tasks from meeting notes'), (nc.length ? '<p class="tdxs__p">' + T('Lazım olanları işarələyin, adı düzəldə bilərsiniz. Başqasının işi «Gözləyirəm»ə düşür.', 'Tick what you need; you can edit the names. Someone else’s task goes to “Waiting”.') + '</p><ul class="tdnc">' + nc.map(function (o, i) {
+    return wrap(T('İclas qeydindən işlər', 'Tasks from meeting notes'), (nc.length ? '<p class="tdxs__p">' + T('Lazım olanları işarələyin, adı düzəldə bilərsiniz. Başqasının işi «On Hold» statusuna düşür.', 'Tick what you need; you can edit the names. Someone else’s task goes to “Waiting”.') + '</p><ul class="tdnc">' + nc.map(function (o, i) {
       return '<li><label class="td__chk"><input type="checkbox" data-tdnc="' + i + '"' + (o.on ? ' checked' : '') + ' aria-label="' + esc(o.t) + '"><span>' + ic('check', 14) + '</span></label><div class="tdnc__b"><input type="text" data-tdnct="' + i + '" value="' + esc(o.t) + '" aria-label="' + T('İş', 'Task') + '"><small>' + [o.who ? '👤 ' + o.who : '', o.due ? '📅 ' + tdShort(o.due) + (o.tm ? ' ' + o.tm : '') : '', o.cat ? '#' + o.cat : ''].filter(Boolean).map(esc).join(' · ') + '</small></div></li>';
     }).join('') + '</ul>' : '<p class="tdxs__p">' + T('Bu qeyddə iş tapılmadı. Sətirləri «- » ilə başlayın və ya «Action:» yazın.', 'No tasks were found. Start lines with “- ” or write “Action:”.') + '</p>') +
       '<div class="tdxs__a"><button type="button" class="btn" data-tdncback>' + ic('arrow-left', 15) + T('Qeydə qayıt', 'Back to the notes') + '</button>' + (nc.length ? '<button type="button" class="btn btn--pri" data-tdncadd>' + T('Seçilənləri əlavə et', 'Add the ticked ones') + ' (<span id="td-ncn">' + on + '</span>)</button>' : '') + '</div>');
@@ -5795,7 +5795,7 @@ html.rail-min .side__tog .ic{transform:scaleX(-1)}
   }
   function tdKeysHelp() {
     var K = [['n', T('yeni iş', 'new task')], ['/', T('işlərdə axtar', 'search tasks')], ['Ctrl K', T('hər yerdə axtar', 'search everything')], ['j / k', T('aşağı / yuxarı', 'down / up')], ['Enter', T('aç', 'open')], ['x', T('bitdi / geri aç', 'done / reopen')],
-      ['t · s · f · w', T('bu gün · sabah · cümə · gələn həftə', 'today · tomorrow · Friday · next week')], ['h', T('Gözləyirəm', 'on hold')], ['b', 'Backlog'], ['1 · 2 · 3', T('prioritet', 'priority')], ['Esc', T('bağla', 'close')]];
+      ['t · s · f · w', T('bu gün · sabah · cümə · gələn həftə', 'today · tomorrow · Friday · next week')], ['h', T('On Hold', 'on hold')], ['b', 'Backlog'], ['1 · 2 · 3', T('prioritet', 'priority')], ['Esc', T('bağla', 'close')]];
     tdBar('<div class="tdkeys"><b>' + T('Qısayollar', 'Shortcuts') + '</b>' + K.map(function (k) { return '<span><kbd>' + esc(k[0]) + '</kbd>' + esc(k[1]) + '</span>'; }).join('') + '</div>', 0);
   }
 
