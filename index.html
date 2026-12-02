@@ -1714,6 +1714,47 @@ html.rail-min .side__tog .ic{transform:scaleX(-1)}
 .sizepop__a{font-family:var(--font-display);font-weight:700;text-align:center}
 .sizepop em{font-style:normal;font-size:12px;color:var(--muted)}
 
+
+/* «İşlər»: a compact page — less padding, smaller controls, the sync state on the stats line */
+.phead--sm{gap:10px}
+.phead--sm .bd--lg{width:36px;height:36px;border-radius:11px}
+.phead--sm .bd--lg .ic{width:20px;height:20px}
+.phead--sm h1{font-size:24px}
+.main:has(.tdpage){padding-top:14px}
+.col:has(> .tdpage){gap:10px}
+.tdpage{gap:10px;margin-top:0}
+.tdtop{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+.tdtop .tdstats{flex:1 1 auto}
+.tdtop .ghban--on{margin-left:auto;padding:0;font-size:12.5px}
+.tdstats .tds{padding:5px 10px}
+.tdstats .tds b{font-size:14px}
+.tdadd{padding:4px 4px 4px 12px}
+.tdadd input{height:34px;font-size:14px}
+.tdadd .btn{height:34px;padding:0 14px;font-size:13.5px}
+.tdtools{gap:6px}
+.tdtools .chsearch{height:36px}
+.tdtools .chip,.tdcats .chip{height:32px;padding:0 11px;font-size:13px}
+.tdcats{margin-top:-2px}
+.tdgroups{gap:10px}
+.tdg__h{margin:0 0 6px 2px;font-size:12px}
+.tdl{gap:4px}
+.td__row{padding:4px 8px;gap:8px}
+.td__title{font-size:14px}
+.td__t{padding:2px 0;gap:3px}
+.td__st,.td__due{height:28px}
+.tdg--done .tdg__tog,.tdg--backlog .tdg__tog,.tdg--canceled .tdg__tog{padding:7px 10px}
+.tdcol--backlog{padding:6px 10px;margin-bottom:8px}
+.tdcol--backlog .tdcol__h{font-size:13px}
+.tdboard{gap:10px}
+.tdcol{padding:8px;gap:8px;min-height:0;border-radius:16px}
+.tdcol__h{font-size:13.5px;padding:2px}
+.tdcol__b{gap:6px}
+.tdcol__e{padding:10px 8px;font-size:12.5px}
+.tdk{padding:8px 10px;gap:4px;border-radius:12px}
+.tdk__t{font-size:13.5px}
+.tdk__nx{width:26px;height:26px}
+.tdio{margin-top:4px}
+
 </style>
 <header class="bar">
   <a class="brand" href="#home" aria-label="İRİA Bələdçisi, ana səhifə">
@@ -1868,7 +1909,7 @@ html.rail-min .side__tog .ic{transform:scaleX(-1)}
   /* ── text size and the side rail: per device, set before the first paint ── */
   var SIZES = [['l', 'Böyük', 'Large', 100], ['m', 'Orta', 'Medium', 90], ['s', 'Kiçik', 'Small', 82], ['xs', 'Çox kiçik', 'Extra small', 75], ['xxs', 'Ən kiçik', 'Smallest', 70]];
   function applyLook() {
-    var sz = store.get('ui:size', 'm'); if (!SIZES.some(function (x) { return x[0] === sz; })) sz = 'm';
+    var sz = store.get('ui:size', 'xs'); if (!SIZES.some(function (x) { return x[0] === sz; })) sz = 'xs';
     document.documentElement.setAttribute('data-size', sz);
     document.documentElement.classList.toggle('rail-min', !!store.get('ui:rail', false));
   }
@@ -3657,7 +3698,7 @@ html.rail-min .side__tog .ic{transform:scaleX(-1)}
 
   /* my tasks: to-dos, questions, notes, dates */
   function tasksView() {
-    if (current === 'tasks') return '<div class="col col--wide">' + pageHead('list-checks', T('İşlər', 'Tasks'), T('Öz iş siyahınız: bu gün, bu həftə, gözlədikləriniz.', 'Your own to-do list: today, this week and what you wait on.')) + todoView() + '</div>';
+    if (current === 'tasks') return '<div class="col col--wide">' + pageHead('list-checks', T('İşlər', 'Tasks'), '', 'ph-rf phead--sm') + todoView() + '</div>';
     var tab = ui.tasksTab && ui.tasksTab !== 'mine' ? ui.tasksTab : 'todo', d = dayNo(), cw = curWeek(), live = inPlan() || d < 1;
     var tabs = [['todo', T('Həftələrin işləri', 'Tasks by week')], ['asks', T('Suallar', 'Questions')], ['notes', T('Qeydlər', 'Notes')], ['dates', T('Tarixlər', 'Dates')]];
     var seg = '<div class="seg" role="tablist" data-seg="tasks">' + tabs.map(function (t) {
@@ -4906,7 +4947,8 @@ html.rail-min .side__tog .ic{transform:scaleX(-1)}
     var io = '<details class="acc acc--help tdio"><summary><span class="bd bd--sm ph-m2">' + ic('file-spreadsheet', 16) + '</span><span class="acc__t">' + T('Excel ilə: ixrac və idxal', 'With Excel: export and import') + '</span>' + ic('chevron-down', 18, 'chev') + '</summary><div class="acc__b">' +
       '<p>' + T('Ixrac edilən faylda sütunlar: №, Description, Status, Deadline, Owner, Priority, Category, Note, Subtasks, Repeat, Follow-up. Excel-də dəyişib «CSV UTF-8» kimi saxlayın və yenidən idxal edin: eyni adlı işlər yenilənir, yeniləri əlavə olunur. Yalnız «Description» sütunu məcburidir.', 'The exported file has: №, Description, Status, Deadline, Owner, Priority, Category, Note, Subtasks, Repeat, Follow-up. Edit it in Excel, save as “CSV UTF-8” and import it again: tasks with the same name are updated, new ones are added. Only “Description” is required.') + '</p>' +
       '<div class="tdio__a"><button type="button" class="btn" data-tdexp>' + ic('download', 16) + T('Excel üçün yüklə (CSV)', 'Download for Excel (CSV)') + '</button><label class="btn">' + ic('upload', 16) + T('Excel-dən idxal et', 'Import from Excel') + '<input type="file" id="td-file" accept=".csv,.tsv,.txt,text/csv" hidden></label></div>' + me + '</div></details>';
-    return '<div class="tdpage">' + ghBanner() + head + add + tools + body + io + '</div>';
+    var gb = ghBanner(), gbOn = gb.indexOf('ghban--on') >= 0;   // «in sync» sits on the stats line; a problem keeps its own banner
+    return '<div class="tdpage">' + (gbOn ? '' : gb) + '<div class="tdtop">' + head + (gbOn ? gb : '') + '</div>' + add + tools + body + io + '</div>';
   }
   function todoHomeCard() {
     tdMigrateHold();
