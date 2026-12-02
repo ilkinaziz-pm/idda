@@ -1,7 +1,7 @@
 /* İRİA Bələdçisi — offline support.
    The page is fetched fresh when online and served from the cache when offline.
    Files opened once (PDFs, templates, fonts) are kept so they also open offline. */
-const CACHE = 'iria-v1';
+const CACHE = 'iria-v2';
 const SCOPE = new URL(self.registration.scope);
 self.addEventListener('install', e => {
   self.skipWaiting();
@@ -28,4 +28,12 @@ self.addEventListener('fetch', e => {
       return hit || net;
     }));
   }
+});
+self.addEventListener('notificationclick', e => {   // a tap on a task reminder opens the panel on «İşlər»
+  e.notification.close();
+  const url = SCOPE.href + ((e.notification.data && e.notification.data.url) || '#tasks');
+  e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(list => {
+    for (const c of list) { if (c.url.indexOf(SCOPE.href) === 0 && 'focus' in c) { c.navigate(url).catch(() => {}); return c.focus(); } }
+    return self.clients.openWindow(url);
+  }));
 });
