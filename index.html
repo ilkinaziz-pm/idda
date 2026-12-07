@@ -5200,7 +5200,7 @@ html.rail-min .side__pill{display:none}
         (!mine ? tdChip('tdchip--who', ic('user-check', 12) + esc(x.who) + (x.fu ? ' · ' + T('soruş ', 'ask ') + esc(tdShort(x.fu)) : '')) : '') +
       '</span></button>' +
       '<select class="td__st st-' + x.st + '" data-tdst="' + x.id + '" aria-label="Status">' + TD_ST.map(function (s) { return '<option value="' + s[0] + '"' + (s[0] === x.st ? ' selected' : '') + '>' + esc(T(s[1], s[2])) + '</option>'; }).join('') + '</select>' +
-      '<label class="td__due b-' + (!tdLive(x) ? 'done' : b) + (fuLate ? ' b-late' : '') + '">' + ic('calendar-clock', 13) + '<span>' + (x.due ? esc(tdDueTxt(x)) : T('tarix', 'date')) + '</span><input type="date" data-tddue="' + x.id + '" value="' + esc(x.due || '') + '" aria-label="' + T('Son tarix', 'Deadline') + '"></label>' +
+      '<label class="td__due b-' + (!tdLive(x) ? 'done' : b) + (fuLate ? ' b-late' : '') + '">' + ic('calendar-clock', 13) + '<span>' + (x.due ? esc(tdDueTxt(x)) : T('tarix', 'date')) + '</span><input type="datetime-local" data-tddue="' + x.id + '" value="' + esc(x.due ? x.due + 'T' + (x.tm || '00:00') : '') + '" aria-label="' + T('Son tarix', 'Deadline') + '"></label>' +
       '</div>' + (open && !tdPhone() ? tdEdit(x) : '') + '</li>';
   }
   function tdEdit(x) {
@@ -5281,7 +5281,7 @@ html.rail-min .side__pill{display:none}
     return '<div class="tdk pri-' + (x.pri || 'm') + (x.st === 'done' ? ' is-done' : '') + (x.st === 'backlog' ? ' is-backlog' : '') + '" data-tddrag="' + x.id + '">' +
       '<div class="tdk__top"><span class="tdgrip" data-tdgrip="' + x.id + '" title="' + T('Çəkin', 'Drag') + '" aria-hidden="true">' + ic('grip-vertical', 16) + '</span><span class="td__no">' + esc(x.no) + '</span>' + (x.cat ? tdChip('tdchip--cat', esc(x.cat)) : '') + (x.pri === 'h' ? tdChip('tdchip--h', ic('flame', 12)) : '') + '</div>' +
       '<button type="button" class="tdk__t" data-tdboardopen="' + x.id + '">' + esc(x.t) + '</button>' +
-      '<div class="tdk__m">' + '<label class="td__due tdk__due b-' + (!x.due ? 'none' : !tdLive(x) ? 'done' : tdBucket(x)) + '" title="' + esc(T('Tarixi dəyiş', 'Change the date')) + '">' + ic('calendar-clock', 12) + '<span>' + (x.due ? esc(tdDueTxt(x)) : T('tarix', 'date')) + '</span><input type="date" data-tddue="' + x.id + '" value="' + esc(x.due || '') + '" aria-label="' + esc(T('Son tarix: ', 'Deadline: ') + x.t) + '"></label>' + (!mine ? '<span class="tdk__who">' + ic('user-check', 12) + esc(x.who) + '</span>' : '') +
+      '<div class="tdk__m">' + '<label class="td__due tdk__due b-' + (!x.due ? 'none' : !tdLive(x) ? 'done' : tdBucket(x)) + '" title="' + esc(T('Tarixi və saatı dəyiş (00:00 — saatsız)', 'Change the date and time (00:00 — no time)')) + '">' + ic('calendar-clock', 12) + '<span>' + (x.due ? esc(tdDueTxt(x)) : T('tarix', 'date')) + '</span><input type="datetime-local" data-tddue="' + x.id + '" value="' + esc(x.due ? x.due + 'T' + (x.tm || '00:00') : '') + '" aria-label="' + esc(T('Son tarix: ', 'Deadline: ') + x.t) + '"></label>' + (!mine ? '<span class="tdk__who">' + ic('user-check', 12) + esc(x.who) + '</span>' : '') +
       (nx ? '<button type="button" class="tdk__nx" data-tdnext="' + x.id + '" title="' + esc(T('Növbəti status', 'Next status')) + '">' + ic('arrow-right', 14) + '</button>' : '') + '</div></div>';
   }
   function tdSheet() {   // the open task as a sheet over the board (right side on a laptop, from the bottom on a phone)
@@ -5289,7 +5289,7 @@ html.rail-min .side__pill{display:none}
     var fresh = tdUi.sheetShown !== x.id; tdUi.sheetShown = x.id;   // slide in only when it opens, not on every repaint
     return '<div class="tdsheet' + (fresh ? ' is-new' : '') + '" role="dialog" aria-modal="true" aria-label="' + esc(x.t) + '"><div class="tdsheet__in">' +
       '<div class="tdsheet__h"><span class="td__no">' + esc(x.no) + '</span><select class="td__st st-' + x.st + '" data-tdst="' + x.id + '" aria-label="Status">' + TD_ST.map(function (s) { return '<option value="' + s[0] + '"' + (s[0] === x.st ? ' selected' : '') + '>' + esc(T(s[1], s[2])) + '</option>'; }).join('') + '</select>' +
-      '<label class="td__due b-' + (!tdLive(x) ? 'done' : tdBucket(x)) + '">' + ic('calendar-clock', 13) + '<span>' + (x.due ? esc(tdDueTxt(x)) : T('tarix', 'date')) + '</span><input type="date" data-tddue="' + x.id + '" value="' + esc(x.due || '') + '" aria-label="' + T('Son tarix', 'Deadline') + '"></label>' +
+      '<label class="td__due b-' + (!tdLive(x) ? 'done' : tdBucket(x)) + '">' + ic('calendar-clock', 13) + '<span>' + (x.due ? esc(tdDueTxt(x)) : T('tarix', 'date')) + '</span><input type="datetime-local" data-tddue="' + x.id + '" value="' + esc(x.due ? x.due + 'T' + (x.tm || '00:00') : '') + '" aria-label="' + T('Son tarix', 'Deadline') + '"></label>' +
       '<button type="button" class="iconbtn tdsheet__x" data-tdsheetx aria-label="' + T('Bağla', 'Close') + '">' + ic('x', 18) + '</button></div>' + tdEdit(x) + '</div></div>';
   }
   function tdStMenu() {   // swipe left on the phone: pick a status
@@ -5439,7 +5439,7 @@ html.rail-min .side__pill{display:none}
     var t = ev.target; if (!(t instanceof Element)) return;
     if (t.dataset.tddone) { tdPatch(t.dataset.tddone, { st: t.checked ? 'done' : 'todo' }); if (t.checked) toast(T('Əla, tamamlandı.', 'Nice, done.')); tdRepaint(); return; }
     if (t.dataset.tdst) { tdPatch(t.dataset.tdst, { st: t.value }); tdRepaint(); return; }
-    if (t.dataset.tddue != null && t.dataset.tddue !== undefined && t.matches('input[data-tddue]')) { tdPatch(t.dataset.tddue, { due: t.value }); tdRepaint(); return; }
+    if (t.dataset.tddue != null && t.dataset.tddue !== undefined && t.matches('input[data-tddue]')) { var dv = t.value || '', dtm = dv.slice(11, 16); tdPatch(t.dataset.tddue, { due: dv.slice(0, 10), tm: dtm && dtm !== '00:00' ? dtm : '' }); tdRepaint(); return; }
     if (t.dataset.tdsubt) { var se = tdGet(t.dataset.tdsubt); if (se) { var sl = (se.subs || []).slice(), si = +t.dataset.i, sv = t.value.trim(); if (sl[si]) { if (sv) sl[si] = { t: sv, d: sl[si].d }; else sl.splice(si, 1); tdPatch(se.id, { subs: sl }); if (!sv) tdRepaint(); } } return; }
     if (t.dataset.tdsub) { var it = tdGet(t.dataset.tdsub); if (it) { var subs = (it.subs || []).slice(); subs[+t.dataset.i].d = t.checked; tdPatch(it.id, { subs: subs }); tdRepaint(); } return; }
     if (t.dataset.tdf && (t.tagName === 'SELECT' || t.type === 'date' || t.type === 'time')) { var p = {}; p[t.dataset.tdf] = t.value; if (t.dataset.tdf === 'tm' && t.value && !(tdGet(t.dataset.id) || {}).due) p.due = today(); tdPatch(t.dataset.id, p); tdRepaint(); return; }
