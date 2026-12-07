@@ -2109,6 +2109,21 @@ html.rail-min .side__tog .ic{transform:scaleX(-1)}
 @media (min-width:641px){html:not(.rail-min) .side .side__badge{display:none}}
 html.rail-min .side__pill{display:none}
 @media (max-width:640px){.side__pill{display:none}}
+/* categories in one tap */
+.tdcatbtn{cursor:pointer;border:0;font:inherit;font-size:11.5px;font-weight:600}
+.tdcatbtn:hover{filter:brightness(.95)}
+.tdchip--nocat{background:transparent;border:1px dashed var(--line);color:var(--muted)}
+.tdchip--nocat:hover{border-color:var(--accent);color:var(--accent-ink)}
+.tdcatchips{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.tdcatchips .tdqd__b{height:26px;font-size:12px}
+.tdcatpick{display:flex;flex-direction:column;gap:6px;padding:4px 14px 14px}
+.tdcatnew{margin-top:6px}
+.chip--nocat{border-style:dashed}
+.tdcatpick .tdstbtn{display:flex;align-items:center;justify-content:space-between;height:44px;padding:0 14px;border-radius:12px;background:var(--bg);border:0;font-weight:700;font-size:14.5px;color:var(--text);cursor:pointer;text-align:left}
+.tdcatpick .tdstbtn:hover{background:var(--accent-soft);color:var(--accent-ink)}
+.tdcatpick .tdstbtn[aria-pressed="true"]{outline:2px solid var(--accent)}
+.tdsheet--cat .tdsheet__in{width:min(420px,100%)}
+a.tdact{text-decoration:none}
 
 </style>
 <header class="bar">
@@ -5111,7 +5126,7 @@ html.rail-min .side__pill{display:none}
   }
   function tdCreate(o) {
     var items = tdAll();
-    var it = { id: tdId(), no: tdNextNo(items), t: o.t, st: o.st || (o.who && !tdMine({ who: o.who }) ? 'hold' : 'todo'), due: o.due || '', who: o.who || '', pri: o.pri || 'm', cat: o.cat || '', note: o.note || '', subs: o.subs || [], rep: o.rep || '', fu: o.fu || '', tm: o.tm || '', est: o.est || '', u: Date.now() };
+    var it = { id: tdId(), no: tdNextNo(items), t: o.t, st: o.st || (o.who && !tdMine({ who: o.who }) ? 'hold' : 'todo'), due: o.due || '', who: o.who || tdMe(), pri: o.pri || 'm', cat: o.cat || '', note: o.note || '', subs: o.subs || [], rep: o.rep || '', fu: o.fu || '', tm: o.tm || '', est: o.est || '', u: Date.now() };
     ['ch', 'src', 'from', 'mail'].forEach(function (k) { if (o[k]) it[k] = o[k]; });
     if (it.tm && !it.due) it.due = today();
     var mo = items.reduce(function (m, x) { return x.ord != null ? Math.max(m, x.ord) : m; }, -1); if (mo >= 0) it.ord = mo + 10;   // with a hand-made order, a new task joins at the end
@@ -5194,7 +5209,7 @@ html.rail-min .side__pill{display:none}
       '<span class="td__no">' + esc(x.no) + '</span>' +
       '<button type="button" class="td__t" data-tdopen="' + x.id + '" aria-expanded="' + open + '"><span class="td__title">' + esc(x.t) + '</span><span class="td__tags">' +
         (x.pri === 'h' ? tdChip('tdchip--h', ic('flame', 12) + T('Yüksək', 'High')) : x.pri === 'l' ? tdChip('tdchip--l', T('Aşağı', 'Low')) : '') +
-        (x.cat ? tdChip('tdchip--cat', esc(x.cat)) : '') + (x.rep ? tdChip('', ic('repeat-2', 12) + esc(x.rep === '7' ? T('həftəlik', 'weekly') : x.rep === '14' ? T('2 həftədən bir', 'bi-weekly') : x.rep === '30' ? T('aylıq', 'monthly') : x.rep + T(' gün', ' days'))) : '') +
+        (x.cat ? '<span class="tdchip tdchip--cat tdcatbtn" data-tdcatpick="' + x.id + '" title="' + esc(T('Kateqoriyanı dəyiş', 'Change the category')) + '">' + esc(x.cat) + '</span>' : tdLive(x) || x.st === 'backlog' ? '<span class="tdchip tdchip--nocat tdcatbtn" data-tdcatpick="' + x.id + '">+ ' + T('kateqoriya', 'category') + '</span>' : '') + (x.rep ? tdChip('', ic('repeat-2', 12) + esc(x.rep === '7' ? T('həftəlik', 'weekly') : x.rep === '14' ? T('2 həftədən bir', 'bi-weekly') : x.rep === '30' ? T('aylıq', 'monthly') : x.rep + T(' gün', ' days'))) : '') +
         (subs.length ? tdChip('', ic('list-checks', 12) + sd + '/' + subs.length) : '') + (x.note ? tdChip('', ic('notebook-pen', 12)) : '') + (+x.est ? tdChip('tdchip--est', ic('timer', 12) + tdMinTxt(x.est)) : '') + (x.ch && tdChName(x.ch) ? tdChip('tdchip--ch', ic('flag', 12) + esc(tdChName(x.ch))) : '') +
         (fuLate ? tdChip('tdchip--fu', ic('alarm-clock', 12) + T('soruşmaq vaxtıdır', 'time to follow up')) : '') + (tdStale(x) && !tdHold(x) ? tdChip('tdchip--stale', ic('hourglass', 12) + T('14+ gün toxunulmayıb', 'untouched 14+ days')) : '') +
         (!mine ? tdChip('tdchip--who', ic('user-check', 12) + esc(x.who) + (x.fu ? ' · ' + T('soruş ', 'ask ') + esc(tdShort(x.fu)) : '')) : '') +
@@ -5212,7 +5227,7 @@ html.rail-min .side__pill{display:none}
       '<label class="tdf"><span>' + T('Saat', 'Time') + '</span><input type="time" data-tdf="tm" data-id="' + x.id + '" value="' + esc(x.tm || '') + '"></label>' +
       '<div class="tdf tdf--wide"><span>' + T('Tez seç', 'Quick pick') + '</span>' + tdQdBtns(x) + '</div>' +
       '<label class="tdf"><span>' + T('Prioritet', 'Priority') + '</span>' + sel('pri', TD_PRI.map(function (p) { return [p[0], p[1], p[2]]; }), x.pri || 'm') + '</label>' +
-      '<label class="tdf"><span>' + T('Kateqoriya', 'Category') + '</span><input type="text" list="td-cats" data-tdf="cat" data-id="' + x.id + '" value="' + esc(x.cat || '') + '" placeholder="PMO, Jira…"></label>' +
+      '<label class="tdf"><span>' + T('Kateqoriya', 'Category') + '</span><input type="text" list="td-cats" data-tdf="cat" data-id="' + x.id + '" value="' + esc(x.cat || '') + '" placeholder="PMO, Jira…">' + tdCatChips(x) + '</label>' +
       '<label class="tdf"><span>' + T('Məsul', 'Owner') + '</span><input type="text" list="td-people" data-tdf="who" data-id="' + x.id + '" value="' + esc(x.who || '') + '" placeholder="' + esc(tdMe() || T('Mən', 'Me')) + '"></label>' +
       '<label class="tdf"><span>' + T('Təkrar', 'Repeat') + '</span>' + sel('rep', TD_REP, x.rep || '') + '</label>' +
       '<label class="tdf"><span>' + T('Təxmini vaxt', 'Estimate') + '</span>' + sel('est', TD_EST, x.est || '') + '</label>' + tdChSel(x) +
@@ -5233,7 +5248,7 @@ html.rail-min .side__pill{display:none}
   function tdFilter(items) {
     var q = fold(tdUi.q);
     return items.filter(function (x) {
-      if (tdUi.cat && x.cat !== tdUi.cat) return false;
+      if (tdUi.cat === '__none' ? !!x.cat : tdUi.cat && x.cat !== tdUi.cat) return false;
       if (tdUi.who === 'me' && (tdHold(x) || !tdMine(x))) return false;
       if (tdUi.who === 'wait' && !tdHold(x)) return false;
       if (tdUi.quick && !(tdLive(x) && +x.est && +x.est <= 15)) return false;
@@ -5279,7 +5294,7 @@ html.rail-min .side__pill{display:none}
   function tdCard(x) {
     var mine = tdMine(x), nx = x.st === 'backlog' ? 'todo' : x.st === 'todo' || x.st === 'hold' ? 'doing' : x.st === 'doing' ? 'done' : '';
     return '<div class="tdk pri-' + (x.pri || 'm') + (x.st === 'done' ? ' is-done' : '') + (x.st === 'backlog' ? ' is-backlog' : '') + '" data-tddrag="' + x.id + '">' +
-      '<div class="tdk__top"><span class="tdgrip" data-tdgrip="' + x.id + '" title="' + T('Çəkin', 'Drag') + '" aria-hidden="true">' + ic('grip-vertical', 16) + '</span><span class="td__no">' + esc(x.no) + '</span>' + (x.cat ? tdChip('tdchip--cat', esc(x.cat)) : '') + (x.pri === 'h' ? tdChip('tdchip--h', ic('flame', 12)) : '') + '</div>' +
+      '<div class="tdk__top"><span class="tdgrip" data-tdgrip="' + x.id + '" title="' + T('Çəkin', 'Drag') + '" aria-hidden="true">' + ic('grip-vertical', 16) + '</span><span class="td__no">' + esc(x.no) + '</span>' + (x.cat ? '<button type="button" class="tdchip tdchip--cat tdcatbtn" data-tdcatpick="' + x.id + '" title="' + esc(T('Kateqoriyanı dəyiş', 'Change the category')) + '">' + esc(x.cat) + '</button>' : '<button type="button" class="tdchip tdchip--nocat tdcatbtn" data-tdcatpick="' + x.id + '">+ ' + T('kateqoriya', 'category') + '</button>') + (x.pri === 'h' ? tdChip('tdchip--h', ic('flame', 12)) : '') + '</div>' +
       '<button type="button" class="tdk__t" data-tdboardopen="' + x.id + '">' + esc(x.t) + '</button>' +
       '<div class="tdk__m">' + '<label class="td__due tdk__due b-' + (!x.due ? 'none' : !tdLive(x) ? 'done' : tdBucket(x)) + '" title="' + esc(T('Tarixi və saatı dəyiş (00:00 — saatsız)', 'Change the date and time (00:00 — no time)')) + '">' + ic('calendar-clock', 12) + '<span>' + (x.due ? esc(tdDueTxt(x)) : T('tarix', 'date')) + '</span><input type="datetime-local" data-tddue="' + x.id + '" value="' + esc(x.due ? x.due + 'T' + (x.tm || '00:00') : '') + '" aria-label="' + esc(T('Son tarix: ', 'Deadline: ') + x.t) + '"></label>' + (!mine ? '<span class="tdk__who">' + ic('user-check', 12) + esc(x.who) + '</span>' : '') +
       (nx ? '<button type="button" class="tdk__nx" data-tdnext="' + x.id + '" title="' + esc(T('Növbəti status', 'Next status')) + '">' + ic('arrow-right', 14) + '</button>' : '') + '</div></div>';
@@ -5340,7 +5355,7 @@ html.rail-min .side__pill{display:none}
       '<div class="chips">' + who.map(function (w) { return '<button type="button" class="chip" data-tdwho="' + w[0] + '" aria-pressed="' + (tdUi.who === w[0]) + '">' + esc(w[1]) + '</button>'; }).join('') + '</div>' +
       (tdAll().some(function (x) { return x.ord != null; }) ? '<button type="button" class="chip" data-tdauto title="' + T('Əl ilə qoyulan sıranı silib tarix və prioritetə görə düz', 'Drop the hand-made order and sort by deadline and priority') + '">' + ic('rotate-ccw', 14) + T('Avtomatik sıra', 'Auto order') + '</button>' : '') +
       '<div class="chips">' + [['list', 'list-checks', T('Siyahı', 'List')], ['board', 'layout-grid', T('Lövhə', 'Board')]].map(function (v) { return '<button type="button" class="chip" data-tdview="' + v[0] + '" aria-pressed="' + (tdUi.view === v[0]) + '">' + ic(v[1], 14) + esc(v[2]) + '</button>'; }).join('') + '</div></div>' +
-      (Object.keys(cats).length ? '<div class="chips chips--scroll tdcats"><button type="button" class="chip" data-tdcat="" aria-pressed="' + (!tdUi.cat) + '">' + T('Bütün kateqoriyalar', 'All categories') + '</button>' + Object.keys(cats).sort().map(function (c) { return '<button type="button" class="chip" data-tdcat="' + esc(c) + '" aria-pressed="' + (tdUi.cat === c) + '">' + esc(c) + ' <b>' + cats[c] + '</b></button>'; }).join('') + '</div>' : '');
+      (Object.keys(cats).length || tdNoCatN() ? '<div class="chips chips--scroll tdcats"><button type="button" class="chip" data-tdcat="" aria-pressed="' + (!tdUi.cat) + '">' + T('Bütün kateqoriyalar', 'All categories') + '</button>' + (tdNoCatN() ? '<button type="button" class="chip chip--nocat" data-tdcat="__none" aria-pressed="' + (tdUi.cat === '__none') + '">' + T('Kateqoriyasız', 'No category') + ' <b>' + tdNoCatN() + '</b></button>' : '') + Object.keys(cats).sort().map(function (c) { return '<button type="button" class="chip" data-tdcat="' + esc(c) + '" aria-pressed="' + (tdUi.cat === c) + '">' + esc(c) + ' <b>' + cats[c] + '</b></button>'; }).join('') + '</div>' : '');
     var body = !all.length ? '<div class="emptybox tdempty">' + ic('list-todo', 28) + '<b>' + T('Hələ iş yoxdur', 'No tasks yet') + '</b>' + T('Yuxarıda ilk işinizi yazın və ya Excel siyahınızı aşağıdan idxal edin.', 'Type your first task above or import your Excel list below.') + '</div>'
       : tdUi.review ? tdReviewView(all) : tdUi.view === 'board' ? tdBoardView(items) : tdListView(items);
     var acts = tdActsRow(all);
@@ -5357,9 +5372,9 @@ html.rail-min .side__pill{display:none}
       var fsheet = tdUi.filterOpen ? '<div class="tdsheet tdsheet--filter is-new" role="dialog" aria-modal="true" aria-label="' + T('Filtr', 'Filter') + '"><div class="tdsheet__in"><div class="tdsheet__h"><b class="tdsheet__t">' + T('Filtr və axtarış', 'Filter and search') + '</b><button type="button" class="iconbtn tdsheet__x" data-tdfilterx aria-label="' + T('Bağla', 'Close') + '">' + ic('x', 18) + '</button></div><div class="tdfbody">' + tools + '</div><button type="button" class="btn btn--pri tdfdone" data-tdfilterx>' + T('Göstər', 'Show') + '</button></div></div>' : '';
       var asheet = tdUi.addOpen ? '<div class="tdsheet tdsheet--add is-new" role="dialog" aria-modal="true" aria-label="' + T('Yeni iş', 'New task') + '"><div class="tdsheet__in"><div class="tdsheet__h"><b class="tdsheet__t">' + T('Yeni iş', 'New task') + '</b><button type="button" class="iconbtn tdsheet__x" data-tdaddx aria-label="' + T('Bağla', 'Close') + '">' + ic('x', 18) + '</button></div>' + add.replace('<p class="tdadd__h">', '<p class="tdadd__h is-on">') + '</div></div>' : '';
       return '<div class="tdpage tdpage--phone' + (tdSelOn() ? ' is-selmode' : '') + '">' + (gbOn ? '' : gb) + '<div class="tdtop">' + head + (gbOn ? gb : '') + '</div>' + mbar + acts + body + io + tdExtraSheets() + (tdSelOn() ? tdBulkBar() : '') +
-        '<button type="button" class="tdfab" data-tdfab aria-label="' + T('Yeni iş', 'New task') + '">' + ic('plus', 26) + '</button>' + fsheet + asheet + (tdUi.view === 'board' ? '' : tdStMenu()) + '</div>';
+        '<button type="button" class="tdfab" data-tdfab aria-label="' + T('Yeni iş', 'New task') + '">' + ic('plus', 26) + '</button>' + fsheet + asheet + (tdUi.view === 'board' ? '' : tdStMenu()) + tdCatMenu() + '</div>';
     }
-    return '<div class="tdpage' + (tdSelOn() ? ' is-selmode' : '') + '">' + (gbOn ? '' : gb) + '<div class="tdtop">' + head + (gbOn ? gb : '') + '</div>' + add + acts + tools + body + io + tdExtraSheets() + (tdSelOn() ? tdBulkBar() : '') + '</div>';
+    return '<div class="tdpage' + (tdSelOn() ? ' is-selmode' : '') + '">' + (gbOn ? '' : gb) + '<div class="tdtop">' + head + (gbOn ? gb : '') + '</div>' + add + acts + tools + body + io + tdExtraSheets() + (tdSelOn() ? tdBulkBar() : '') + tdCatMenu() + '</div>';
   }
   function todoHomeCard() {
     tdMigrateHold();
@@ -5372,7 +5387,7 @@ html.rail-min .side__pill{display:none}
       '<div class="tdhome__s">' + (s.late ? '<span class="is-hot">' + ic('triangle-alert', 14) + s.late + T(' gecikir', ' overdue') + '</span>' : '') + '<span>' + ic('zap', 14) + s.today + T(' bu gün', ' today') + '</span><span>' + ic('calendar-days', 14) + s.week + T(' bu həftə', ' this week') + '</span>' +
       (s.waitDue ? '<span class="is-warm">' + ic('user-check', 14) + s.waitDue + T(' nəfərdən soruşmaq vaxtıdır', ' to follow up') + '</span>' : '') + tdLoadTxt(tdLoad(all)) +
       (new Date().getDay() === 5 && tdReviewLeft(all) ? '<a class="tdhome__rv" href="#tasks" data-tdreviewgo>' + ic('check-check', 14) + T('Həftəlik baxış vaxtıdır', 'Time for the weekly review') + ' · ' + tdReviewLeft(all) + '</a>' : '') + '</div>' +
-      (list.length ? '<ul class="tdl tdl--home">' + list.map(tdRow).join('') + '</ul>' : '<div class="okbox">' + ic('circle-check', 18) + T('Bu həftə üçün tarixli iş qalmayıb.', 'Nothing dated is left for this week.') + '</div>') + '</section>';
+      tdCatMenu() + (list.length ? '<ul class="tdl tdl--home">' + list.map(tdRow).join('') + '</ul>' : '<div class="okbox">' + ic('circle-check', 18) + T('Bu həftə üçün tarixli iş qalmayıb.', 'Nothing dated is left for this week.') + '</div>') + '</section>';
   }
 
   /* ── events ── */
@@ -5420,6 +5435,9 @@ html.rail-min .side__pill{display:none}
     if ((b = t.closest('[data-tdbtab]'))) { tdUi.btab = b.dataset.tdbtab; tdRepaint(); return; }
     if ((b = t.closest('[data-tdsetst]'))) { tdPatch(b.dataset.id, { st: b.dataset.tdsetst }); tdUi.stMenu = ''; tdRepaint(); toast(T('Status: ', 'Status: ') + b.textContent); return; }
     if (t.closest('[data-tdstx]') || (t.classList && t.classList.contains('tdsheet--menu'))) { tdUi.stMenu = ''; tdRepaint(); return; }
+    if ((b = t.closest('[data-tdcatpick]'))) { ev.preventDefault(); tdUi.catMenu = b.dataset.tdcatpick; tdRepaint(); setTimeout(function () { var n = document.getElementById('td-newcat'); if (n && !tdPhone()) n.focus(); }, 60); return; }
+    if ((b = t.closest('[data-tdsetcat]'))) { tdPatch(b.dataset.id, { cat: b.dataset.tdsetcat }); tdUi.catMenu = ''; tdRepaint(); toast(b.dataset.tdsetcat ? T('Kateqoriya: ', 'Category: ') + b.dataset.tdsetcat : T('Kateqoriya silindi.', 'Category removed.')); return; }
+    if (t.closest('[data-tdcatx]') || (t.classList && t.classList.contains('tdsheet--cat'))) { tdUi.catMenu = ''; tdRepaint(); return; }
     if ((b = t.closest('[data-tdopen]'))) { tdUi.open = tdUi.open === b.dataset.tdopen ? '' : b.dataset.tdopen; tdRepaint(); return; }
     if ((b = t.closest('[data-tdboardopen]'))) { tdUi.open = b.dataset.tdboardopen; tdRepaint(); return; }   // the board stays; the task opens in a sheet over it
     if (t.closest('[data-tdsheetx]') || (t.classList && t.classList.contains('tdsheet'))) { tdUi.open = ''; tdRepaint(); return; }
@@ -5487,7 +5505,7 @@ html.rail-min .side__pill{display:none}
   document.addEventListener('pointerdown', function (ev) {
     if (ev.button > 0) return;
     var t = ev.target instanceof Element ? ev.target : null; if (!t) return;
-    var grip = t.closest('[data-tdgrip]'), card = !grip && ev.pointerType === 'mouse' && t.closest('.tdk') && !t.closest('.tdk__nx, select, input, a, label') ? t.closest('.tdk') : null;   // the title button too: a short click still opens it
+    var grip = t.closest('[data-tdgrip]'), card = !grip && ev.pointerType === 'mouse' && t.closest('.tdk') && !t.closest('.tdk__nx, select, input, a, label, [data-tdcatpick]') ? t.closest('.tdk') : null;   // the title button too: a short click still opens it
     if (!grip && !card) return;
     var el = tdItemEl(grip || card); if (!el || el.closest('.tdl--home') || el.closest('.tdsheet')) return;
     tdDrag = { el: el, id: tdIdOf(el), box: tdBox(el), x: ev.clientX, y: ev.clientY, on: !!grip, target: null, after: false, col: null };
@@ -6089,6 +6107,27 @@ html.rail-min .side__pill{display:none}
   });
   window.addEventListener('hashchange', function () { tdUi.selMode = false; tdUi.sel = {}; tdUi.report = false; tdUi.tpl = false; tdUi.notes = false; });
   window.__td = { imp: tdImport, exp: tdExport, quick: tdParseQuick, notes: tdParseNotes, paste: tdPasteLines, report: tdReport, ics: tdIcs, load: tdLoad, review: tdReviewSets };
+
+  /* ── categories in one tap: chips in the task form and a picker from any row or card ── */
+  function tdCatList() { var c = tdCats(); return Object.keys(c).sort(function (a, b) { return (c[b] - c[a]) || (fold(a) < fold(b) ? -1 : 1); }); }
+  function tdNoCatN() { return tdAll().filter(function (x) { return !x.cat && (tdLive(x) || x.st === 'backlog'); }).length; }
+  function tdCatChips(x) {
+    var L = tdCatList().slice(0, 10); if (!L.length) return '';
+    return '<span class="tdcatchips">' + L.map(function (c) { return '<button type="button" class="tdqd__b" data-tdsetcat="' + esc(c) + '" data-id="' + x.id + '" aria-pressed="' + (x.cat === c) + '">' + esc(c) + '</button>'; }).join('') + '</span>';
+  }
+  function tdCatMenu() {
+    var x = tdUi.catMenu && tdGet(tdUi.catMenu); if (!x) return '';
+    var L = tdCatList();
+    return '<div class="tdsheet tdsheet--menu tdsheet--cat is-new" role="dialog" aria-modal="true" aria-label="' + T('Kateqoriya', 'Category') + '"><div class="tdsheet__in"><div class="tdsheet__h"><b class="tdsheet__t">' + esc(x.t) + '</b><button type="button" class="iconbtn tdsheet__x" data-tdcatx aria-label="' + T('Bağla', 'Close') + '">' + ic('x', 18) + '</button></div>' +
+      '<div class="tdcatpick">' + (L.length ? L.map(function (c) { return '<button type="button" class="tdstbtn" data-tdsetcat="' + esc(c) + '" data-id="' + x.id + '" aria-pressed="' + (x.cat === c) + '">' + esc(c) + (x.cat === c ? ic('check', 16) : '') + '</button>'; }).join('') : '<p class="tdxs__p">' + T('Hələ kateqoriya yoxdur — aşağıda ilkini yazın.', 'No categories yet — type the first one below.') + '</p>') +
+      '<form class="tdsubform tdcatnew" data-tdnewcat="' + x.id + '" autocomplete="off"><input type="text" class="tdsubadd" id="td-newcat" enterkeyhint="done" placeholder="' + T('Yeni kateqoriya…', 'New category…') + '" aria-label="' + T('Yeni kateqoriya', 'New category') + '"><button type="submit" class="tdsubbtn" aria-label="' + T('Əlavə et', 'Add') + '">' + ic('plus', 18) + '</button></form>' +
+      (x.cat ? '<button type="button" class="tdarch" data-tdsetcat="" data-id="' + x.id + '">' + ic('x', 14) + T('Kateqoriyanı sil', 'Remove the category') + '</button>' : '') + '</div></div></div>';
+  }
+  document.addEventListener('submit', function (ev) {
+    var f = ev.target; if (!f || !f.dataset || !f.dataset.tdnewcat) return;
+    ev.preventDefault(); var v = ((f.querySelector('input') || {}).value || '').trim(); if (!v) return;
+    tdPatch(f.dataset.tdnewcat, { cat: v }); tdUi.catMenu = ''; tdRepaint(); toast(T('Kateqoriya: ', 'Category: ') + v);
+  });
 
   /* ── the assistant ─────────────────────────────────────────────────────────────────────────
      Requests are saved under «ai:req» in the synced data (the private «data» branch). A scheduled Claude task
