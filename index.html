@@ -2185,6 +2185,49 @@ a.tdact{text-decoration:none}
 @media (max-width:640px){.mtgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.mtrow{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"when st" "b b"}.mtrow__when{grid-area:when}.mtrow__st{grid-area:st}.mtrow__b{grid-area:b}.mtrow>.ic{display:none}.mthead__t{font-size:22px}}
 .mtsearch{flex:none !important;height:44px;min-height:0;display:flex;align-items:center;border-radius:12px}
 .mtsearch input{height:100%}
+/* meetings stage 2 */
+.mttpl{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:-2px 0 10px;font-size:12.5px;color:var(--muted)}
+.mttpl--in{margin:8px 0 0}
+.mtdaysel{display:flex;align-items:center;gap:6px;margin:0 0 10px;font-size:13px;font-weight:600;color:var(--accent-ink)}
+.mthead__m .tdqd__b{margin-left:auto}
+.mth small{font:400 12px/1.2 var(--font-body);color:var(--muted);margin-left:6px}
+.mtopen{border:1.5px solid color-mix(in srgb,var(--warn) 30%,transparent)}
+.mtlist--mini .mtrow{grid-template-columns:96px minmax(0,1fr) auto;box-shadow:none;background:var(--bg)}
+.mtlist--mini .mtrow>.ic{display:none}
+.mtsave{position:sticky;bottom:12px;z-index:30;display:flex;align-items:center;gap:12px;justify-content:flex-end;margin-top:12px;padding:10px 12px;border-radius:16px;background:var(--surface);box-shadow:var(--shadow);border:1px solid var(--line)}
+.mtsave__st{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;margin-right:auto}
+.mtsave__st.is-ok{color:var(--ok)}.mtsave__st.is-busy{color:var(--muted)}
+.mtsave .btn{height:40px;padding:0 20px}
+.mtcal{margin-top:16px}
+.mtcal__h{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.mtcal__h .mth{margin:0}
+.mtcal__nav{display:flex;align-items:center;gap:6px;margin-left:auto}
+.mtcal__nav b{min-width:130px;text-align:center;font-size:14px}
+.mtc__w,.mtc__g{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.mtc__w span{font-size:11px;font-weight:700;color:var(--muted);text-align:center;padding:2px 0}
+.mtc__d{min-height:92px;border-radius:10px;background:var(--bg);padding:4px;display:flex;flex-direction:column;gap:3px;min-width:0}
+.mtc__d.is-out{opacity:.45}
+.mtc__d.is-today{box-shadow:inset 0 0 0 2px var(--accent)}
+.mtc__d.is-sel{background:var(--accent-soft)}
+.mtc__n{align-self:flex-start;border:0;background:none;font-size:12px;font-weight:700;color:var(--text-soft);cursor:pointer;padding:2px 5px;border-radius:6px}
+.mtc__n:hover{background:var(--surface);color:var(--accent-ink)}
+.mtc__m{display:block;font-size:11px;line-height:1.3;padding:2px 5px;border-radius:5px;background:var(--m3-bg);color:var(--m3-fg);text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mtc__m.is-done{background:var(--bg-2);color:var(--muted)}
+.mtc__more,.mtc__t{font-size:10.5px;color:var(--muted);padding:0 5px}
+.mtc__t{color:var(--warn)}
+.repmt{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.repmt>li{padding:8px 10px;border-radius:10px;background:var(--bg)}
+.repmt b a{color:var(--text);text-decoration:none}
+.repmt small{display:block;font-size:11.5px;color:var(--muted)}
+.repmt ul{margin:4px 0 0;padding-left:18px;font-size:13px}
+@media (max-width:640px){
+  .mtc__d{min-height:54px;padding:2px}
+  .mtc__m{font-size:0;height:7px;padding:0;border-radius:4px}
+  .mtc__t{font-size:0;height:6px;width:6px;padding:0;border-radius:50%;background:var(--warn)}
+  .mtc__more{display:none}
+  .mtsave{bottom:calc(var(--navh) + 10px + env(safe-area-inset-bottom,0px))}
+  .mthead__m .tdqd__b{margin-left:0}
+}
 
 </style>
 <header class="bar">
@@ -6529,6 +6572,7 @@ a.tdact{text-decoration:none}
     L.push(T('Bitən iş: ', 'Done: ') + s.done + (s.avg_days != null ? T(' · orta ', ' · average ') + s.avg_days + T(' gün', ' days') : '') + (s.ontime_pct != null ? T(' · vaxtında ', ' · on time ') + s.ontime_pct + '%' : '') + (s.done_high ? T(' · yüksək prioritetli ', ' · high priority ') + s.done_high : ''), '');
     L.push(T('BİTƏN İŞLƏR', 'DONE'));
     (r.done || []).forEach(function (x) { L.push('• ' + x.t + (x.cat ? ' [' + x.cat + ']' : '') + ' — ' + aiDays(x.days) + (x.ontime === false ? T(', gecikmə ilə', ', late') : '') + ((x.val || x.aval) ? '\n  ' + T('Dəyər: ', 'Value: ') + (x.val || x.aval) : '')); });
+    if ((r.meetings || []).length) { L.push('', T('GÖRÜŞLƏR VƏ QƏRARLAR', 'MEETINGS AND DECISIONS')); r.meetings.forEach(function (mm) { L.push('• ' + mm.t + ' — ' + tdShort(mm.d)); (mm.dec || []).forEach(function (d) { L.push('  ✓ ' + d); }); }); }
     L.push('', T('AÇIQ İŞLƏR', 'OPEN'));
     (r.open || []).forEach(function (x) { L.push('• ' + x.t + ' — ' + aiStName(x.st) + (x.due ? T(', son tarix ', ', due ') + tdShort(x.due) : '') + (x.late ? T(', ' + x.late + ' gün gecikir', ', ' + x.late + ' days late') : '') + (x.age != null ? T(', ' + x.age + ' gündür açıqdır', ', open ' + x.age + ' days') : '')); });
     if ((r.hold || []).length) { L.push('', 'ON HOLD'); r.hold.forEach(function (x) { L.push('• ' + x.t + (x.who ? ' — ' + x.who : '') + (x.days != null ? T(', ' + x.days + ' gündür', ', ' + x.days + ' days') : '')); }); }
@@ -6553,12 +6597,13 @@ a.tdact{text-decoration:none}
     return '<div class="rep">' +
       '<section class="repval"><h4>' + ic('sparkles', 16) + T('Qatdığım dəyər', 'The value I added') + '</h4>' +
         ((r.vsum || []).length ? '<ul>' + r.vsum.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' : '<p class="tdxs__p">' + T('Asistent bu həftənin xülasəsini hələ yazmayıb.', 'The assistant has not written this week’s summary yet.') + '</p>') +
-        '<div class="reptiles">' + tile(s.done || 0, T('iş bitdi', 'tasks done'), 'is-ok') + tile(s.avg_days != null ? s.avg_days : '—', T('orta həll müddəti (gün)', 'average days to finish')) + tile(s.ontime_pct != null ? s.ontime_pct + '%' : '—', T('vaxtında bitən', 'done on time')) + tile(s.done_high || 0, T('yüksək prioritetli', 'high priority')) + '</div>' +
+        '<div class="reptiles">' + tile(s.done || 0, T('iş bitdi', 'tasks done'), 'is-ok') + tile(s.avg_days != null ? s.avg_days : '—', T('orta həll müddəti (gün)', 'average days to finish')) + tile(s.ontime_pct != null ? s.ontime_pct + '%' : '—', T('vaxtında bitən', 'done on time')) + tile(s.done_high || 0, T('yüksək prioritetli', 'high priority')) + (s.meetings != null ? tile(s.meetings + ' / ' + (s.decisions || 0), T('görüş / qərar', 'meetings / decisions')) : '') + '</div>' +
         (cats.length ? '<div class="repcats">' + cats.map(function (c) { return '<div class="repcat"><span>' + esc(c[0]) + '</span><i><em style="width:' + Math.round(c[1] / mx * 100) + '%"></em></i><b>' + c[1] + '</b></div>'; }).join('') + '</div>' : '') + '</section>' +
       '<h4 class="reph">' + ic('circle-check', 15) + T('Bu həftə bitən işlər', 'Done this week') + ' <span class="tdg__n">' + (r.done || []).length + '</span></h4>' +
       table([T('İş', 'Task'), T('Neçə günə', 'Days'), T('Dəyər', 'Value')], (r.done || []).map(function (x) {
         return '<tr><td><b>' + esc(x.t) + '</b><small>' + esc([x.cat, (x.created ? tdShort(x.created) : '?') + ' → ' + tdShort(x.doneAt), x.ontime === false ? T('gecikmə ilə', 'late') : x.ontime ? T('vaxtında', 'on time') : '', x.subs && x.subs[1] ? x.subs[0] + '/' + x.subs[1] + T(' addım', ' steps') : ''].filter(Boolean).join(' · ')) + '</small></td><td class="num">' + esc(aiDays(x.days)) + '</td><td>' + (x.val ? esc(x.val) : x.aval ? esc(x.aval) + ' <span class="repai">' + T('asistent', 'assistant') + '</span>' : '<span class="repnone">' + T('işin kartında «Dəyər / nəticə» yazın', 'write it in the task’s “Value / result”') + '</span>') + '</td></tr>';
       })) +
+      ((r.meetings || []).length ? '<h4 class="reph">' + ic('users', 15) + T('Görüşlər və qərarlar', 'Meetings and decisions') + ' <span class="tdg__n">' + r.meetings.length + '</span></h4><ul class="repmt">' + r.meetings.map(function (mm) { return '<li><b>' + (mm.id ? '<a href="#g-' + esc(mm.id) + '">' + esc(mm.t) + '</a>' : esc(mm.t)) + '</b><small>' + esc(tdShort(mm.d) + (mm.tm ? ' ' + mm.tm : '') + (mm.st === 'done' ? T(' · keçirildi', ' · held') : '') + (mm.tasks ? ' · ' + mm.tasks + T(' iş', ' tasks') : '')) + '</small>' + (mm.dec && mm.dec.length ? '<ul>' + mm.dec.map(function (d) { return '<li>' + esc(d) + '</li>'; }).join('') + '</ul>' : '') + '</li>'; }).join('') + '</ul>' : '') +
       '<h4 class="reph">' + ic('list-todo', 15) + T('Açıq işlər', 'Open tasks') + ' <span class="tdg__n">' + (r.open || []).length + '</span>' + (s.late ? ' <span class="tdchip tdchip--fu">' + s.late + T(' gecikir', ' overdue') + '</span>' : '') + '</h4>' +
       table([T('İş', 'Task'), 'Status', T('Son tarix', 'Deadline'), T('Açıqdır', 'Open for')], (r.open || []).map(function (x) {
         return '<tr' + (x.late ? ' class="is-late"' : '') + '><td><b>' + esc(x.t) + '</b>' + (x.cat ? '<small>' + esc(x.cat) + '</small>' : '') + '</td><td>' + esc(aiStName(x.st)) + '</td><td>' + (x.due ? esc(tdShort(x.due)) + (x.late ? '<small>' + T(x.late + ' gün gecikir', x.late + ' days late') + '</small>' : '') : '—') + '</td><td class="num">' + esc(aiDays(x.age)) + '</td></tr>';
@@ -6649,7 +6694,7 @@ a.tdact{text-decoration:none}
         '<div class="dbtiles">' + '<div class="reptile is-ok"><b>' + (s.done || 0) + dbDelta(s.done, p.done, 'up') + '</b><span>' + T('iş bitdi', 'tasks done') + '</span></div>' +
           '<div class="reptile"><b>' + (s.avg_days != null ? s.avg_days : '—') + dbDelta(s.avg_days, p.avg_days, 'down') + '</b><span>' + T('orta həll müddəti (gün)', 'average days to finish') + '</span></div>' +
           '<div class="reptile"><b>' + (s.ontime_pct != null ? s.ontime_pct + '%' : '—') + dbDelta(s.ontime_pct, p.ontime_pct, 'up') + '</b><span>' + T('vaxtında bitən', 'done on time') + '</span></div>' +
-          '<div class="reptile"><b>' + (s.done_high || 0) + '</b><span>' + T('yüksək prioritetli', 'high priority') + '</span></div></div>' +
+          '<div class="reptile"><b>' + (s.done_high || 0) + '</b><span>' + T('yüksək prioritetli', 'high priority') + '</span></div>' + (s.meetings != null ? '<div class="reptile"><b>' + s.meetings + ' / ' + (s.decisions || 0) + '</b><span>' + T('görüş / qərar', 'meetings / decisions') + '</span></div>' : '') + '</div>' +
         (prev ? '<p class="dbsub">' + T('▲▼ — ötən hesabatla (', '▲▼ — against the previous report (') + esc(tdShort(prev.from) + ' – ' + tdShort(prev.to)) + ')</p>' : '') +
         aiRepView(sel).replace(/<section class="repval">[\s\S]*?<\/section>/, '') + '</section>';
     }
@@ -6694,7 +6739,7 @@ a.tdact{text-decoration:none}
   function mtSave(items, del) { var d = store.get('mt', null) || {}; store.set('mt', { items: items, del: del || d.del || {} }); }
   function mtPatch(id, p) { var L = mtAll(); L.forEach(function (x) { if (x.id === id) { Object.keys(p).forEach(function (k) { x[k] = p[k]; }); x.u = Date.now(); } }); mtSave(L); }
   function mtCreate(o) {
-    var L = mtAll(), m = { id: 'g' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), t: o.t || T('Görüş', 'Meeting'), d: o.d || today(), tm: o.tm || '', te: '', st: o.st || 'plan', ppl: o.ppl || [], cat: o.cat || '', ch: '', ag: '', notes: '', dec: [], tasks: [], u: Date.now() };
+    var L = mtAll(), m = { id: 'g' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), t: o.t || T('Görüş', 'Meeting'), d: o.d || today(), tm: o.tm || '', te: '', st: o.st || 'plan', ppl: o.ppl || [], cat: o.cat || '', ch: '', ag: o.ag || '', notes: '', dec: [], tasks: [], rep: o.rep || '', series: o.series || '', u: Date.now() };
     L.push(m); mtSave(L); return m;
   }
   function mtSort(a, b) { var A = a.d + ' ' + (a.tm || '99:99'), B = b.d + ' ' + (b.tm || '99:99'); return A < B ? -1 : A > B ? 1 : 0; }
@@ -6721,7 +6766,9 @@ a.tdact{text-decoration:none}
       : group('today', T('Bu gün', 'Today'), 'zap', tod) + group('up', T('Qarşıdakı', 'Coming up'), 'calendar-days', up) +
         group('past', T('Keçmiş', 'Past'), 'archive', shownPast, past.length > shownPast.length ? '<button type="button" class="tdqd__b mtmore" data-mtpast>' + T('hamısını göstər (' + past.length + ')', 'show all (' + past.length + ')') + '</button>' : '') +
         (!tod.length && !up.length && !shownPast.length ? '<div class="emptybox">' + T('Bu axtarışa uyğun görüş yoxdur.', 'No meetings match.') + '</div>' : '');
-    return '<div class="col col--wide mtpage">' + pageHead('users', T('Görüşlər', 'Meetings'), T('Görüşün gündəliyi, qeydləri, qərarları və tapşırıqları bir yerdə. Qeyddəki tapşırıqlar bir toxunuşla «İşlər»ə keçir.', 'Agenda, notes, decisions and tasks of each meeting in one place. Tasks in the notes go to “Tasks” in one tap.')) + add + search + body + '</div>';
+    var tpl = '<div class="mttpl"><span>' + T('Şablonla:', 'From a template:') + '</span>' + MT_TPL.map(function (x, i) { return '<button type="button" class="tdqd__b" data-mttpl="' + i + '" aria-pressed="' + (mtUi.tpl === i) + '" title="' + esc(T('Gündəlik hazır gəlir: ', 'Comes with an agenda: ') + x.ag.split('\n').join(' · ')) + '">' + esc(x.n) + '</button>'; }).join('') + '</div>' +
+      (mtUi.newDate ? '<p class="mtdaysel">' + ic('calendar-days', 14) + T('Yeni görüş ' + tdShort(mtUi.newDate) + ' tarixinə yaradılacaq', 'The new meeting goes on ' + tdShort(mtUi.newDate)) + ' <button type="button" class="tdx" data-mtdayx aria-label="' + T('Tarixi sıfırla', 'Clear the date') + '">' + ic('x', 14) + '</button></p>' : '');
+    return '<div class="col col--wide mtpage">' + pageHead('users', T('Görüşlər', 'Meetings'), T('Görüşün gündəliyi, qeydləri, qərarları və tapşırıqları bir yerdə. Qeyddəki tapşırıqlar bir toxunuşla «İşlər»ə keçir.', 'Agenda, notes, decisions and tasks of each meeting in one place. Tasks in the notes go to “Tasks” in one tap.')) + add + tpl + search + body + mtCal() + '</div>';
   }
 
   /* ── one meeting (#g-<id>) ── */
@@ -6733,9 +6780,11 @@ a.tdact{text-decoration:none}
     var inp = function (k, type, extra) { return '<input type="' + type + '" data-mtf="' + k + '" data-id="' + m.id + '" value="' + esc(m[k] || '') + '"' + (extra || '') + '>'; };
     var head = '<a class="bk libback" href="#gorusler">' + ic('chevron-left', 16) + T('Görüşlər', 'Meetings') + '</a>' +
       '<header class="mthead"><input class="mthead__t" type="text" data-mtf="t" data-id="' + m.id + '" value="' + esc(m.t) + '" aria-label="' + T('Görüşün adı', 'Meeting name') + '">' +
-      '<div class="mthead__m"><span class="mtrow__st st-' + m.st + '">' + (m.st === 'done' ? T('keçirildi', 'held') : T('planlı', 'planned')) + '</span><span>' + ic('calendar-clock', 14) + esc(mtWhen(m)) + '</span>' + (tk.length ? '<span>' + ic('list-checks', 14) + tk.length + T(' iş', ' tasks') + '</span>' : '') + '</div></header>';
+      '<div class="mthead__m"><span class="mtrow__st st-' + m.st + '">' + (m.st === 'done' ? T('keçirildi', 'held') : T('planlı', 'planned')) + '</span><span>' + ic('calendar-clock', 14) + esc(mtWhen(m)) + '</span>' + (tk.length ? '<span>' + ic('list-checks', 14) + tk.length + T(' iş', ' tasks') + '</span>' : '') + (m.rep ? '<span>' + ic('repeat-2', 14) + (m.rep === '7' ? T('hər həftə', 'weekly') : m.rep === '14' ? T('2 həftədən bir', 'bi-weekly') : T('hər ay', 'monthly')) + '</span>' : '') +
+      '<button type="button" class="tdqd__b tdqd__b--ai" data-mtai="' + m.id + '">' + ic('sparkles', 14) + T('Asistent: görüşə hazırla', 'Assistant: prepare the meeting') + '</button></div></header>';
     var facts = '<section class="sec lite mtcard"><div class="mtgrid">' +
       f(T('Tarix', 'Date'), inp('d', 'date')) + f(T('Başlayır', 'Starts'), inp('tm', 'time')) + f(T('Bitir', 'Ends'), inp('te', 'time')) +
+      f(T('Təkrar', 'Repeat'), '<select data-mtf="rep" data-id="' + m.id + '">' + [['', T('Təkrarlanmır', 'Does not repeat')], ['7', T('Hər həftə', 'Every week')], ['14', T('İki həftədən bir', 'Every two weeks')], ['30', T('Hər ay', 'Every month')]].map(function (r) { return '<option value="' + r[0] + '"' + ((m.rep || '') === r[0] ? ' selected' : '') + '>' + esc(r[1]) + '</option>'; }).join('') + '</select>') +
       f('Status', '<select data-mtf="st" data-id="' + m.id + '"><option value="plan"' + (m.st !== 'done' ? ' selected' : '') + '>' + T('Planlı', 'Planned') + '</option><option value="done"' + (m.st === 'done' ? ' selected' : '') + '>' + T('Keçirildi', 'Held') + '</option></select>') +
       '<div class="tdf tdf--wide"><span>' + T('İştirakçılar', 'Attendees') + '</span><div class="mtppl">' + (m.ppl || []).map(function (p, i) { return '<span class="mtp">' + esc(p) + '<button type="button" data-mtpplx="' + i + '" data-id="' + m.id + '" aria-label="' + esc(T('Çıxar: ', 'Remove: ') + p) + '">' + ic('x', 12) + '</button></span>'; }).join('') +
         '<form class="mtpadd" data-mtpadd="' + m.id + '" autocomplete="off"><input type="text" list="mt-people" placeholder="' + T('ad yazın…', 'type a name…') + '" aria-label="' + T('İştirakçı əlavə et', 'Add an attendee') + '"></form></div>' +
@@ -6757,7 +6806,8 @@ a.tdact{text-decoration:none}
     var proto = '<section class="sec lite mtcard mtproto"><h3 class="mth">' + ic('file-text', 16) + T('Protokol', 'Minutes') + '</h3><p class="tdxs__p">' + T('Qərarlar, tapşırıqlar (kim, nə, nə vaxta) və qeydlər hazır mətn kimi.', 'Decisions, tasks (who, what, when) and notes as ready text.') + '</p>' +
       '<div class="tdxs__a"><button type="button" class="btn btn--pri" data-mtcopy="' + m.id + '">' + ic('copy', 15) + T('Protokolu kopyala', 'Copy the minutes') + '</button><a class="btn" href="' + esc(mtMailto(m)) + '">' + ic('external-link', 15) + T('Məktub kimi aç', 'Open as an email') + '</a>' +
       (m.st !== 'done' ? '<button type="button" class="btn" data-mtheld="' + m.id + '">' + ic('circle-check', 15) + T('Keçirildi kimi qeyd et', 'Mark as held') + '</button>' : '') + '<button type="button" class="btn btn--ghost" data-mtdel="' + m.id + '">' + ic('trash-2', 15) + T('Sil', 'Delete') + '</button></div></section>';
-    return '<div class="col col--wide mtpage mtone">' + head + facts + '<div class="mtcols"><div>' + text('ag', T('Gündəlik', 'Agenda'), 'list-ordered', T('Müzakirə olunacaq məsələlər — hər biri yeni sətirdə', 'Topics to discuss — one per line'), 4) + text('notes', T('Qeydlər', 'Notes'), 'notebook-pen', T('Görüş zamanı yazın. Tapşırıqları «- Ad: iş tarix» kimi yazsanız, aşağıda bir toxunuşla «İşlər»ə keçər.', 'Write during the meeting. Write tasks as “- Name: task date” and they go to “Tasks” in one tap below.'), 12) + '</div><div>' + dec + tasks + proto + '</div></div></div>';
+    var agTpl = !String(m.ag || '').trim() ? '<div class="mttpl mttpl--in"><span>' + T('Gündəlik şablonu:', 'Agenda template:') + '</span>' + MT_TPL.map(function (x, i) { return '<button type="button" class="tdqd__b" data-mttplag="' + i + '" data-id="' + m.id + '">' + esc(x.n) + '</button>'; }).join('') + '</div>' : '';
+    return '<div class="col col--wide mtpage mtone">' + head + facts + mtOpenBox(m) + '<div class="mtcols"><div>' + text('ag', T('Gündəlik', 'Agenda'), 'list-ordered', T('Müzakirə olunacaq məsələlər — hər biri yeni sətirdə', 'Topics to discuss — one per line'), 4).replace('</section>', agTpl + '</section>') + text('notes', T('Qeydlər', 'Notes'), 'notebook-pen', T('Görüş zamanı yazın. Tapşırıqları «- Ad: iş tarix» kimi yazsanız, aşağıda bir toxunuşla «İşlər»ə keçər.', 'Write during the meeting. Write tasks as “- Name: task date” and they go to “Tasks” in one tap below.'), 12) + '</div><div>' + dec + tasks + proto + mtSeriesBox(m) + '</div></div>' + mtSaveBar(m) + '</div>';
   }
   function mtProtocol(m) {
     var L = [T('Görüş: ', 'Meeting: ') + m.t, T('Tarix: ', 'Date: ') + tdShort(m.d) + (m.tm ? ', ' + m.tm + (m.te ? '–' + m.te : '') : '')];
@@ -6784,10 +6834,10 @@ a.tdact{text-decoration:none}
   document.addEventListener('submit', function (ev) {
     var f = ev.target; if (!f) return;
     if (f.id === 'mt-add') {
-      ev.preventDefault(); var inp = document.getElementById('mt-new'), v = inp && inp.value.trim(); if (!v) return;
-      var o = tdParseQuick(v), ppl = []; String(v).replace(/(?:^|\s)@([^\s#@!]+)/g, function (a, n) { ppl.push(n.replace(/_/g, ' ')); return a; });
-      var m = mtCreate({ t: o.t, d: o.due || today(), tm: o.tm || '', cat: o.cat || '', ppl: ppl });
-      inp.value = ''; go('g-' + m.id); return;
+      ev.preventDefault(); var inp = document.getElementById('mt-new'), v = inp && inp.value.trim(), tp = mtUi.tpl != null ? MT_TPL[mtUi.tpl] : null; if (!v && !tp) return;
+      var o = tdParseQuick(v || ''), ppl = []; String(v).replace(/(?:^|\s)@([^\s#@!]+)/g, function (a, n) { ppl.push(n.replace(/_/g, ' ')); return a; });
+      var m = mtCreate({ t: o.t || (tp ? tp.n : ''), d: o.due || mtUi.newDate || today(), tm: o.tm || '', cat: o.cat || '', ppl: ppl, ag: tp ? tp.ag : '', rep: tp && tp.rep ? tp.rep : '' });
+      inp.value = ''; mtUi.tpl = null; mtUi.newDate = ''; go('g-' + m.id); return;
     }
     if (f.dataset && f.dataset.mtpadd) { ev.preventDefault(); var pi = f.querySelector('input'), pv = pi && pi.value.trim(); if (!pv) return; var m1 = mtGet(f.dataset.mtpadd); if (!m1) return; var P = (m1.ppl || []).slice(); pv.split(/\s*,\s*/).forEach(function (n) { if (n && P.indexOf(n) < 0) P.push(n); }); mtPatch(m1.id, { ppl: P }); paint({ keepScroll: true }); setTimeout(function () { var n = document.querySelector('[data-mtpadd] input'); if (n) n.focus(); }, 40); return; }
     if (f.dataset && f.dataset.mtdecadd) { ev.preventDefault(); var di = f.querySelector('input'), dv = di && di.value.trim(); if (!dv) return; var m2 = mtGet(f.dataset.mtdecadd); if (!m2) return; mtPatch(m2.id, { dec: (m2.dec || []).concat([{ t: dv }]) }); paint({ keepScroll: true }); setTimeout(function () { var n = document.querySelector('[data-mtdecadd] input'); if (n) n.focus(); }, 40); }
@@ -6814,12 +6864,12 @@ a.tdact{text-decoration:none}
       mtPatch(m.id, { tasks: (m.tasks || []).concat([tdCreate(c2).id]) }); toast(T('İş əlavə olundu.', 'Task added.')); paint({ keepScroll: true }); return;
     }
     if ((b = t.closest('[data-mtcopy]'))) { m = mtGet(b.dataset.mtcopy); if (m) copyText(mtProtocol(m), T('Protokol kopyalandı.', 'Minutes copied.')); return; }
-    if ((b = t.closest('[data-mtheld]'))) { mtPatch(b.dataset.mtheld, { st: 'done' }); paint({ keepScroll: true }); return; }
+    if ((b = t.closest('[data-mtheld]'))) { mtPatch(b.dataset.mtheld, { st: 'done' }); mtMaybeNext(b.dataset.mtheld); paint({ keepScroll: true }); return; }
     if ((b = t.closest('[data-mtdel]'))) { m = mtGet(b.dataset.mtdel); if (!m) return; var mid = m.id; tdUndoable(T('Görüş silindi: ', 'Meeting deleted: ') + '«' + m.t.slice(0, 40) + '»', function () { var d = (store.get('mt', null) || {}).del || {}; d[mid] = Date.now(); mtSave(mtAll().filter(function (x) { return x.id !== mid; }), d); }, ['mt']); go('gorusler'); return; }
   });
   document.addEventListener('change', function (ev) {
     var t = ev.target; if (!(t instanceof Element) || !t.dataset) return;
-    if (t.dataset.mtf && (t.tagName === 'SELECT' || t.type === 'date' || t.type === 'time')) { var p = {}; p[t.dataset.mtf] = t.value; if (t.dataset.mtf === 'd' && !t.value) return; mtPatch(t.dataset.id, p); paint({ keepScroll: true }); return; }
+    if (t.dataset.mtf && (t.tagName === 'SELECT' || t.type === 'date' || t.type === 'time')) { var p = {}; p[t.dataset.mtf] = t.value; if (t.dataset.mtf === 'd' && !t.value) return; mtPatch(t.dataset.id, p); if (t.dataset.mtf === 'st' && t.value === 'done') mtMaybeNext(t.dataset.id); mtSavedNow(); paint({ keepScroll: true }); return; }
     if (t.dataset.mtf) { clearTimeout(mtTimers[t.dataset.id + t.dataset.mtf]); var q = {}; q[t.dataset.mtf] = t.dataset.mtf === 't' ? (t.value.trim() || (mtGet(t.dataset.id) || {}).t) : t.value; mtPatch(t.dataset.id, q); if (t.dataset.mtf === 'cat') paint({ keepScroll: true }); return; }
     if (t.dataset.mtdec) { var m = mtGet(t.dataset.mtdec); if (m) { var D = (m.dec || []).slice(), i = +t.dataset.i, v = t.value.trim(); if (D[i]) { if (v) D[i] = { t: v }; else D.splice(i, 1); mtPatch(m.id, { dec: D }); if (!v) paint({ keepScroll: true }); } } return; }
     if (t.dataset.mtnc != null && mtUi.nc) { var o = mtUi.nc.list[+t.dataset.mtnc]; if (o) o.on = t.checked; }
@@ -6829,12 +6879,113 @@ a.tdact{text-decoration:none}
     if (t.id === 'mt-q') { mtUi.q = t.value; clearTimeout(mtTimers.q); mtTimers.q = setTimeout(function () { var pos = t.selectionStart; paint({ keepScroll: true }); var n = document.getElementById('mt-q'); if (n) { n.focus(); try { n.setSelectionRange(pos, pos); } catch (e) { /* search */ } } }, 160); return; }
     if (t.dataset.mtnct != null && mtUi.nc) { var o = mtUi.nc.list[+t.dataset.mtnct]; if (o) o.t = t.value; return; }
     if (t.dataset.mtf && t.tagName !== 'SELECT' && t.type !== 'date' && t.type !== 'time') {
-      var id = t.dataset.id, k = t.dataset.mtf, v = t.value; clearTimeout(mtTimers[id + k]);
-      mtTimers[id + k] = setTimeout(function () { var p = {}; p[k] = k === 't' ? (v.trim() || (mtGet(id) || {}).t) : v; mtPatch(id, p); }, 450);
+      var id = t.dataset.id, k = t.dataset.mtf, v = t.value; clearTimeout(mtTimers[id + k]); mtSaveSt(T('Saxlanılır…', 'Saving…'), 'is-busy');
+      mtTimers[id + k] = setTimeout(function () { var p = {}; p[k] = k === 't' ? (v.trim() || (mtGet(id) || {}).t) : v; mtPatch(id, p); mtSavedNow(); }, 450);
     }
   });
   document.addEventListener('keydown', function (ev) { var t = ev.target; if (ev.key === 'Enter' && t instanceof Element && t.dataset && (t.dataset.mtf === 't' || t.dataset.mtdec)) { ev.preventDefault(); t.blur(); } });
   window.__mt = { all: mtAll, protocol: mtProtocol };
+
+  /* ── stage 2: templates, series, open items, the assistant, an explicit «Yadda saxla», a month calendar ── */
+  var MT_TPL = [
+    { n: '1:1', ag: 'Ötən görüşdən bəri nə dəyişib\nPrioritetlər\nManeələr və kömək lazım olan yerlər\nRəy və inkişaf\nNövbəti addımlar', rep: '7' },
+    { n: 'Steering Committee', ag: 'Ötən iclasın qərarlarının icrası\nProqramların statusu (RAG)\nRisklər və maneələr\nQərar tələb edən məsələlər\nNövbəti iclas' },
+    { n: 'Charter review', ag: 'Məqsəd və əhatə\nKPI-lar və hədəflər\nMərhələlər və tarixlər\nManeələr\nQərarlar və növbəti addımlar' },
+    { n: 'Kick-off', ag: 'Tanışlıq və rollar\nMəqsəd və gözlənilən nəticə\nƏhatə və məhdudiyyətlər\nPlan və mərhələlər\nKommunikasiya qaydası\nNövbəti addımlar' }
+  ];
+  function mtNextDate(m) {
+    if (m.rep === '30') { var d = new Date(m.d + 'T00:00:00'), day = d.getDate(), n = new Date(d.getFullYear(), d.getMonth() + 1, 1), last = new Date(n.getFullYear(), n.getMonth() + 1, 0).getDate(); n.setDate(Math.min(day, last)); return n.getFullYear() + '-' + ('0' + (n.getMonth() + 1)).slice(-2) + '-' + ('0' + n.getDate()).slice(-2); }
+    return tdAdd(m.d, +m.rep || 7);
+  }
+  function mtSeries(m) { var s = m.series || (m.rep ? m.id : ''); return s ? mtAll().filter(function (x) { return x.id === s || x.series === s; }).sort(mtSort) : []; }
+  function mtMaybeNext(id) {   // a held meeting of a series: make the next one unless it already exists
+    var m = mtGet(id); if (!m || !m.rep) return null;
+    var ser = m.series || m.id; if (!m.series) mtPatch(m.id, { series: ser });
+    if (mtAll().some(function (x) { return (x.series === ser || x.id === ser) && x.d > m.d; })) return null;
+    var nx = mtCreate({ t: m.t, d: mtNextDate(m), tm: m.tm, ppl: (m.ppl || []).slice(), cat: m.cat, rep: m.rep, series: ser });
+    mtPatch(nx.id, { te: m.te || '', ch: m.ch || '' });
+    toast(T('Növbəti görüş yaradıldı: ', 'Next meeting created: ') + tdShort(nx.d));
+    return nx;
+  }
+  function mtSeriesBox(m) {
+    var L = mtSeries(m).filter(function (x) { return x.id !== m.id; }); if (!L.length && !m.rep) return '';
+    var future = L.some(function (x) { return x.d > m.d; });
+    return '<section class="sec lite mtcard"><h3 class="mth">' + ic('repeat-2', 16) + T('Bu seriyanın görüşləri', 'Meetings in this series') + '<span class="tdg__n">' + (L.length + 1) + '</span></h3>' +
+      (L.length ? '<div class="mtlist mtlist--mini">' + L.slice().reverse().map(mtRow).join('') + '</div>' : '<p class="tdxs__p">' + T('Seriyanın ilk görüşüdür.', 'The first meeting of the series.') + '</p>') +
+      (m.rep && !future ? '<div class="tdxs__a"><button type="button" class="btn" data-mtnext="' + m.id + '">' + ic('plus', 15) + T('Növbəti görüşü yarat (' + tdShort(mtNextDate(m)) + ')', 'Create the next meeting (' + tdShort(mtNextDate(m)) + ')') + '</button></div>' : '') + '</section>';
+  }
+  function mtOpenItems(m) {
+    var mine = {}; (m.tasks || []).forEach(function (i) { mine[i] = 1; });
+    var prev = {}; mtSeries(m).forEach(function (x) { if (x.id !== m.id && x.d <= m.d) prev[x.id] = 1; });
+    var ppl = (m.ppl || []).map(function (p) { return fold(p).trim(); });
+    return tdAll().filter(function (x) { return tdLive(x) && !mine[x.id] && ((x.mt && prev[x.mt]) || (x.who && ppl.indexOf(fold(x.who).trim()) >= 0)); }).sort(tdOrder).slice(0, 15);
+  }
+  function mtOpenBox(m) {
+    var L = mtOpenItems(m); if (!L.length) return '';
+    return '<section class="sec lite mtcard mtopen"><h3 class="mth">' + ic('alarm-clock', 16) + T('Açıq qalan işlər', 'Still open') + '<span class="tdg__n">' + L.length + '</span><small>' + T('əvvəlki görüşlərdən və bu iştirakçılardan', 'from earlier meetings and these attendees') + '</small></h3>' +
+      '<ul class="chtd">' + L.map(function (x) { var sn = TD_ST.filter(function (q) { return q[0] === x.st; })[0]; return '<li><button type="button" class="chtd__t" data-go-task="' + x.id + '">' + esc(x.t) + '</button><span class="chtd__m">' + esc([x.who && !tdMine(x) ? x.who : '', x.due ? tdDueTxt(x) : '', sn ? T(sn[1], sn[2]) : ''].filter(Boolean).join(' · ')) + '</span></li>'; }).join('') + '</ul>' +
+      '<div class="tdxs__a"><button type="button" class="btn" data-mtopen2ag="' + m.id + '">' + ic('list-ordered', 15) + T('Gündəliyə əlavə et', 'Add to the agenda') + '</button></div></section>';
+  }
+  // «Yadda saxla»: everything is saved while typing; the button saves at once and sends it to GitHub
+  var mtSavedAt = 0;
+  function mtSaveSt(txt, cls) { var el = document.getElementById('mt-save-st'); if (el) { el.textContent = txt; el.className = 'mtsave__st ' + (cls || ''); } }
+  function mtSavedNow() { mtSavedAt = Date.now(); var d = new Date(); mtSaveSt(T('Yadda saxlanıldı · ', 'Saved · ') + ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2), 'is-ok'); }
+  function mtSaveBar(m) {
+    var d = new Date(mtSavedAt || m.u || Date.now());
+    return '<div class="mtsave"><span id="mt-save-st" class="mtsave__st is-ok">' + ic('circle-check', 14) + T('Yadda saxlanıldı · ', 'Saved · ') + ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2) + '</span>' +
+      '<button type="button" class="btn btn--pri" data-mtsave="' + m.id + '">' + ic('check', 16) + T('Yadda saxla', 'Save') + '</button></div>';
+  }
+  function mtFlush(id) {
+    var p = {};
+    Array.prototype.forEach.call(document.querySelectorAll('[data-mtf][data-id="' + id + '"]'), function (el) { clearTimeout(mtTimers[id + el.dataset.mtf]); var v = el.value; if (el.dataset.mtf === 't') v = v.trim() || (mtGet(id) || {}).t; if (el.dataset.mtf === 'd' && !v) return; p[el.dataset.mtf] = v; });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-mtdec="' + id + '"]'), function (el) { var mm = mtGet(id); if (!mm) return; var D = (p.dec || (mm.dec || []).slice()); if (D[+el.dataset.i] && el.value.trim()) D[+el.dataset.i] = { t: el.value.trim() }; p.dec = D; });
+    mtPatch(id, p);
+  }
+  // a month calendar under the list: meetings and task deadlines; a day number picks the date for a new meeting
+  var MT_MON = ['yanvar', 'fevral', 'mart', 'aprel', 'may', 'iyun', 'iyul', 'avqust', 'sentyabr', 'oktyabr', 'noyabr', 'dekabr'], MT_MON_EN = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  function mtCal() {
+    var mo = mtUi.month || today().slice(0, 7), y = +mo.slice(0, 4), mm = +mo.slice(5, 7);
+    var first = new Date(y, mm - 1, 1), lead = (first.getDay() + 6) % 7, days = new Date(y, mm, 0).getDate(), rows = Math.ceil((lead + days) / 7), start = tdAdd(mo + '-01', -lead), t = today();
+    var byM = {}, byT = {};
+    mtAll().forEach(function (m) { (byM[m.d] = byM[m.d] || []).push(m); });
+    tdAll().forEach(function (x) { if (tdLive(x) && x.due) byT[x.due] = (byT[x.due] || 0) + 1; });
+    var cells = '';
+    for (var i = 0; i < rows * 7; i++) {
+      var iso = tdAdd(start, i), out = iso.slice(0, 7) !== mo, L = (byM[iso] || []).sort(mtSort), nt = byT[iso] || 0;
+      cells += '<div class="mtc__d' + (out ? ' is-out' : '') + (iso === t ? ' is-today' : '') + (iso === mtUi.newDate ? ' is-sel' : '') + '">' +
+        '<button type="button" class="mtc__n" data-mtday="' + iso + '" title="' + esc(T('Bu günə yeni görüş', 'A new meeting on this day') + ' · ' + tdShort(iso)) + '">' + (+iso.slice(8)) + '</button>' +
+        L.slice(0, 3).map(function (m) { return '<a class="mtc__m' + (m.st === 'done' ? ' is-done' : '') + '" href="#g-' + m.id + '" title="' + esc((m.tm ? m.tm + ' ' : '') + m.t) + '">' + esc((m.tm ? m.tm + ' ' : '') + m.t) + '</a>'; }).join('') +
+        (L.length > 3 ? '<span class="mtc__more">+' + (L.length - 3) + '</span>' : '') + (nt ? '<span class="mtc__t" title="' + esc(nt + T(' işin son tarixi', ' task deadlines')) + '">' + nt + T(' iş', ' tasks') + '</span>' : '') + '</div>';
+    }
+    var wd = EN ? ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'] : ['B.e', 'Ç.a', 'Ç', 'C.a', 'C', 'Ş', 'B'];
+    return '<section class="sec lite mtcal"><div class="mtcal__h"><h3 class="mth">' + ic('calendar-days', 16) + T('Təqvim', 'Calendar') + '</h3><div class="mtcal__nav"><button type="button" class="iconbtn" data-mtmon="-1" aria-label="' + T('Əvvəlki ay', 'Previous month') + '">' + ic('chevron-left', 18) + '</button><b>' + esc((EN ? MT_MON_EN : MT_MON)[mm - 1] + ' ' + y) + '</b><button type="button" class="iconbtn" data-mtmon="1" aria-label="' + T('Növbəti ay', 'Next month') + '">' + ic('chevron-right', 18) + '</button>' + (mo !== t.slice(0, 7) ? '<button type="button" class="tdqd__b" data-mtmon="0">' + T('Bu ay', 'This month') + '</button>' : '') + '</div></div>' +
+      '<div class="mtc"><div class="mtc__w">' + wd.map(function (w) { return '<span>' + w + '</span>'; }).join('') + '</div><div class="mtc__g">' + cells + '</div></div>' +
+      '<p class="mthint">' + T('Rəqəmə basın — yeni görüş həmin günə yaradılacaq. «N iş» — o gün son tarixi olan işlər.', 'Tap a day number to put a new meeting on that day. “N tasks” — tasks due that day.') + '</p></section>';
+  }
+  document.addEventListener('click', function (ev) {
+    var t = ev.target; if (!(t instanceof Element)) return;
+    var b, m;
+    if ((b = t.closest('[data-mttpl]'))) { var i = +b.dataset.mttpl; mtUi.tpl = mtUi.tpl === i ? null : i; paint({ keepScroll: true }); var n = document.getElementById('mt-new'); if (n) n.focus(); return; }
+    if ((b = t.closest('[data-mttplag]'))) { var tp = MT_TPL[+b.dataset.mttplag]; m = mtGet(b.dataset.id); if (m && tp) { var pa = { ag: tp.ag }; if (!m.rep && tp.rep) pa.rep = tp.rep; mtPatch(m.id, pa); mtSavedNow(); paint({ keepScroll: true }); } return; }
+    if ((b = t.closest('[data-mtnext]'))) { var nx = mtMaybeNext(b.dataset.mtnext); if (nx) go('g-' + nx.id); return; }
+    if ((b = t.closest('[data-mtopen2ag]'))) { m = mtGet(b.dataset.mtopen2ag); if (!m) return; var lines = mtOpenItems(m).map(function (x) { return x.t + (x.who && !tdMine(x) ? ' (' + x.who + ')' : ''); }); var ag = String(m.ag || '').replace(/\s+$/, ''); mtPatch(m.id, { ag: (ag ? ag + '\n' : '') + T('Açıq işlər:', 'Open items:') + '\n' + lines.map(function (l) { return '- ' + l; }).join('\n') }); mtSavedNow(); toast(lines.length + T(' iş gündəliyə əlavə olundu.', ' items added to the agenda.')); paint({ keepScroll: true }); return; }
+    if ((b = t.closest('[data-mtsave]'))) { mtFlush(b.dataset.mtsave); try { if (sync && sync.ref && typeof pushNow === 'function') pushNow(); } catch (e) { /* no sync */ } mtSavedNow(); toast(T('Görüş yadda saxlanıldı.', 'Meeting saved.')); return; }
+    if ((b = t.closest('[data-mtai]'))) {
+      m = mtGet(b.dataset.mtai); if (!m) return;
+      if (typeof ghCfg === 'function' && !ghCfg()) { toast(T('Asistent üçün əvvəl GitHub sinxronunu qoşun.', 'Connect GitHub sync first.')); return; }
+      mtFlush(m.id); m = mtGet(m.id);
+      var prevDec = []; mtSeries(m).forEach(function (x) { if (x.id !== m.id && x.d < m.d) (x.dec || []).forEach(function (d) { prevDec.push(d.t); }); });
+      var txt = T('Görüşə hazırla: ', 'Prepare the meeting: ') + m.t + ' — ' + tdShort(m.d) + (m.tm ? ' ' + m.tm : '') + (m.ppl && m.ppl.length ? '. ' + T('İştirakçılar: ', 'Attendees: ') + m.ppl.join(', ') : '') + (m.cat ? '. ' + T('Kateqoriya: ', 'Category: ') + m.cat : '') +
+        (m.ag ? '. ' + T('Gündəlik: ', 'Agenda: ') + m.ag.split(/\n+/).join('; ') : '') + (prevDec.length ? '. ' + T('Əvvəlki qərarlar: ', 'Earlier decisions: ') + prevDec.slice(-8).join('; ') : '') +
+        (mtOpenItems(m).length ? '. ' + T('Açıq işlər: ', 'Open items: ') + mtOpenItems(m).map(function (x) { return x.t; }).join('; ') : '');
+      aiSend('meet', txt.slice(0, 3800)); toast(T('Asistentə göndərildi: hazırlıq bir neçə dəqiqəyə «Asistent» kartında olacaq.', 'Sent to the assistant: the brief comes to the “Assistant” card in a few minutes.')); return;
+    }
+    if ((b = t.closest('[data-mtday]'))) { mtUi.newDate = mtUi.newDate === b.dataset.mtday ? '' : b.dataset.mtday; paint({ keepScroll: true }); var n2 = document.getElementById('mt-new'); if (n2 && mtUi.newDate) { n2.focus(); n2.scrollIntoView({ block: 'center' }); } return; }
+    if (t.closest('[data-mtdayx]')) { mtUi.newDate = ''; paint({ keepScroll: true }); return; }
+    if ((b = t.closest('[data-mtmon]'))) { var dlt = +b.dataset.mtmon, cur = mtUi.month || today().slice(0, 7); if (!dlt) mtUi.month = ''; else { var dd = new Date(+cur.slice(0, 4), +cur.slice(5, 7) - 1 + dlt, 1); mtUi.month = dd.getFullYear() + '-' + ('0' + (dd.getMonth() + 1)).slice(-2); } paint({ keepScroll: true }); return; }
+  });
+  // Ctrl/Cmd+S on a meeting page saves too
+  document.addEventListener('keydown', function (ev) { if ((ev.ctrlKey || ev.metaKey) && (ev.key === 's' || ev.key === 'S')) { var b = document.querySelector('[data-mtsave]'); if (b) { ev.preventDefault(); b.click(); } } });
 
 
   /* ── routing + paint ────────────────────────────────── */
