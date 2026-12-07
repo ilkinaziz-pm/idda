@@ -2146,6 +2146,45 @@ a.tdact{text-decoration:none}
 .aiallbtn{height:34px;font-size:13px}
 .aiprops .tdg__h .aiallbtn{margin-left:auto;text-transform:none;letter-spacing:0}
 @media (max-width:640px){.tdmorem__pop{left:auto;right:0}.tdmorem{margin-left:auto}}
+/* ── meetings ── */
+.mtpage .tdadd{margin-bottom:10px}
+.mtsearch{margin-bottom:12px}
+.mtg{margin-bottom:14px}
+.mtlist{display:flex;flex-direction:column;gap:6px}
+.mtrow{display:grid;grid-template-columns:118px minmax(0,1fr) auto auto;gap:12px;align-items:center;padding:10px 12px;border-radius:14px;background:var(--surface);box-shadow:var(--card);text-decoration:none;color:var(--text);border-left:4px solid var(--m3-fg)}
+.mtrow.is-done{border-left-color:var(--line);opacity:.85}
+.mtrow.is-today{border-left-color:var(--accent)}
+.mtrow:hover b{color:var(--accent-ink)}
+.mtrow__when{font-size:12.5px;font-weight:700;color:var(--text-soft);font-variant-numeric:tabular-nums}
+.mtrow__b b{display:block;font-size:14.5px}
+.mtrow__b small{display:block;font-size:12px;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mtrow__st{font-size:11.5px;font-weight:700;padding:3px 8px;border-radius:99px;background:var(--m3-bg);color:var(--m3-fg);white-space:nowrap}
+.mtrow__st.st-done{background:var(--ok-bg);color:var(--ok)}
+.mtmore{margin-left:auto;text-transform:none;letter-spacing:0}
+.mthead{margin:6px 0 12px}
+.mthead__t{width:100%;border:0;background:transparent;font:700 26px/1.2 var(--font-display);color:var(--text);padding:4px 0;border-bottom:1.5px solid transparent}
+.mthead__t:focus{outline:none;border-bottom-color:var(--accent)}
+.mthead__m{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;font-size:13px;color:var(--muted);margin-top:4px}
+.mthead__m span{display:inline-flex;align-items:center;gap:5px}
+.mtcard{margin-bottom:12px}
+.mtgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 12px}
+.mth{display:flex;align-items:center;gap:7px;font-size:15px;margin:0 0 8px}
+.mth .tdg__n{margin-left:4px}
+.mttext{width:100%;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);padding:10px 12px;font:14px/1.55 var(--font-body);resize:vertical;color:var(--text)}
+.mttext:focus{outline:2px solid var(--accent);outline-offset:0;border-color:transparent}
+.mtcols{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:12px;align-items:start}
+.mtppl{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.mtp{display:inline-flex;align-items:center;gap:4px;height:30px;padding:0 6px 0 11px;border-radius:99px;background:var(--m3-bg);color:var(--m3-fg);font-size:13px;font-weight:600}
+.mtp button{display:grid;place-items:center;width:20px;height:20px;border:0;border-radius:50%;background:transparent;color:inherit;cursor:pointer}
+.mtpadd{flex:1 1 140px}
+.mtpadd input{width:100%;min-height:32px;border-radius:99px;border:1.5px solid var(--line);background:var(--bg);padding:0 12px;font-size:13.5px}
+.mthint{font-size:12px;color:var(--muted);margin:10px 0 0}
+.mthome{margin-bottom:14px}
+.tdmtlink{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--m3-fg);text-decoration:none;margin-bottom:2px}
+@media (max-width:900px){.mtcols{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:640px){.mtgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.mtrow{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"when st" "b b"}.mtrow__when{grid-area:when}.mtrow__st{grid-area:st}.mtrow__b{grid-area:b}.mtrow>.ic{display:none}.mthead__t{font-size:22px}}
+.mtsearch{flex:none !important;height:44px;min-height:0;display:flex;align-items:center;border-radius:12px}
+.mtsearch input{height:100%}
 
 </style>
 <header class="bar">
@@ -2528,12 +2567,13 @@ a.tdact{text-decoration:none}
     if (SYNTH[id]) return Object.assign({ id: id, blocks: [] }, SYNTH[id]);
     return null;
   }
-  var VIEWS = { home: 1, topics: 1, tasks: 1, acts: 1, plantable: 1, my: 1, charters: 1, files: 1, videos: 1, sync: 1, library: 1, learn: 1, area: 1, asistent: 1, hesabat: 1 };
+  var VIEWS = { home: 1, topics: 1, tasks: 1, acts: 1, plantable: 1, my: 1, charters: 1, files: 1, videos: 1, sync: 1, library: 1, learn: 1, area: 1, asistent: 1, hesabat: 1, gorusler: 1 };
   function isCharter(id) { return /^c-./.test(id || '') && !!chGet(id.slice(2)); }
+  function isMeeting(id) { return /^g-./.test(id || '') && typeof mtGet === 'function' && !!mtGet(id.slice(2)); }
   function isMeasure(id) { return /^t-\d/.test(id || '') && !!areaItem(id.slice(2)); }
   function isWeek(id) { var m = /^h(\d+)$/.exec(id || ''); return m && +m[1] >= 1 && +m[1] <= NW ? +m[1] : 0; }
   function exists(id) {
-    if (VIEWS[id] || isWeek(id) || isMeasure(id) || isCharter(id)) return true;
+    if (VIEWS[id] || isWeek(id) || isMeasure(id) || isCharter(id) || isMeeting(id)) return true;
     if (id === 'ref' || PHASES.some(function (p) { return p.id === id; })) return true;
     if (id === 'glossary') return terms.length > 0 || !!sections.glossary;
     if (id === 'quiz') return allQuiz().length > 0;
@@ -3284,7 +3324,7 @@ a.tdact{text-decoration:none}
     var nx = W.reads.filter(function (id) { return !isRead(id); });
     var wkc = over ? '' : '<section class="sec lite"><div class="sec__h"><h2>' + ic('graduation-cap', 17) + (d < 1 ? T('Hazırlıq', 'Preparation') + ' · ' + T((1 - d) + ' gün qalıb', (1 - d) + ' days to go') : wLabel(n) + ' / ' + NW + ' · ' + T('gün ', 'day ') + d) + '</h2><a href="#h' + n + '">' + T('Həftəyə keç', 'Open the week') + ic('chevron-right', 14) + '</a></div>' +
       '<p class="lite__t">' + esc(W.title) + '</p>' + (nx.length ? '<div class="lite__chips">' + nx.slice(0, 3).map(function (id) { return '<a class="tchip" href="#' + id + '">' + ic(ticon(id), 14) + '<span>' + esc(tname(id)) + '</span></a>'; }).join('') + '</div>' : '<p class="lite__ok">' + ic('circle-check', 15) + T('Bu həftənin mövzuları oxunub.', 'This week’s topics are read.') + '</p>') + '</section>';
-    return '<div class="col col--wide home home--lite">' + head + add + '<div class="home2"><div class="home2__main">' + aiHome() + (typeof tdCalCard === 'function' ? tdCalCard() : '') + tasks + '</div><div class="home2__side">' + pfSnapshot() + dates + wkc + '</div></div>' + foot + '</div>';
+    return '<div class="col col--wide home home--lite">' + head + add + '<div class="home2"><div class="home2__main">' + aiHome() + (typeof mtTodayCard === 'function' ? mtTodayCard() : '') + (typeof tdCalCard === 'function' ? tdCalCard() : '') + tasks + '</div><div class="home2__side">' + pfSnapshot() + dates + wkc + '</div></div>' + foot + '</div>';
   }
   function pfSnapshot() {
     var items = areaItems(), late = 0, red = 0, nonext = 0;
@@ -4208,7 +4248,7 @@ a.tdact{text-decoration:none}
     var hits = index.filter(function (e) { return words.every(function (w) { return e.f.indexOf(w) >= 0; }); })
       .map(function (e) { var s = 0; if (e.ft.indexOf(q) === 0) s += 6; if (e.ft.indexOf(q) >= 0) s += 4; if (words.every(function (w) { return e.ft.indexOf(w) >= 0; })) s += 2; if (e.kind === 'Bölmə') s += 1; return { e: e, s: s }; })
       .sort(function (a, b) { return b.s - a.s; });
-    var tdh = typeof tdSearchHits === 'function' ? tdSearchHits(words) : [];   // my tasks and charters first
+    var tdh = (typeof tdSearchHits === 'function' ? tdSearchHits(words) : []).concat(typeof mtSearchHits === 'function' ? mtSearchHits(words) : []);   // my tasks and charters first
     var total = hits.length + tdh.length;
     hits = hits.slice(0, 60);
     var html = hits.map(function (h) {
@@ -5155,7 +5195,7 @@ a.tdact{text-decoration:none}
   function tdCreate(o) {
     var items = tdAll();
     var it = { id: tdId(), no: tdNextNo(items), t: o.t, st: o.st || (o.who && !tdMine({ who: o.who }) ? 'hold' : 'todo'), due: o.due || '', who: o.who || tdMe(), pri: o.pri || 'm', cat: o.cat || '', note: o.note || '', subs: o.subs || [], rep: o.rep || '', fu: o.fu || '', tm: o.tm || '', est: o.est || '', u: Date.now() };
-    ['ch', 'src', 'from', 'mail'].forEach(function (k) { if (o[k]) it[k] = o[k]; });
+    ['ch', 'src', 'from', 'mail', 'mt'].forEach(function (k) { if (o[k]) it[k] = o[k]; });
     if (it.tm && !it.due) it.due = today();
     var mo = items.reduce(function (m, x) { return x.ord != null ? Math.max(m, x.ord) : m; }, -1); if (mo >= 0) it.ord = mo + 10;   // with a hand-made order, a new task joins at the end
     items.push(it); tdSave(items); return it;
@@ -5251,7 +5291,8 @@ a.tdact{text-decoration:none}
   function tdEdit(x) {
     var people = tdPeople(), cats = Object.keys(tdCats()).sort(), mine = tdMine(x);
     var sel = function (key, opts, val) { return '<select data-tdf="' + key + '" data-id="' + x.id + '">' + opts.map(function (o) { return '<option value="' + o[0] + '"' + (String(val || '') === o[0] ? ' selected' : '') + '>' + esc(T(o[1], o[2])) + '</option>'; }).join('') + '</select>'; };
-    return '<div class="td__ed' + (tdUi.adv ? ' is-adv' : '') + '">' +
+    var mtm = x.mt && typeof mtGet === 'function' ? mtGet(x.mt) : null;
+    return '<div class="td__ed' + (tdUi.adv ? ' is-adv' : '') + '">' + (mtm ? '<a class="tdf--wide tdmtlink" href="#g-' + mtm.id + '">' + ic('users', 14) + T('Görüşdən: ', 'From the meeting: ') + esc(mtm.t) + ' · ' + esc(tdShort(mtm.d)) + '</a>' : '') +
       '<label class="tdf tdf--wide"><span>' + T('İş', 'Task') + '</span><input type="text" data-tdf="t" data-id="' + x.id + '" value="' + esc(x.t) + '"></label>' +
       '<label class="tdf"><span>' + T('Son tarix', 'Deadline') + '</span><input type="date" data-tdf="due" data-id="' + x.id + '" value="' + esc(x.due || '') + '"></label>' +
       '<label class="tdf"><span>' + T('Saat', 'Time') + '</span><input type="time" data-tdf="tm" data-id="' + x.id + '" value="' + esc(x.tm || '') + '"></label>' +
@@ -6642,6 +6683,159 @@ a.tdact{text-decoration:none}
     paint({ keepScroll: true });
   });
 
+  /* ── «Görüşlər»: meeting notes, decisions and action items that become tasks ─────────────────────────
+     Stored under the synced key «mt» ({items, del}, merged item by item like the task list). A meeting:
+     {id, t, d, tm, te, st: 'plan'|'done', ppl: [names], cat, ch, ag (agenda), notes, dec: [{t}], tasks: [task ids], u}.
+     Action items are found in the notes (the same rules as «İclas qeydindən») and become tasks linked back by «mt». */
+  MERGE.mt = MERGE.todo2;
+  var mtUi = { q: '', showPast: false, nc: null };
+  function mtAll() { var d = store.get('mt', null); return d && Array.isArray(d.items) ? d.items : []; }
+  function mtGet(id) { return mtAll().filter(function (x) { return x.id === id; })[0] || null; }
+  function mtSave(items, del) { var d = store.get('mt', null) || {}; store.set('mt', { items: items, del: del || d.del || {} }); }
+  function mtPatch(id, p) { var L = mtAll(); L.forEach(function (x) { if (x.id === id) { Object.keys(p).forEach(function (k) { x[k] = p[k]; }); x.u = Date.now(); } }); mtSave(L); }
+  function mtCreate(o) {
+    var L = mtAll(), m = { id: 'g' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), t: o.t || T('Görüş', 'Meeting'), d: o.d || today(), tm: o.tm || '', te: '', st: o.st || 'plan', ppl: o.ppl || [], cat: o.cat || '', ch: '', ag: '', notes: '', dec: [], tasks: [], u: Date.now() };
+    L.push(m); mtSave(L); return m;
+  }
+  function mtSort(a, b) { var A = a.d + ' ' + (a.tm || '99:99'), B = b.d + ' ' + (b.tm || '99:99'); return A < B ? -1 : A > B ? 1 : 0; }
+  function mtWhen(m) { var t = today(), n = Math.round((new Date(m.d + 'T00:00:00') - new Date(t + 'T00:00:00')) / 864e5); var d = n === 0 ? T('bu gün', 'today') : n === 1 ? T('sabah', 'tomorrow') : n === -1 ? T('dünən', 'yesterday') : tdShort(m.d); return d + (m.tm ? ' ' + m.tm + (m.te ? '–' + m.te : '') : ''); }
+  function mtTasks(m) { return (m.tasks || []).map(tdGet).filter(Boolean); }
+  function mtPeople() { var o = {}; tdPeople().forEach(function (p) { o[p] = 1; }); mtAll().forEach(function (m) { (m.ppl || []).forEach(function (p) { if (p) o[p] = 1; }); }); delete o[tdMe()]; return Object.keys(o).sort(function (a, b) { return fold(a) < fold(b) ? -1 : 1; }); }
+
+  /* ── the list page (#gorusler) ── */
+  function mtRow(m) {
+    var tk = mtTasks(m), open = tk.filter(tdLive).length;
+    return '<a class="mtrow' + (m.st === 'done' ? ' is-done' : '') + (m.d === today() ? ' is-today' : '') + '" href="#g-' + m.id + '"><span class="mtrow__when">' + esc(mtWhen(m)) + '</span><span class="mtrow__b"><b>' + esc(m.t) + '</b><small>' +
+      [(m.ppl || []).slice(0, 4).join(', ') + ((m.ppl || []).length > 4 ? ' +' + (m.ppl.length - 4) : ''), m.cat, (m.dec || []).length ? (m.dec.length + T(' qərar', ' decisions')) : '', tk.length ? (tk.length + T(' iş', ' tasks') + (open ? ' · ' + open + T(' açıq', ' open') : '')) : ''].filter(Boolean).map(esc).join(' · ') + '</small></span>' +
+      '<span class="mtrow__st st-' + m.st + '">' + (m.st === 'done' ? T('keçirildi', 'held') : T('planlı', 'planned')) + '</span>' + ic('chevron-right', 16) + '</a>';
+  }
+  function mtListView() {
+    var q = fold(mtUi.q), L = mtAll().filter(function (m) { return !q || fold([m.t, (m.ppl || []).join(' '), m.cat, m.notes, m.ag, (m.dec || []).map(function (d) { return d.t; }).join(' ')].join(' ')).indexOf(q) >= 0; });
+    var t = today(), wk = tdAdd(t, 7 - tdDow());
+    var tod = L.filter(function (m) { return m.d === t; }).sort(mtSort), up = L.filter(function (m) { return m.d > t; }).sort(mtSort), past = L.filter(function (m) { return m.d < t; }).sort(mtSort).reverse();
+    var group = function (key, title, icn, list, extra) { return list.length ? '<section class="mtg mtg--' + key + '"><h3 class="tdg__h">' + ic(icn, 16) + esc(title) + '<span class="tdg__n">' + list.length + '</span>' + (extra || '') + '</h3><div class="mtlist">' + list.map(mtRow).join('') + '</div></section>' : ''; };
+    var shownPast = mtUi.showPast || q ? past : past.slice(0, 8);
+    var add = '<form class="tdadd" id="mt-add" autocomplete="off"><span class="tdadd__ic">' + ic('plus', 18) + '</span><input type="text" id="mt-new" enterkeyhint="done" placeholder="' + T('Yeni görüş… (məs. «Steering Committee cümə 14:00 #Governance»)', 'New meeting… (e.g. “Steering Committee Friday 14:00 #Governance”)') + '" title="' + esc(T('Ad, tarix (bu gün, sabah, cümə, 05.12), saat (14:00), #kateqoriya, @ad — iştirakçı', 'Name, date (today, tomorrow, Friday, 05.12), time (14:00), #category, @name — attendee')) + '" aria-label="' + T('Yeni görüş', 'New meeting') + '"><button type="submit" class="btn btn--pri">' + T('Yarat', 'Create') + '</button></form>';
+    var search = L.length || q ? '<div class="chsearch mtsearch">' + ic('search', 16) + '<input type="search" id="mt-q" placeholder="' + T('Görüşlərdə axtar: ad, iştirakçı, qeyd, qərar', 'Search meetings: name, attendee, note, decision') + '" value="' + esc(mtUi.q) + '"></div>' : '';
+    var body = !mtAll().length ? '<div class="emptybox tdempty">' + ic('users', 28) + '<b>' + T('Hələ görüş yoxdur', 'No meetings yet') + '</b>' + T('Yuxarıda ilk görüşü yazın: adı, tarixi və saatı. Görüşün səhifəsində gündəlik, qeydlər, qərarlar və tapşırıqlar olacaq.', 'Type the first meeting above: its name, date and time. Its page holds the agenda, notes, decisions and tasks.') + '</div>'
+      : group('today', T('Bu gün', 'Today'), 'zap', tod) + group('up', T('Qarşıdakı', 'Coming up'), 'calendar-days', up) +
+        group('past', T('Keçmiş', 'Past'), 'archive', shownPast, past.length > shownPast.length ? '<button type="button" class="tdqd__b mtmore" data-mtpast>' + T('hamısını göstər (' + past.length + ')', 'show all (' + past.length + ')') + '</button>' : '') +
+        (!tod.length && !up.length && !shownPast.length ? '<div class="emptybox">' + T('Bu axtarışa uyğun görüş yoxdur.', 'No meetings match.') + '</div>' : '');
+    return '<div class="col col--wide mtpage">' + pageHead('users', T('Görüşlər', 'Meetings'), T('Görüşün gündəliyi, qeydləri, qərarları və tapşırıqları bir yerdə. Qeyddəki tapşırıqlar bir toxunuşla «İşlər»ə keçir.', 'Agenda, notes, decisions and tasks of each meeting in one place. Tasks in the notes go to “Tasks” in one tap.')) + add + search + body + '</div>';
+  }
+
+  /* ── one meeting (#g-<id>) ── */
+  function mtView(id) {
+    var m = mtGet(id); if (!m) return '<div class="col"><div class="emptybox">' + T('Görüş tapılmadı.', 'Meeting not found.') + ' <a href="#gorusler">' + T('Görüşlərə qayıt', 'Back to meetings') + '</a></div></div>';
+    var cats = tdCatList().slice(0, 10), ppl = mtPeople().filter(function (p) { return (m.ppl || []).indexOf(p) < 0; }).slice(0, 12), chL = typeof chList === 'function' ? chList().list : [];
+    var tk = mtTasks(m), nc = mtUi.nc && mtUi.nc.id === m.id ? mtUi.nc.list : null;
+    var f = function (label, inner, cls) { return '<label class="tdf' + (cls ? ' ' + cls : '') + '"><span>' + esc(label) + '</span>' + inner + '</label>'; };
+    var inp = function (k, type, extra) { return '<input type="' + type + '" data-mtf="' + k + '" data-id="' + m.id + '" value="' + esc(m[k] || '') + '"' + (extra || '') + '>'; };
+    var head = '<a class="bk libback" href="#gorusler">' + ic('chevron-left', 16) + T('Görüşlər', 'Meetings') + '</a>' +
+      '<header class="mthead"><input class="mthead__t" type="text" data-mtf="t" data-id="' + m.id + '" value="' + esc(m.t) + '" aria-label="' + T('Görüşün adı', 'Meeting name') + '">' +
+      '<div class="mthead__m"><span class="mtrow__st st-' + m.st + '">' + (m.st === 'done' ? T('keçirildi', 'held') : T('planlı', 'planned')) + '</span><span>' + ic('calendar-clock', 14) + esc(mtWhen(m)) + '</span>' + (tk.length ? '<span>' + ic('list-checks', 14) + tk.length + T(' iş', ' tasks') + '</span>' : '') + '</div></header>';
+    var facts = '<section class="sec lite mtcard"><div class="mtgrid">' +
+      f(T('Tarix', 'Date'), inp('d', 'date')) + f(T('Başlayır', 'Starts'), inp('tm', 'time')) + f(T('Bitir', 'Ends'), inp('te', 'time')) +
+      f('Status', '<select data-mtf="st" data-id="' + m.id + '"><option value="plan"' + (m.st !== 'done' ? ' selected' : '') + '>' + T('Planlı', 'Planned') + '</option><option value="done"' + (m.st === 'done' ? ' selected' : '') + '>' + T('Keçirildi', 'Held') + '</option></select>') +
+      '<div class="tdf tdf--wide"><span>' + T('İştirakçılar', 'Attendees') + '</span><div class="mtppl">' + (m.ppl || []).map(function (p, i) { return '<span class="mtp">' + esc(p) + '<button type="button" data-mtpplx="' + i + '" data-id="' + m.id + '" aria-label="' + esc(T('Çıxar: ', 'Remove: ') + p) + '">' + ic('x', 12) + '</button></span>'; }).join('') +
+        '<form class="mtpadd" data-mtpadd="' + m.id + '" autocomplete="off"><input type="text" list="mt-people" placeholder="' + T('ad yazın…', 'type a name…') + '" aria-label="' + T('İştirakçı əlavə et', 'Add an attendee') + '"></form></div>' +
+        (ppl.length ? '<div class="tdcatchips">' + ppl.map(function (p) { return '<button type="button" class="tdqd__b" data-mtpaddone="' + esc(p) + '" data-id="' + m.id + '">+ ' + esc(p) + '</button>'; }).join('') + '</div>' : '') +
+        '<datalist id="mt-people">' + mtPeople().map(function (p) { return '<option value="' + esc(p) + '">'; }).join('') + '</datalist></div>' +
+      '<div class="tdf"><span>' + T('Kateqoriya', 'Category') + '</span><input type="text" list="td-cats-m" data-mtf="cat" data-id="' + m.id + '" value="' + esc(m.cat || '') + '" placeholder="PMO, Jira…">' + (cats.length ? '<span class="tdcatchips">' + cats.map(function (c) { return '<button type="button" class="tdqd__b" data-mtcat="' + esc(c) + '" data-id="' + m.id + '" aria-pressed="' + (m.cat === c) + '">' + esc(c) + '</button>'; }).join('') + '</span>' : '') + '<datalist id="td-cats-m">' + cats.map(function (c) { return '<option value="' + esc(c) + '">'; }).join('') + '</datalist></div>' +
+      (chL.length ? f('Charter', '<select data-mtf="ch" data-id="' + m.id + '"><option value="">—</option>' + chL.map(function (c) { return '<option value="' + esc(c.id) + '"' + (m.ch === c.id ? ' selected' : '') + '>' + esc((c.code ? c.code + ' · ' : '') + c.name) + '</option>'; }).join('') + '</select>') : '') + '</div></section>';
+    var text = function (k, title, icn, ph, rows) { return '<section class="sec lite mtcard"><h3 class="mth">' + ic(icn, 16) + esc(title) + '</h3><textarea class="mttext" rows="' + rows + '" data-mtf="' + k + '" data-id="' + m.id + '" placeholder="' + esc(ph) + '">' + esc(m[k] || '') + '</textarea></section>'; };
+    var dec = '<section class="sec lite mtcard"><h3 class="mth">' + ic('gavel', 16) + T('Qərarlar', 'Decisions') + '<span class="tdg__n">' + (m.dec || []).length + '</span></h3><ul class="tdsubs">' + (m.dec || []).map(function (d, i) {
+      return '<li><input type="text" class="tdsub__t" data-mtdec="' + m.id + '" data-i="' + i + '" value="' + esc(d.t) + '" aria-label="' + T('Qərarı düzəlt', 'Edit the decision') + '"><button type="button" class="tdx" data-mtdecx="' + m.id + '" data-i="' + i + '" aria-label="' + T('Sil', 'Remove') + '">' + ic('x', 14) + '</button></li>';
+    }).join('') + '</ul><form class="tdsubform" data-mtdecadd="' + m.id + '" autocomplete="off"><input type="text" class="tdsubadd" enterkeyhint="enter" placeholder="' + T('Qərar yazın…', 'Type a decision…') + '" aria-label="' + T('Yeni qərar', 'New decision') + '"><button type="submit" class="tdsubbtn" aria-label="' + T('Əlavə et', 'Add') + '">' + ic('plus', 18) + '</button></form></section>';
+    var tasks = '<section class="sec lite mtcard"><h3 class="mth">' + ic('list-checks', 16) + T('Tapşırıqlar', 'Action items') + '<span class="tdg__n">' + tk.length + '</span></h3>' +
+      (tk.length ? '<ul class="chtd">' + tk.map(function (x) { var sn = TD_ST.filter(function (q) { return q[0] === x.st; })[0]; return '<li class="' + (tdLive(x) ? '' : 'is-done') + '"><button type="button" class="chtd__t" data-go-task="' + x.id + '">' + esc(x.t) + '</button><span class="chtd__m">' + esc([x.who && !tdMine(x) ? x.who : '', x.due ? tdDueTxt(x) : '', sn ? T(sn[1], sn[2]) : ''].filter(Boolean).join(' · ')) + '</span></li>'; }).join('') + '</ul>' : '') +
+      (nc ? '<p class="tdxs__p">' + T('Qeyddən tapılan tapşırıqlar — lazım olanları işarələyin, adı düzəldə bilərsiniz:', 'Tasks found in the notes — tick what you need; you can edit the names:') + '</p><ul class="tdnc">' + nc.map(function (o, i) {
+          return '<li><label class="td__chk"><input type="checkbox" data-mtnc="' + i + '"' + (o.on ? ' checked' : '') + ' aria-label="' + esc(o.t) + '"><span>' + ic('check', 14) + '</span></label><div class="tdnc__b"><input type="text" data-mtnct="' + i + '" value="' + esc(o.t) + '" aria-label="' + T('İş', 'Task') + '"><small>' + [o.who ? '👤 ' + o.who : '', o.due ? '📅 ' + tdShort(o.due) + (o.tm ? ' ' + o.tm : '') : ''].filter(Boolean).map(esc).join(' · ') + '</small></div></li>';
+        }).join('') + '</ul><div class="tdxs__a"><button type="button" class="btn btn--pri" data-mtncadd="' + m.id + '">' + ic('check', 15) + T('Seçilənləri «İşlər»ə əlavə et', 'Add the ticked ones to “Tasks”') + '</button><button type="button" class="btn btn--ghost" data-mtncx>' + T('Bağla', 'Close') + '</button></div>'
+        : '<div class="tdxs__a"><button type="button" class="btn" data-mtfind="' + m.id + '">' + ic('sparkles', 15) + T('Qeydlərdən tapşırıqları tap', 'Find tasks in the notes') + '</button><button type="button" class="btn btn--ghost" data-mttask="' + m.id + '">' + ic('plus', 15) + T('Tapşırıq yaz', 'Write a task') + '</button></div>') +
+      '<p class="mthint">' + T('Qeyddə tapşırığı belə yazın: «- Anna: büdcə cədvəlini yenilə cümə», «Action: …», «[ ] …» və ya «@ad». Başqasına aid iş On Hold-a düşür.', 'Write tasks in the notes like “- Anna: update the budget Friday”, “Action: …”, “[ ] …” or “@name”. Someone else’s task goes to On Hold.') + '</p></section>';
+    var proto = '<section class="sec lite mtcard mtproto"><h3 class="mth">' + ic('file-text', 16) + T('Protokol', 'Minutes') + '</h3><p class="tdxs__p">' + T('Qərarlar, tapşırıqlar (kim, nə, nə vaxta) və qeydlər hazır mətn kimi.', 'Decisions, tasks (who, what, when) and notes as ready text.') + '</p>' +
+      '<div class="tdxs__a"><button type="button" class="btn btn--pri" data-mtcopy="' + m.id + '">' + ic('copy', 15) + T('Protokolu kopyala', 'Copy the minutes') + '</button><a class="btn" href="' + esc(mtMailto(m)) + '">' + ic('external-link', 15) + T('Məktub kimi aç', 'Open as an email') + '</a>' +
+      (m.st !== 'done' ? '<button type="button" class="btn" data-mtheld="' + m.id + '">' + ic('circle-check', 15) + T('Keçirildi kimi qeyd et', 'Mark as held') + '</button>' : '') + '<button type="button" class="btn btn--ghost" data-mtdel="' + m.id + '">' + ic('trash-2', 15) + T('Sil', 'Delete') + '</button></div></section>';
+    return '<div class="col col--wide mtpage mtone">' + head + facts + '<div class="mtcols"><div>' + text('ag', T('Gündəlik', 'Agenda'), 'list-ordered', T('Müzakirə olunacaq məsələlər — hər biri yeni sətirdə', 'Topics to discuss — one per line'), 4) + text('notes', T('Qeydlər', 'Notes'), 'notebook-pen', T('Görüş zamanı yazın. Tapşırıqları «- Ad: iş tarix» kimi yazsanız, aşağıda bir toxunuşla «İşlər»ə keçər.', 'Write during the meeting. Write tasks as “- Name: task date” and they go to “Tasks” in one tap below.'), 12) + '</div><div>' + dec + tasks + proto + '</div></div></div>';
+  }
+  function mtProtocol(m) {
+    var L = [T('Görüş: ', 'Meeting: ') + m.t, T('Tarix: ', 'Date: ') + tdShort(m.d) + (m.tm ? ', ' + m.tm + (m.te ? '–' + m.te : '') : '')];
+    if ((m.ppl || []).length) L.push(T('İştirakçılar: ', 'Attendees: ') + m.ppl.join(', '));
+    if (m.ag && m.ag.trim()) { L.push('', T('GÜNDƏLİK', 'AGENDA')); m.ag.split(/\n+/).filter(function (x) { return x.trim(); }).forEach(function (x) { L.push('• ' + x.trim().replace(/^[-•*]\s*/, '')); }); }
+    if ((m.dec || []).length) { L.push('', T('QƏRARLAR', 'DECISIONS')); m.dec.forEach(function (d) { L.push('• ' + d.t); }); }
+    var tk = mtTasks(m); if (tk.length) { L.push('', T('TAPŞIRIQLAR', 'ACTION ITEMS')); tk.forEach(function (x) { L.push('• ' + x.t + ' — ' + (x.who || tdMe() || T('mən', 'me')) + (x.due ? ', ' + tdShort(x.due) + (x.tm ? ' ' + x.tm : '') : '')); }); }
+    if (m.notes && m.notes.trim()) L.push('', T('QEYDLƏR', 'NOTES'), m.notes.trim());
+    return L.join('\n') + '\n';
+  }
+  function mtMailto(m) { return 'mailto:?subject=' + encodeURIComponent(T('Protokol: ', 'Minutes: ') + m.t + ' · ' + tdShort(m.d)) + '&body=' + encodeURIComponent(mtProtocol(m).slice(0, 1800)); }
+  function mtTodayCard() {
+    var L = mtAll().filter(function (m) { return m.d === today(); }).sort(mtSort);
+    if (!L.length) return '';
+    return '<section class="sec lite mthome"><div class="sec__h"><h2>' + ic('users', 17) + T('Bu günün görüşləri', 'Today’s meetings') + '</h2><a href="#gorusler">' + T('Hamısı', 'All') + ic('chevron-right', 14) + '</a></div><div class="mtlist">' + L.map(mtRow).join('') + '</div></section>';
+  }
+  function mtSearchHits(words) {
+    return mtAll().filter(function (m) { var f = fold([m.t, (m.ppl || []).join(' '), m.cat, m.notes, m.ag, (m.dec || []).map(function (d) { return d.t; }).join(' ')].join(' ')); return words.every(function (w) { return f.indexOf(w) >= 0; }); }).sort(mtSort).reverse().slice(0, 10)
+      .map(function (m) { return '<button type="button" class="hit hit--td" data-go-mt="' + m.id + '"><span class="hit__where">' + T('Görüş', 'Meeting') + ' · ' + esc(mtWhen(m)) + '</span><span class="hit__title">' + esc(m.t) + '</span>' + (m.notes ? '<span class="hit__snip">' + esc(m.notes.slice(0, 160)) + '</span>' : '') + '</button>'; });
+  }
+
+  /* ── events ── */
+  var mtTimers = {};
+  document.addEventListener('submit', function (ev) {
+    var f = ev.target; if (!f) return;
+    if (f.id === 'mt-add') {
+      ev.preventDefault(); var inp = document.getElementById('mt-new'), v = inp && inp.value.trim(); if (!v) return;
+      var o = tdParseQuick(v), ppl = []; String(v).replace(/(?:^|\s)@([^\s#@!]+)/g, function (a, n) { ppl.push(n.replace(/_/g, ' ')); return a; });
+      var m = mtCreate({ t: o.t, d: o.due || today(), tm: o.tm || '', cat: o.cat || '', ppl: ppl });
+      inp.value = ''; go('g-' + m.id); return;
+    }
+    if (f.dataset && f.dataset.mtpadd) { ev.preventDefault(); var pi = f.querySelector('input'), pv = pi && pi.value.trim(); if (!pv) return; var m1 = mtGet(f.dataset.mtpadd); if (!m1) return; var P = (m1.ppl || []).slice(); pv.split(/\s*,\s*/).forEach(function (n) { if (n && P.indexOf(n) < 0) P.push(n); }); mtPatch(m1.id, { ppl: P }); paint({ keepScroll: true }); setTimeout(function () { var n = document.querySelector('[data-mtpadd] input'); if (n) n.focus(); }, 40); return; }
+    if (f.dataset && f.dataset.mtdecadd) { ev.preventDefault(); var di = f.querySelector('input'), dv = di && di.value.trim(); if (!dv) return; var m2 = mtGet(f.dataset.mtdecadd); if (!m2) return; mtPatch(m2.id, { dec: (m2.dec || []).concat([{ t: dv }]) }); paint({ keepScroll: true }); setTimeout(function () { var n = document.querySelector('[data-mtdecadd] input'); if (n) n.focus(); }, 40); }
+  });
+  document.addEventListener('click', function (ev) {
+    var t = ev.target; if (!(t instanceof Element)) return;
+    var b, m;
+    if ((b = t.closest('[data-go-mt]'))) { ev.stopImmediatePropagation(); document.body.classList.remove('searching'); go('g-' + b.dataset.goMt); return; }
+    if (t.closest('[data-mtpast]')) { mtUi.showPast = true; paint({ keepScroll: true }); return; }
+    if ((b = t.closest('[data-mtpplx]'))) { m = mtGet(b.dataset.id); if (m) { var P = (m.ppl || []).slice(); P.splice(+b.dataset.mtpplx, 1); mtPatch(m.id, { ppl: P }); paint({ keepScroll: true }); } return; }
+    if ((b = t.closest('[data-mtpaddone]'))) { m = mtGet(b.dataset.id); if (m) { mtPatch(m.id, { ppl: (m.ppl || []).concat([b.dataset.mtpaddone]) }); paint({ keepScroll: true }); } return; }
+    if ((b = t.closest('[data-mtcat]'))) { m = mtGet(b.dataset.id); if (m) { mtPatch(m.id, { cat: m.cat === b.dataset.mtcat ? '' : b.dataset.mtcat }); paint({ keepScroll: true }); } return; }
+    if ((b = t.closest('[data-mtdecx]'))) { m = mtGet(b.dataset.mtdecx); if (m) { var D = (m.dec || []).slice(); D.splice(+b.dataset.i, 1); mtPatch(m.id, { dec: D }); paint({ keepScroll: true }); } return; }
+    if ((b = t.closest('[data-mtfind]'))) { m = mtGet(b.dataset.mtfind); if (!m) return; var nc = tdParseNotes(m.notes || ''); if (!nc.length) { toast(T('Qeyddə tapşırıq tapılmadı. Sətri «- Ad: iş» və ya «[ ] iş» kimi yazın.', 'No tasks found. Write a line like “- Name: task” or “[ ] task”.')); return; } mtUi.nc = { id: m.id, list: nc }; paint({ keepScroll: true }); return; }
+    if (t.closest('[data-mtncx]')) { mtUi.nc = null; paint({ keepScroll: true }); return; }
+    if ((b = t.closest('[data-mtncadd]'))) {
+      m = mtGet(b.dataset.mtncadd); if (!m || !mtUi.nc) return; var ids = (m.tasks || []).slice(), n = 0;
+      mtUi.nc.list.forEach(function (o) { if (!o.on || !String(o.t || '').trim()) return; var c = {}; Object.keys(o).forEach(function (k) { if (k !== 'on') c[k] = o[k]; }); c.mt = m.id; if (!c.cat && m.cat) c.cat = m.cat; if (m.ch) c.ch = m.ch; ids.push(tdCreate(c).id); n++; });
+      mtPatch(m.id, { tasks: ids }); mtUi.nc = null; toast(n + T(' iş «İşlər»ə əlavə olundu.', ' tasks added to “Tasks”.')); paint({ keepScroll: true }); return;
+    }
+    if ((b = t.closest('[data-mttask]'))) {
+      m = mtGet(b.dataset.mttask); if (!m) return; var v = window.prompt(T('Tapşırıq (məs. «Anna: hesabatı göndər cümə»):', 'Task (e.g. “Anna: send the report Friday”):'), ''); if (!v || !v.trim()) return;
+      var o2 = (tdParseNotes('- ' + v.trim())[0]) || tdParseQuick(v.trim()); var c2 = {}; Object.keys(o2).forEach(function (k) { if (k !== 'on') c2[k] = o2[k]; }); c2.mt = m.id; if (!c2.cat && m.cat) c2.cat = m.cat; if (m.ch) c2.ch = m.ch;
+      mtPatch(m.id, { tasks: (m.tasks || []).concat([tdCreate(c2).id]) }); toast(T('İş əlavə olundu.', 'Task added.')); paint({ keepScroll: true }); return;
+    }
+    if ((b = t.closest('[data-mtcopy]'))) { m = mtGet(b.dataset.mtcopy); if (m) copyText(mtProtocol(m), T('Protokol kopyalandı.', 'Minutes copied.')); return; }
+    if ((b = t.closest('[data-mtheld]'))) { mtPatch(b.dataset.mtheld, { st: 'done' }); paint({ keepScroll: true }); return; }
+    if ((b = t.closest('[data-mtdel]'))) { m = mtGet(b.dataset.mtdel); if (!m) return; var mid = m.id; tdUndoable(T('Görüş silindi: ', 'Meeting deleted: ') + '«' + m.t.slice(0, 40) + '»', function () { var d = (store.get('mt', null) || {}).del || {}; d[mid] = Date.now(); mtSave(mtAll().filter(function (x) { return x.id !== mid; }), d); }, ['mt']); go('gorusler'); return; }
+  });
+  document.addEventListener('change', function (ev) {
+    var t = ev.target; if (!(t instanceof Element) || !t.dataset) return;
+    if (t.dataset.mtf && (t.tagName === 'SELECT' || t.type === 'date' || t.type === 'time')) { var p = {}; p[t.dataset.mtf] = t.value; if (t.dataset.mtf === 'd' && !t.value) return; mtPatch(t.dataset.id, p); paint({ keepScroll: true }); return; }
+    if (t.dataset.mtf) { clearTimeout(mtTimers[t.dataset.id + t.dataset.mtf]); var q = {}; q[t.dataset.mtf] = t.dataset.mtf === 't' ? (t.value.trim() || (mtGet(t.dataset.id) || {}).t) : t.value; mtPatch(t.dataset.id, q); if (t.dataset.mtf === 'cat') paint({ keepScroll: true }); return; }
+    if (t.dataset.mtdec) { var m = mtGet(t.dataset.mtdec); if (m) { var D = (m.dec || []).slice(), i = +t.dataset.i, v = t.value.trim(); if (D[i]) { if (v) D[i] = { t: v }; else D.splice(i, 1); mtPatch(m.id, { dec: D }); if (!v) paint({ keepScroll: true }); } } return; }
+    if (t.dataset.mtnc != null && mtUi.nc) { var o = mtUi.nc.list[+t.dataset.mtnc]; if (o) o.on = t.checked; }
+  });
+  document.addEventListener('input', function (ev) {
+    var t = ev.target; if (!(t instanceof Element) || !t.dataset) return;
+    if (t.id === 'mt-q') { mtUi.q = t.value; clearTimeout(mtTimers.q); mtTimers.q = setTimeout(function () { var pos = t.selectionStart; paint({ keepScroll: true }); var n = document.getElementById('mt-q'); if (n) { n.focus(); try { n.setSelectionRange(pos, pos); } catch (e) { /* search */ } } }, 160); return; }
+    if (t.dataset.mtnct != null && mtUi.nc) { var o = mtUi.nc.list[+t.dataset.mtnct]; if (o) o.t = t.value; return; }
+    if (t.dataset.mtf && t.tagName !== 'SELECT' && t.type !== 'date' && t.type !== 'time') {
+      var id = t.dataset.id, k = t.dataset.mtf, v = t.value; clearTimeout(mtTimers[id + k]);
+      mtTimers[id + k] = setTimeout(function () { var p = {}; p[k] = k === 't' ? (v.trim() || (mtGet(id) || {}).t) : v; mtPatch(id, p); }, 450);
+    }
+  });
+  document.addEventListener('keydown', function (ev) { var t = ev.target; if (ev.key === 'Enter' && t instanceof Element && t.dataset && (t.dataset.mtf === 't' || t.dataset.mtdec)) { ev.preventDefault(); t.blur(); } });
+  window.__mt = { all: mtAll, protocol: mtProtocol };
+
 
   /* ── routing + paint ────────────────────────────────── */
   var current = 'home';
@@ -6654,8 +6848,8 @@ a.tdact{text-decoration:none}
     return (id && exists(id)) ? id : 'home';
   }
   function paintRail() {
-    var act = current === 'asistent' || current === 'hesabat' ? 'home' : current === 'home' || current === 'tasks' || current === 'sync' ? current : (current === 'my' || current === 'charters' || isMeasure(current) || isCharter(current)) ? 'my' : 'library';
-    var main = [['home', 'house', T('Bu gün', 'Today')], ['tasks', 'list-checks', T('İşlər', 'Tasks')], ['my', 'folder-kanban', T('Portfel', 'Portfolio')], ['library', 'library', T('Kitabxana', 'Library')]];
+    var act = current === 'gorusler' || isMeeting(current) ? 'gorusler' : current === 'asistent' || current === 'hesabat' ? 'home' : current === 'home' || current === 'tasks' || current === 'sync' ? current : (current === 'my' || current === 'charters' || isMeasure(current) || isCharter(current)) ? 'my' : 'library';
+    var main = [['home', 'house', T('Bu gün', 'Today')], ['tasks', 'list-checks', T('İşlər', 'Tasks')], ['gorusler', 'users', T('Görüşlər', 'Meetings')], ['my', 'folder-kanban', T('Portfel', 'Portfolio')], ['library', 'library', T('Kitabxana', 'Library')]];
     var more = [];
     var late = 0; try { late = tdStats(tdAll()).late || 0; } catch (e) { late = 0; }   // overdue tasks as a badge on «İşlər»
     var aiN = 0; try { aiN = aiNewN() + (aiRepNew() ? 1 : 0); } catch (e) { aiN = 0; }
@@ -6692,6 +6886,8 @@ a.tdact{text-decoration:none}
     else if (current === 'sync') html = syncView();
     else if (current === 'asistent') html = aiView();
     else if (current === 'hesabat') html = hesabatView();
+    else if (current === 'gorusler') html = mtListView();
+    else if (isMeeting(current)) html = mtView(current.slice(2));
     else if (current === 'videos') html = videosView();
     else if (sections[current]) html = topicView(current);
     else html = pageView(current);
@@ -6701,7 +6897,7 @@ a.tdact{text-decoration:none}
     if (current === 'plantable') paintPlan();
     if (current === 'glossary') paintGlossary();
     if (current === 'quiz') paintQuiz();
-    var tl = current === 'home' ? '' : current === 'topics' ? T('13 həftə', '13 weeks') : isWeek(current) ? wLabel(isWeek(current)) : current === 'my' ? T('Portfelim', 'My portfolio') : current === 'charters' ? T('Charterlər', 'Charters') : isCharter(current) ? (chGet(current.slice(2)) || {}).name : isMeasure(current) ? current.slice(2) + ' · ' + T('Tədbir', 'Measure') : current === 'files' ? T('Fayllar', 'Files') : current === 'sync' ? T('Sinxron', 'Sync') : current === 'asistent' ? T('Asistent', 'Assistant') : current === 'hesabat' ? T('Hesabat paneli', 'Report dashboard') : current === 'videos' ? T('Videolar', 'Videos') : current === 'tasks' ? T('İşlər', 'Tasks') : current === 'learn' ? T('90 gün: işlər və suallar', '90 days: tasks and questions') : current === 'library' ? T('Kitabxana', 'Library') : current === 'area' ? T('Mənim sahəm', 'My area') : sections[current] ? tname(current) : (secMeta(current) || {}).title;
+    var tl = current === 'home' ? '' : current === 'topics' ? T('13 həftə', '13 weeks') : isWeek(current) ? wLabel(isWeek(current)) : current === 'my' ? T('Portfelim', 'My portfolio') : current === 'charters' ? T('Charterlər', 'Charters') : isCharter(current) ? (chGet(current.slice(2)) || {}).name : isMeasure(current) ? current.slice(2) + ' · ' + T('Tədbir', 'Measure') : current === 'files' ? T('Fayllar', 'Files') : current === 'sync' ? T('Sinxron', 'Sync') : current === 'asistent' ? T('Asistent', 'Assistant') : current === 'hesabat' ? T('Hesabat paneli', 'Report dashboard') : current === 'gorusler' ? T('Görüşlər', 'Meetings') : isMeeting(current) ? (mtGet(current.slice(2)) || {}).t : current === 'videos' ? T('Videolar', 'Videos') : current === 'tasks' ? T('İşlər', 'Tasks') : current === 'learn' ? T('90 gün: işlər və suallar', '90 days: tasks and questions') : current === 'library' ? T('Kitabxana', 'Library') : current === 'area' ? T('Mənim sahəm', 'My area') : sections[current] ? tname(current) : (secMeta(current) || {}).title;
     document.title = (tl ? tl + ' · ' : '') + 'İRİA Bələdçisi';
     if (!opts.keepScroll) window.scrollTo(0, 0);
     Array.prototype.forEach.call(document.querySelectorAll('.gt__scroll'), function (g) { g.scrollLeft = Math.max(0, +g.dataset.today - g.clientWidth * 0.35); });
