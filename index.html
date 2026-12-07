@@ -2213,6 +2213,7 @@ a.tdact{text-decoration:none}
 .mtc__n:hover{background:var(--surface);color:var(--accent-ink)}
 .mtc__m{display:block;font-size:11px;line-height:1.3;padding:2px 5px;border-radius:5px;background:var(--m3-bg);color:var(--m3-fg);text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mtc__m.is-done{background:var(--bg-2);color:var(--muted)}
+.mtc__m.is-ghost{background:transparent;border:1px dashed var(--m3-fg);color:var(--m3-fg);opacity:.75}
 .mtc__more,.mtc__t{font-size:10.5px;color:var(--muted);padding:0 5px}
 .mtc__t{color:var(--warn)}
 .repmt{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
@@ -6907,6 +6908,18 @@ a.tdact{text-decoration:none}
     toast(T('Növbəti görüş yaradıldı: ', 'Next meeting created: ') + tdShort(nx.d));
     return nx;
   }
+  // future dates of repeating meetings (shown in the calendar; created for real when the previous one is held)
+  function mtProject(from, to) {
+    var last = {}, have = {};
+    mtAll().forEach(function (m) { var ser = m.series || (m.rep ? m.id : ''); if (!ser) return; have[ser + m.d] = 1; if (!last[ser] || mtSort(last[ser], m) < 0) last[ser] = m; });
+    var out = [];
+    Object.keys(last).forEach(function (ser) {
+      var m = last[ser]; if (!m.rep) return;
+      var c = { d: m.d, rep: m.rep };
+      for (var i = 0; i < 400; i++) { c = { d: mtNextDate(c), rep: m.rep }; if (c.d > to) break; if (c.d >= from && !have[ser + c.d]) out.push({ id: m.id, t: m.t, tm: m.tm, d: c.d, ghost: 1 }); }
+    });
+    return out;
+  }
   function mtSeriesBox(m) {
     var L = mtSeries(m).filter(function (x) { return x.id !== m.id; }); if (!L.length && !m.rep) return '';
     var future = L.some(function (x) { return x.d > m.d; });
@@ -6948,19 +6961,20 @@ a.tdact{text-decoration:none}
     var first = new Date(y, mm - 1, 1), lead = (first.getDay() + 6) % 7, days = new Date(y, mm, 0).getDate(), rows = Math.ceil((lead + days) / 7), start = tdAdd(mo + '-01', -lead), t = today();
     var byM = {}, byT = {};
     mtAll().forEach(function (m) { (byM[m.d] = byM[m.d] || []).push(m); });
+    mtProject(start, tdAdd(start, rows * 7 - 1)).forEach(function (g) { (byM[g.d] = byM[g.d] || []).push(g); });
     tdAll().forEach(function (x) { if (tdLive(x) && x.due) byT[x.due] = (byT[x.due] || 0) + 1; });
     var cells = '';
     for (var i = 0; i < rows * 7; i++) {
       var iso = tdAdd(start, i), out = iso.slice(0, 7) !== mo, L = (byM[iso] || []).sort(mtSort), nt = byT[iso] || 0;
       cells += '<div class="mtc__d' + (out ? ' is-out' : '') + (iso === t ? ' is-today' : '') + (iso === mtUi.newDate ? ' is-sel' : '') + '">' +
         '<button type="button" class="mtc__n" data-mtday="' + iso + '" title="' + esc(T('Bu günə yeni görüş', 'A new meeting on this day') + ' · ' + tdShort(iso)) + '">' + (+iso.slice(8)) + '</button>' +
-        L.slice(0, 3).map(function (m) { return '<a class="mtc__m' + (m.st === 'done' ? ' is-done' : '') + '" href="#g-' + m.id + '" title="' + esc((m.tm ? m.tm + ' ' : '') + m.t) + '">' + esc((m.tm ? m.tm + ' ' : '') + m.t) + '</a>'; }).join('') +
+        L.slice(0, 3).map(function (m) { return '<a class="mtc__m' + (m.ghost ? ' is-ghost' : m.st === 'done' ? ' is-done' : '') + '" href="#g-' + m.id + '"' + (m.ghost ? ' data-mtghost="' + m.d + '"' : '') + ' title="' + esc((m.tm ? m.tm + ' ' : '') + m.t + (m.ghost ? ' · ' + T('təkrar (hələ yaradılmayıb)', 'repeat (not created yet)') : '')) + '">' + esc((m.tm ? m.tm + ' ' : '') + m.t) + '</a>'; }).join('') +
         (L.length > 3 ? '<span class="mtc__more">+' + (L.length - 3) + '</span>' : '') + (nt ? '<span class="mtc__t" title="' + esc(nt + T(' işin son tarixi', ' task deadlines')) + '">' + nt + T(' iş', ' tasks') + '</span>' : '') + '</div>';
     }
     var wd = EN ? ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'] : ['B.e', 'Ç.a', 'Ç', 'C.a', 'C', 'Ş', 'B'];
     return '<section class="sec lite mtcal"><div class="mtcal__h"><h3 class="mth">' + ic('calendar-days', 16) + T('Təqvim', 'Calendar') + '</h3><div class="mtcal__nav"><button type="button" class="iconbtn" data-mtmon="-1" aria-label="' + T('Əvvəlki ay', 'Previous month') + '">' + ic('chevron-left', 18) + '</button><b>' + esc((EN ? MT_MON_EN : MT_MON)[mm - 1] + ' ' + y) + '</b><button type="button" class="iconbtn" data-mtmon="1" aria-label="' + T('Növbəti ay', 'Next month') + '">' + ic('chevron-right', 18) + '</button>' + (mo !== t.slice(0, 7) ? '<button type="button" class="tdqd__b" data-mtmon="0">' + T('Bu ay', 'This month') + '</button>' : '') + '</div></div>' +
       '<div class="mtc"><div class="mtc__w">' + wd.map(function (w) { return '<span>' + w + '</span>'; }).join('') + '</div><div class="mtc__g">' + cells + '</div></div>' +
-      '<p class="mthint">' + T('Rəqəmə basın — yeni görüş həmin günə yaradılacaq. «N iş» — o gün son tarixi olan işlər.', 'Tap a day number to put a new meeting on that day. “N tasks” — tasks due that day.') + '</p></section>';
+      '<p class="mthint">' + T('Rəqəmə basın — yeni görüş həmin günə yaradılacaq. Qırıq xətli görüş — təkrarlanan görüşün növbəti tarixi (basanda yaranır). «N iş» — o gün son tarixi olan işlər.', 'Tap a day number to put a new meeting on that day. A dashed meeting is the next date of a repeating one (tap to create it). “N tasks” — tasks due that day.') + '</p></section>';
   }
   document.addEventListener('click', function (ev) {
     var t = ev.target; if (!(t instanceof Element)) return;
@@ -6979,6 +6993,12 @@ a.tdact{text-decoration:none}
         (m.ag ? '. ' + T('Gündəlik: ', 'Agenda: ') + m.ag.split(/\n+/).join('; ') : '') + (prevDec.length ? '. ' + T('Əvvəlki qərarlar: ', 'Earlier decisions: ') + prevDec.slice(-8).join('; ') : '') +
         (mtOpenItems(m).length ? '. ' + T('Açıq işlər: ', 'Open items: ') + mtOpenItems(m).map(function (x) { return x.t; }).join('; ') : '');
       aiSend('meet', txt.slice(0, 3800)); toast(T('Asistentə göndərildi: hazırlıq bir neçə dəqiqəyə «Asistent» kartında olacaq.', 'Sent to the assistant: the brief comes to the “Assistant” card in a few minutes.')); return;
+    }
+    if ((b = t.closest('[data-mtghost]'))) {   // a future repeat in the calendar: create it now (to prepare the agenda) and open it
+      ev.preventDefault(); var src = mtGet(b.getAttribute('href').slice(3)); if (!src) return;
+      var ser = src.series || src.id; if (!src.series) mtPatch(src.id, { series: ser });
+      var g = mtCreate({ t: src.t, d: b.dataset.mtghost, tm: src.tm, ppl: (src.ppl || []).slice(), cat: src.cat, rep: src.rep, series: ser });
+      mtPatch(g.id, { te: src.te || '', ch: src.ch || '' }); location.hash = '#g-' + g.id; return;
     }
     if ((b = t.closest('[data-mtday]'))) { mtUi.newDate = mtUi.newDate === b.dataset.mtday ? '' : b.dataset.mtday; paint({ keepScroll: true }); var n2 = document.getElementById('mt-new'); if (n2 && mtUi.newDate) { n2.focus(); n2.scrollIntoView({ block: 'center' }); } return; }
     if (t.closest('[data-mtdayx]')) { mtUi.newDate = ''; paint({ keepScroll: true }); return; }
