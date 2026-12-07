@@ -1957,7 +1957,7 @@ html.rail-min .side__tog .ic{transform:scaleX(-1)}
 .chtd__has{background:var(--ok-bg);color:var(--ok)}
 .hit--td .hit__where,.hit--ch .hit__where{color:var(--accent-ink)}
 @media (max-width:640px){
-  .tdacts{flex-wrap:nowrap;overflow-x:auto;margin:0 -16px 8px;padding:0 16px;scrollbar-width:none}
+  .tdacts{flex-wrap:wrap;margin:0 0 8px}
   .tdact{flex:none;height:36px}
   .is-selmode .tdl .td__row{grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"sel t t" ". st due"}
   .is-selmode .td__sel{grid-area:sel}
@@ -2124,6 +2124,28 @@ html.rail-min .side__pill{display:none}
 .tdcatpick .tdstbtn[aria-pressed="true"]{outline:2px solid var(--accent)}
 .tdsheet--cat .tdsheet__in{width:min(420px,100%)}
 a.tdact{text-decoration:none}
+/* easier to use */
+.td__ed:not(.is-adv) .tdf--adv,.td__ed:not(.is-adv) .tdadv-btn{display:none}
+.tdadvtog{grid-column:1/-1;display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:10px;border:1px dashed var(--line);background:transparent;color:var(--text-soft);font-size:13px;font-weight:600;cursor:pointer;text-align:left}
+.tdadvtog:hover{border-color:var(--accent);color:var(--accent-ink)}
+.tdadvtog em{font-style:normal;font-weight:400;color:var(--muted);margin-left:auto;font-size:12px}
+.tdadvtog[aria-expanded="true"] .chev{transform:rotate(180deg)}
+.tdmorem{position:relative}
+.tdmorem>summary{list-style:none}
+.tdmorem>summary::-webkit-details-marker{display:none}
+.tdmorem[open]>summary{border-color:var(--text)}
+.tdmorem__pop{position:absolute;z-index:60;top:calc(100% + 6px);left:0;min-width:230px;display:flex;flex-direction:column;gap:4px;padding:8px;border-radius:14px;background:var(--surface);box-shadow:var(--shadow);border:1px solid var(--line)}
+.tdmorem__pop .tdact{width:100%;justify-content:flex-start;border:0;height:38px}
+.tdmorem__pop .tdact:hover{background:var(--accent-soft)}
+.tdundo{background:#fff !important;color:#16161d !important;border-color:#fff !important;font-weight:700}
+.tdsug{display:flex;align-items:center;gap:8px;margin:-4px 0 8px;padding:0 4px;font-size:12.5px;color:var(--muted)}
+.tdsug span{display:inline-flex;align-items:center;gap:4px}
+.tdsug .tdqd__b{height:26px;font-size:12.5px;color:var(--pro);border-color:color-mix(in srgb,var(--pro) 35%,transparent)}
+.tdcatchips .tdqd__b.is-sug{border-style:dashed;color:var(--pro);border-color:color-mix(in srgb,var(--pro) 45%,transparent)}
+.aiall{margin:10px 0 0}
+.aiallbtn{height:34px;font-size:13px}
+.aiprops .tdg__h .aiallbtn{margin-left:auto;text-transform:none;letter-spacing:0}
+@media (max-width:640px){.tdmorem__pop{left:auto;right:0}.tdmorem{margin-left:auto}}
 
 </style>
 <header class="bar">
@@ -2188,7 +2210,7 @@ a.tdact{text-decoration:none}
   /* ── storage (per viewer, may be unavailable) ───────── */
   // Progress lives in localStorage; inside claude.ai it is also mirrored to the viewer's private
   // db document, so phone and laptop show the same ticks, read marks and notes.
-  var LOCAL_ONLY = { theme: 1, lang: 1, simple: 1, ts: 1, 'pwa:hide': 1, 'my:view': 1, 'plan:view': 1, 'ch:view': 1, 'td:view': 1, gh: 1, 'ui:size': 1, 'ui:rail': 1, 'td:focus': 1, 'td:notify': 1, 'td:notified': 1, 'rep:seen': 1, 'rep:notified': 1 };
+  var LOCAL_ONLY = { theme: 1, lang: 1, simple: 1, ts: 1, 'pwa:hide': 1, 'my:view': 1, 'plan:view': 1, 'ch:view': 1, 'td:view': 1, gh: 1, 'ui:size': 1, 'ui:rail': 1, 'td:focus': 1, 'td:notify': 1, 'td:notified': 1, 'rep:seen': 1, 'rep:notified': 1, 'td:adv': 1 };
   var ts = {};
   try { ts = JSON.parse(localStorage.getItem('iria:ts') || '{}') || {}; } catch (e) { ts = {}; }
   var sync = { ref: null, state: 'off', timer: null, writing: false, again: false, onRemote: null };
@@ -5034,6 +5056,7 @@ a.tdact{text-decoration:none}
   function tdMine(it) { var w = fold(it.who || '').trim(), me = fold(tdMe()); return !w || (me && w === me) || /^(men|mən|me|i|ozum)$/.test(w); }
   function tdGet(id) { return tdAll().filter(function (x) { return x.id === id; })[0] || null; }
   function tdPatch(id, patch) {
+    var snapB = patch.st && !tdQuiet ? tdSnap(['todo2']) : null;   // a status change can be undone for 10 seconds
     var items = tdAll(), it = null, prev = '';
     items.forEach(function (x) { if (x.id === id) { it = x; prev = x.st; Object.keys(patch).forEach(function (k) { x[k] = patch[k]; }); x.u = Date.now(); } });
     if (it && patch.st) {
@@ -5050,7 +5073,11 @@ a.tdact{text-decoration:none}
       }
     }
     tdSave(items);
-    if (it && patch.st && patch.st !== prev && !tdQuiet) { if (patch.st === 'done' && !it.rep) tdAskNext(it); else if (patch.st === 'hold' && !it.fu) tdAskFu(it); }
+    if (it && patch.st && patch.st !== prev && !tdQuiet) {
+      tdUndo = { snap: snapB, at: Date.now() };
+      if (patch.st === 'done' && !it.rep) tdAskNext(it); else if (patch.st === 'hold' && !it.fu) tdAskFu(it);
+      else { var stn = TD_ST.filter(function (q) { return q[0] === patch.st; })[0]; tdUndoBar(T('Status: ', 'Status: ') + (stn ? T(stn[1], stn[2]) : patch.st) + ' — «' + it.t.slice(0, 40) + '»'); }
+    }
     return it;
   }
   function tdId() { return 't' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
@@ -5114,7 +5141,8 @@ a.tdact{text-decoration:none}
     if ((m = /(?:^|\s)~\s*(\d{1,3})\s*(dəq|deq|d|m|min|s|saat|h)?(?=\s|$)/i.exec(o.t))) { var eu = fold(m[2] || 'm'); o.est = String(/^(s|saat|h)$/.test(eu) ? +m[1] * 60 : +m[1]); o.t = o.t.replace(m[0], ' '); }
     var low = fold(o.t);
     if ((m = /(?:^|\s)(?:saat|at)?\s*([01]?\d|2[0-3])[:](\d{2})(?=\s|$)/i.exec(o.t)) || (m = /(?:^|\s)(?:saat|at)\s+([01]?\d|2[0-3])(?:[.:](\d{2}))?(?=\s|$)/i.exec(o.t))) { o.tm = ('0' + m[1]).slice(-2) + ':' + (m[2] || '00'); o.t = o.t.replace(m[0], ' '); low = fold(o.t); }
-    if ((m = /(?:^|\s)(bu gun|today)(?=\s|$)/.exec(low))) { o.due = today(); o.t = o.t.slice(0, m.index) + o.t.slice(m.index + m[0].length); }
+    var sd = tdSmartDate(low); if (sd) { o.due = sd.iso; o.t = o.t.slice(0, sd.i) + o.t.slice(sd.i + sd.n); }
+    else if ((m = /(?:^|\s)(bu gun|today)(?=\s|$)/.exec(low))) { o.due = today(); o.t = o.t.slice(0, m.index) + o.t.slice(m.index + m[0].length); }
     else if ((m = /(?:^|\s)(sabah|tomorrow)(?=\s|$)/.exec(low))) { o.due = tdAdd(today(), 1); o.t = o.t.slice(0, m.index) + o.t.slice(m.index + m[0].length); }
     else if ((m = /(?:^|\s)(\d{1,2})[./](\d{1,2})(?:[./](20\d\d))?(?=\s|$)/.exec(o.t))) {
       var y = m[3] || today().slice(0, 4), iso = y + '-' + ('0' + m[2]).slice(-2) + '-' + ('0' + m[1]).slice(-2);
@@ -5199,7 +5227,9 @@ a.tdact{text-decoration:none}
   }
 
   /* ── views ── */
-  function tdChip(cls, html) { return '<span class="tdchip ' + cls + '">' + html + '</span>'; }
+  var TD_TIPS = { 'tdchip--fu': ['Soruşma tarixi gəlib: həmin şəxsdən soruşun', 'The follow-up date has come: ask that person'], 'tdchip--stale': ['14 gündən çoxdur dəyişməyib — hələ aktualdır?', 'Not changed for 14+ days — still relevant?'],
+    'tdchip--est': ['Təxmini vaxt', 'Estimate'], 'tdchip--ch': ['Bağlı charter', 'Linked charter'], 'tdchip--who': ['Kimdən gözləyirsiniz / məsul', 'Waiting on / owner'], 'tdchip--h': ['Yüksək prioritet', 'High priority'], 'tdchip--l': ['Aşağı prioritet', 'Low priority'] };
+  function tdChip(cls, html) { var tp = TD_TIPS[(cls || '').split(' ')[0]]; return '<span class="tdchip ' + cls + '"' + (tp ? ' title="' + esc(T(tp[0], tp[1])) + '"' : '') + '>' + html + '</span>'; }
   function tdRow(x) {
     var mine = tdMine(x), b = tdBucket(x), subs = x.subs || [], sd = subs.filter(function (s) { return s.d; }).length, open = tdUi.open === x.id;
     var fuLate = tdHold(x) && x.fu && x.fu <= today();
@@ -5221,27 +5251,27 @@ a.tdact{text-decoration:none}
   function tdEdit(x) {
     var people = tdPeople(), cats = Object.keys(tdCats()).sort(), mine = tdMine(x);
     var sel = function (key, opts, val) { return '<select data-tdf="' + key + '" data-id="' + x.id + '">' + opts.map(function (o) { return '<option value="' + o[0] + '"' + (String(val || '') === o[0] ? ' selected' : '') + '>' + esc(T(o[1], o[2])) + '</option>'; }).join('') + '</select>'; };
-    return '<div class="td__ed">' +
+    return '<div class="td__ed' + (tdUi.adv ? ' is-adv' : '') + '">' +
       '<label class="tdf tdf--wide"><span>' + T('İş', 'Task') + '</span><input type="text" data-tdf="t" data-id="' + x.id + '" value="' + esc(x.t) + '"></label>' +
       '<label class="tdf"><span>' + T('Son tarix', 'Deadline') + '</span><input type="date" data-tdf="due" data-id="' + x.id + '" value="' + esc(x.due || '') + '"></label>' +
       '<label class="tdf"><span>' + T('Saat', 'Time') + '</span><input type="time" data-tdf="tm" data-id="' + x.id + '" value="' + esc(x.tm || '') + '"></label>' +
       '<div class="tdf tdf--wide"><span>' + T('Tez seç', 'Quick pick') + '</span>' + tdQdBtns(x) + '</div>' +
       '<label class="tdf"><span>' + T('Prioritet', 'Priority') + '</span>' + sel('pri', TD_PRI.map(function (p) { return [p[0], p[1], p[2]]; }), x.pri || 'm') + '</label>' +
-      '<label class="tdf"><span>' + T('Kateqoriya', 'Category') + '</span><input type="text" list="td-cats" data-tdf="cat" data-id="' + x.id + '" value="' + esc(x.cat || '') + '" placeholder="PMO, Jira…">' + tdCatChips(x) + '</label>' +
-      '<label class="tdf"><span>' + T('Məsul', 'Owner') + '</span><input type="text" list="td-people" data-tdf="who" data-id="' + x.id + '" value="' + esc(x.who || '') + '" placeholder="' + esc(tdMe() || T('Mən', 'Me')) + '"></label>' +
-      '<label class="tdf"><span>' + T('Təkrar', 'Repeat') + '</span>' + sel('rep', TD_REP, x.rep || '') + '</label>' +
-      '<label class="tdf"><span>' + T('Təxmini vaxt', 'Estimate') + '</span>' + sel('est', TD_EST, x.est || '') + '</label>' + tdChSel(x) +
+      '<label class="tdf"><span>' + T('Kateqoriya', 'Category') + '</span><input type="text" list="td-cats" data-tdf="cat" data-id="' + x.id + '" value="' + esc(x.cat || '') + '" placeholder="PMO, Jira…">' + tdCatChips(x) + '</label>' + tdAdvTog(x) +
+      '<label class="tdf tdf--adv"><span>' + T('Məsul', 'Owner') + '</span><input type="text" list="td-people" data-tdf="who" data-id="' + x.id + '" value="' + esc(x.who || '') + '" placeholder="' + esc(tdMe() || T('Mən', 'Me')) + '"></label>' +
+      '<label class="tdf tdf--adv"><span>' + T('Təkrar', 'Repeat') + '</span>' + sel('rep', TD_REP, x.rep || '') + '</label>' +
+      '<label class="tdf tdf--adv"><span>' + T('Təxmini vaxt', 'Estimate') + '</span>' + sel('est', TD_EST, x.est || '') + '</label>' + tdChSel(x) +
       (tdHold(x) || !mine ? '<label class="tdf"><span>' + T('Nə vaxt soruşum', 'Follow up on') + '</span><input type="date" data-tdf="fu" data-id="' + x.id + '" value="' + esc(x.fu || '') + '"></label>' : '') +
-      (x.mail && /^https:\/\/mail\.google\.com\//.test(x.mail) ? '<a class="tdf--wide tdmail" href="' + esc(x.mail) + '" target="_blank" rel="noopener">' + ic('external-link', 14) + T('Məktubu Gmail-də aç', 'Open the email in Gmail') + '</a>' : '') +
-      '<label class="tdf tdf--wide"><span>' + T('Dəyər / nəticə', 'Value / result') + '</span><textarea rows="2" data-tdf="val" data-id="' + x.id + '" placeholder="' + T('Bu iş nəyi dəyişdi, kimə fayda verdi? (həftəlik hesabata düşür)', 'What did this change, who gained? (goes to the weekly report)') + '">' + esc(x.val || '') + '</textarea></label>' +
-      '<label class="tdf tdf--wide"><span>' + T('Qeyd', 'Note') + '</span><textarea rows="2" data-tdf="note" data-id="' + x.id + '" placeholder="' + T('Kontekst, link, kiminlə danışmalı…', 'Context, links, whom to talk to…') + '">' + esc(x.note || '') + '</textarea></label>' +
+      (x.mail && /^https:\/\/mail\.google\.com\//.test(x.mail) ? '<a class="tdf--wide tdmail tdf--adv" href="' + esc(x.mail) + '" target="_blank" rel="noopener">' + ic('external-link', 14) + T('Məktubu Gmail-də aç', 'Open the email in Gmail') + '</a>' : '') +
+      '<label class="tdf tdf--wide' + (x.st === 'done' ? '' : ' tdf--adv') + '"><span>' + T('Dəyər / nəticə', 'Value / result') + '</span><textarea rows="2" data-tdf="val" data-id="' + x.id + '" placeholder="' + T('Bu iş nəyi dəyişdi, kimə fayda verdi? (həftəlik hesabata düşür)', 'What did this change, who gained? (goes to the weekly report)') + '">' + esc(x.val || '') + '</textarea></label>' +
+      '<label class="tdf tdf--wide tdf--adv"><span>' + T('Qeyd', 'Note') + '</span><textarea rows="2" data-tdf="note" data-id="' + x.id + '" placeholder="' + T('Kontekst, link, kiminlə danışmalı…', 'Context, links, whom to talk to…') + '">' + esc(x.note || '') + '</textarea></label>' +
       '<div class="tdf tdf--wide"><span>' + T('Alt addımlar', 'Subtasks') + '</span><ul class="tdsubs">' + (x.subs || []).map(function (s, i) {
         return '<li class="' + (s.d ? 'is-done' : '') + '"><label class="td__chk td__chk--s"><input type="checkbox" data-tdsub="' + x.id + '" data-i="' + i + '"' + (s.d ? ' checked' : '') + '><span>' + ic('check', 12) + '</span></label><input type="text" class="tdsub__t" data-tdsubt="' + x.id + '" data-i="' + i + '" value="' + esc(s.t) + '" enterkeyhint="done" aria-label="' + T('Alt addımı düzəlt', 'Edit the subtask') + '"><button type="button" class="tdx" data-tdsubx="' + x.id + '" data-i="' + i + '" aria-label="' + T('Sil', 'Remove') + '">' + ic('x', 14) + '</button></li>';
       }).join('') + '</ul><form class="tdsubform" data-tdsubform="' + x.id + '" autocomplete="off"><input type="text" class="tdsubadd" data-tdsubadd="' + x.id + '" enterkeyhint="enter" placeholder="' + T('Alt addım yazın…', 'Type a subtask…') + '" aria-label="' + T('Yeni alt addım', 'New subtask') + '"><button type="submit" class="tdsubbtn" aria-label="' + T('Alt addımı əlavə et', 'Add subtask') + '">' + ic('plus', 18) + '</button></form></div>' +
-      '<div class="td__eda"><div class="td__edx"><button type="button" class="tdqd__b" data-tdfocus="' + x.id + '">' + ic('timer', 14) + T('Fokus 25 dəq', 'Focus 25 min') + (+x.spent ? ' · ' + T('sərf: ', 'spent: ') + tdMinTxt(x.spent) : '') + '</button>' +
-        (x.due ? '<a class="tdqd__b" href="' + esc(tdGcal(x)) + '" target="_blank" rel="noopener">' + ic('calendar-plus', 14) + 'Google ' + T('Təqvim', 'Calendar') + '</a><button type="button" class="tdqd__b" data-tdics="' + x.id + '">' + ic('calendar-plus', 14) + '.ics (Outlook)</button>' : '') +
+      '<div class="td__eda"><div class="td__edx"><button type="button" class="tdqd__b tdadv-btn" data-tdfocus="' + x.id + '">' + ic('timer', 14) + T('Fokus 25 dəq', 'Focus 25 min') + (+x.spent ? ' · ' + T('sərf: ', 'spent: ') + tdMinTxt(x.spent) : '') + '</button>' +
+        (x.due ? '<a class="tdqd__b tdadv-btn" href="' + esc(tdGcal(x)) + '" target="_blank" rel="noopener">' + ic('calendar-plus', 14) + 'Google ' + T('Təqvim', 'Calendar') + '</a><button type="button" class="tdqd__b tdadv-btn" data-tdics="' + x.id + '">' + ic('calendar-plus', 14) + '.ics (Outlook)</button>' : '') +
         '<button type="button" class="tdqd__b tdqd__b--ai" data-aitask="split" data-id="' + x.id + '">' + ic('sparkles', 14) + T('Asistent: alt addımlar təklif et', 'Assistant: suggest subtasks') + '</button>' + (tdHold(x) ? '<button type="button" class="tdqd__b tdqd__b--ai" data-aitask="mail" data-id="' + x.id + '">' + ic('sparkles', 14) + T('Asistent: xatırlatma məktubu', 'Assistant: reminder email') + '</button>' : '') +
-        '<button type="button" class="tdqd__b" data-tdtplsave="' + x.id + '">' + ic('copy', 14) + T('Şablon kimi saxla', 'Save as a template') + '</button></div><button type="button" class="btn btn--ghost" data-tddel="' + x.id + '">' + ic('trash-2', 15) + T('Sil', 'Delete') + '</button><button type="button" class="btn" data-tdopen="' + x.id + '">' + T('Bağla', 'Close') + '</button></div>' +
+        '<button type="button" class="tdqd__b tdadv-btn" data-tdtplsave="' + x.id + '">' + ic('copy', 14) + T('Şablon kimi saxla', 'Save as a template') + '</button></div><button type="button" class="btn btn--ghost" data-tddel="' + x.id + '">' + ic('trash-2', 15) + T('Sil', 'Delete') + '</button><button type="button" class="btn" data-tdopen="' + x.id + '">' + T('Bağla', 'Close') + '</button></div>' +
       '<datalist id="td-cats">' + cats.map(function (c) { return '<option value="' + esc(c) + '">'; }).join('') + '</datalist><datalist id="td-people">' + people.map(function (c) { return '<option value="' + esc(c) + '">'; }).join('') + '</datalist>' +
       '</div>';
   }
@@ -5345,11 +5375,11 @@ a.tdact{text-decoration:none}
   function todoView() {
     tdMigrateHold();
     var all = tdAll(), items = tdFilter(all), s = tdStats(all), cats = tdCats();
-    var stat = function (n, label, cls, f) { return '<button type="button" class="tds' + (cls ? ' ' + cls : '') + (n ? '' : ' is-zero') + '" data-tdwho="' + f + '" aria-pressed="' + (tdUi.who === f) + '"><b>' + n + '</b><span>' + esc(label) + '</span></button>'; };
+    var stat = function (n, label, cls, f) { return '<button type="button" class="tds' + (cls ? ' ' + cls : '') + (n ? '' : ' is-zero') + '" data-tdwho="' + f + '" aria-pressed="' + (tdUi.who === f) + '" title="' + esc(n + ' ' + label + ' — ' + (f === 'wait' ? T('basın: yalnız On Hold işlər', 'tap: only on-hold tasks') : T('basın: yalnız mənim işlərim', 'tap: only my tasks'))) + '"><b>' + n + '</b><span>' + esc(label) + '</span></button>'; };
     var head = '<div class="tdstats">' + stat(s.open, T('mənim açıq işim', 'my open tasks'), '', 'me') + stat(s.late, T('gecikir', 'overdue'), s.late ? 'is-hot' : '', 'me') + stat(s.today, T('bu gün', 'today'), s.today ? 'is-warm' : '', 'me') +
       stat(s.week, T('bu həftə', 'this week'), '', 'me') + stat(s.wait, T('on hold', 'on hold'), s.waitDue ? 'is-warm' : '', 'wait') + '<div class="tds tds--ok"><b>' + s.doneWk + '</b><span>' + T('bu həftə bitdi', 'done this week') + '</span></div></div>';
-    var add = '<form class="tdadd" id="td-add" autocomplete="off"><span class="tdadd__ic">' + ic('plus', 18) + '</span><input type="text" id="td-new" enterkeyhint="done" placeholder="' + T('Yeni iş… (məs. «Büdcəni dəqiqləşdir #Maliyyə !y 02.12 14:00 ~30 @PMO»)', 'New task… (e.g. “Check budgets #Finance !h 02.12 14:00 ~30 @PMO”)') + '" title="' + T('#kateqoriya · !y yüksək prioritet · 27.11, bu gün, sabah — son tarix · 14:00 — saat · ~30 — təxmini vaxt (dəq) · @ad — başqasının işi · bir neçə sətri yapışdırsanız, hər sətir ayrıca iş olur', '#category · !h high priority · 27.11, today, tomorrow — deadline · 14:00 — time · ~30 — estimate (min) · @name — someone else’s task · paste several lines to add one task per line') + '" aria-label="' + T('Yeni iş', 'New task') + '"><button type="submit" class="btn btn--pri">' + T('Əlavə et', 'Add') + '</button></form>' +
-      '<p class="tdadd__h">' + T('Qısa yollar: <b>#kateqoriya</b> · <b>!y</b> yüksək prioritet · <b>27.11</b>, <b>bu gün</b>, <b>sabah</b> son tarix · <b>14:00</b> saat · <b>~30</b> təxmini vaxt · <b>@ad</b> başqasının işi («On Hold»). Bir neçə sətri yapışdırsanız, hər biri ayrıca iş olur.', 'Shortcuts: <b>#category</b> · <b>!h</b> high priority · <b>27.11</b>, <b>today</b>, <b>tomorrow</b> deadline · <b>@name</b> someone else’s task (“Waiting”).') + '</p>';
+    var add = '<form class="tdadd" id="td-add" autocomplete="off"><span class="tdadd__ic">' + ic('plus', 18) + '</span><input type="text" id="td-new" enterkeyhint="done" placeholder="' + T('Yeni iş… (məs. «Büdcəni dəqiqləşdir #Maliyyə !y 02.12 14:00 ~30 @PMO»)', 'New task… (e.g. “Check budgets #Finance !h 02.12 14:00 ~30 @PMO”)') + '" title="' + T('#kateqoriya · !y yüksək prioritet · 27.11, bu gün, sabah, cümə, gələn həftə, 3 gün sonra, ayın sonu — son tarix · 14:00 — saat · ~30 — təxmini vaxt (dəq) · @ad — başqasının işi · bir neçə sətri yapışdırsanız, hər sətir ayrıca iş olur', '#category · !h high priority · 27.11, today, tomorrow — deadline · 14:00 — time · ~30 — estimate (min) · @name — someone else’s task · paste several lines to add one task per line') + '" aria-label="' + T('Yeni iş', 'New task') + '"><button type="submit" class="btn btn--pri">' + T('Əlavə et', 'Add') + '</button></form>' +
+      '<p class="tdadd__h">' + T('Qısa yollar: <b>#kateqoriya</b> · <b>!y</b> yüksək prioritet · <b>27.11</b>, <b>bu gün</b>, <b>sabah</b>, <b>cümə</b>, <b>gələn həftə</b>, <b>3 gün sonra</b>, <b>ayın sonu</b> son tarix · <b>14:00</b> saat · <b>~30</b> təxmini vaxt · <b>@ad</b> başqasının işi («On Hold»). Bir neçə sətri yapışdırsanız, hər biri ayrıca iş olur.', 'Shortcuts: <b>#category</b> · <b>!h</b> high priority · <b>27.11</b>, <b>today</b>, <b>tomorrow</b> deadline · <b>@name</b> someone else’s task (“Waiting”).') + '</p>';
     var who = [['', T('Hamısı', 'All')], ['me', T('Mənim', 'Mine')], ['wait', 'On Hold']];
     var tools = '<div class="tdtools"><div class="chsearch">' + ic('search', 16) + '<input type="search" id="td-q" placeholder="' + T('İşlərdə axtar', 'Search tasks') + '" value="' + esc(tdUi.q) + '"></div>' +
       '<div class="chips">' + who.map(function (w) { return '<button type="button" class="chip" data-tdwho="' + w[0] + '" aria-pressed="' + (tdUi.who === w[0]) + '">' + esc(w[1]) + '</button>'; }).join('') + '</div>' +
@@ -5420,6 +5450,7 @@ a.tdact{text-decoration:none}
     ev.preventDefault();
     var inp = document.getElementById('td-new'), v = inp && inp.value.trim(); if (!v) return;
     var o = tdParseQuick(v); if (!o.t) return;
+    if (tdUi.prefillNote) { o.note = tdUi.prefillNote; tdUi.prefillNote = ''; }
     tdCreate(o); inp.value = ''; if (tdUi.addOpen) tdUi.addOpen = false; tdRepaint();
     setTimeout(function () { var n = document.getElementById('td-new'); if (n) n.focus(); }, 30);
     toast(T('İş əlavə olundu.', 'Task added.'));
@@ -5444,12 +5475,12 @@ a.tdact{text-decoration:none}
     if ((b = t.closest('[data-tdwho]'))) { tdUi.who = tdUi.who === b.dataset.tdwho ? '' : b.dataset.tdwho; tdRepaint(); return; }
     if ((b = t.closest('[data-tdcat]'))) { tdUi.cat = b.dataset.tdcat; tdRepaint(); return; }
     if ((b = t.closest('[data-tdview]'))) { tdUi.open = ''; tdUi.view = b.dataset.tdview; store.set('td:view', tdUi.view); tdRepaint(); return; }
-    if (t.closest('[data-tdauto]')) { if (window.confirm(T('Əl ilə qoyduğunuz sıra silinsin və işlər tarix və prioritetə görə düzülsün?', 'Drop your hand-made order and sort by deadline and priority?'))) { var now = Date.now(), L = tdAll(); L.forEach(function (x) { if (x.ord != null) { delete x.ord; x.u = now; } }); tdSave(L); tdRepaint(); } return; }
+    if (t.closest('[data-tdauto]')) { tdUndoable(T('İşlər tarix və prioritetə görə düzüldü', 'Sorted by deadline and priority'), function () { var now = Date.now(), L = tdAll(); L.forEach(function (x) { if (x.ord != null) { delete x.ord; x.u = now; } }); tdSave(L); }); tdRepaint(); return; }
     if (t.closest('[data-tdshowdone]')) { tdUi.showDone = !tdUi.showDone; tdRepaint(); return; }
     if ((b = t.closest('[data-tdnext]'))) { var it = tdGet(b.dataset.tdnext); if (it) tdPatch(it.id, { st: it.st === 'backlog' ? 'todo' : it.st === 'todo' || it.st === 'hold' ? 'doing' : 'done' }); tdRepaint(); return; }
     if (t.closest('[data-tdshowbl]')) { tdUi.showBacklog = !tdUi.showBacklog; tdRepaint(); return; }
     if (t.closest('[data-tdshowcx]')) { tdUi.showCanceled = !tdUi.showCanceled; tdRepaint(); return; }
-    if ((b = t.closest('[data-tddel]'))) { var x = tdGet(b.dataset.tddel); if (x && window.confirm(T('Bu iş silinsin?\n', 'Delete this task?\n') + x.t)) { var dl = tdDel(); dl[x.id] = Date.now(); tdSave(tdAll().filter(function (y) { return y.id !== x.id; }), dl); tdUi.open = ''; tdRepaint(); } return; }
+    if ((b = t.closest('[data-tddel]'))) { var x = tdGet(b.dataset.tddel); if (x) { tdUndoable(T('İş silindi: ', 'Task deleted: ') + '«' + x.t.slice(0, 40) + '»', function () { var dl = tdDel(); dl[x.id] = Date.now(); tdSave(tdAll().filter(function (y) { return y.id !== x.id; }), dl); }); tdUi.open = ''; tdRepaint(); } return; }
     if ((b = t.closest('[data-tdsubx]'))) { var s1 = tdGet(b.dataset.tdsubx); if (s1) { var subs = (s1.subs || []).slice(); subs.splice(+b.dataset.i, 1); tdPatch(s1.id, { subs: subs }); tdRepaint(); } return; }
     if (t.closest('[data-tdexp]')) { saveFile(T('islerim-', 'my-tasks-') + today() + '.csv', tdExport()); return; }
   });
@@ -5545,8 +5576,8 @@ a.tdact{text-decoration:none}
   document.addEventListener('pointerdown', function (ev) {
     if (ev.pointerType !== 'touch' || !tdPhone()) return;
     var t = ev.target instanceof Element ? ev.target : null; if (!t || t.closest('.tdgrip, select, input, label, textarea, .td__chk, .td__ed')) return;
-    var el = t.closest('.tdl .td'); if (!el || el.closest('.tdsheet')) return;
-    tdSw = { el: el, id: el.dataset.tdid, x: ev.clientX, y: ev.clientY, dx: 0, on: false };
+    var el = t.closest('.tdl .td') || (tdUi.view === 'board' ? t.closest('.tdcol--one .tdk') : null); if (!el || el.closest('.tdsheet') || t.closest('.tdk__nx, [data-tdcatpick]')) return;
+    tdSw = { el: el, id: el.dataset.tdid || el.dataset.tddrag, x: ev.clientX, y: ev.clientY, dx: 0, on: false };
   });
   document.addEventListener('pointermove', function (ev) {
     if (!tdSw) return;
@@ -5562,6 +5593,7 @@ a.tdact{text-decoration:none}
     tdJustDragged = true; setTimeout(function () { tdJustDragged = false; }, 80);
     if (!apply) return;
     var it = tdGet(s.id); if (!it) return;
+    if (s.dx > 80 && s.el.classList.contains('tdk')) { var nx = it.st === 'backlog' ? 'todo' : it.st === 'todo' || it.st === 'hold' ? 'doing' : it.st === 'doing' ? 'done' : ''; if (nx) { tdPatch(it.id, { st: nx }); tdRepaint(); } return; }
     if (s.dx > 80) { tdPatch(it.id, { st: it.st === 'done' ? 'todo' : 'done' }); toast(it.st === 'done' ? T('Yenidən açıldı.', 'Reopened.') : T('Əla, tamamlandı.', 'Nice, done.')); tdRepaint(); }
     else if (s.dx < -80) { tdUi.stMenu = it.id; tdRepaint(); }
   }
@@ -5609,7 +5641,7 @@ a.tdact{text-decoration:none}
   function tdChSel(x) {
     var L = typeof chList === 'function' ? chList().list : [];
     if (!L.length && !x.ch) return '';
-    return '<label class="tdf"><span>Charter</span><select data-tdf="ch" data-id="' + x.id + '"><option value="">—</option>' + L.map(function (c) { return '<option value="' + esc(c.id) + '"' + (x.ch === c.id ? ' selected' : '') + '>' + esc((c.code ? c.code + ' · ' : '') + c.name) + '</option>'; }).join('') + '</select></label>';
+    return '<label class="tdf tdf--adv"><span>Charter</span><select data-tdf="ch" data-id="' + x.id + '"><option value="">—</option>' + L.map(function (c) { return '<option value="' + esc(c.id) + '"' + (x.ch === c.id ? ' selected' : '') + '>' + esc((c.code ? c.code + ' · ' : '') + c.name) + '</option>'; }).join('') + '</select></label>';
   }
   function tdSelOn() { return !!tdUi.selMode && current === 'tasks' && tdUi.view === 'list' && !tdUi.review; }
   if (!tdUi.sel) tdUi.sel = {};
@@ -5632,14 +5664,14 @@ a.tdact{text-decoration:none}
     setTimeout(function () {
       tdBar('<form class="tdbar__f" data-tdnextform="' + it.id + '" autocomplete="off"><span class="tdbar__t">' + ic('circle-check', 16) + '<span>' + T('Tamamlandı. Növbəti addım var?', 'Done. Is there a next step?') + '</span></span>' +
         '<input type="text" enterkeyhint="done" placeholder="' + esc(T('məs. «Nəticəni rəhbərə göndər sabah»', 'e.g. “Send the result tomorrow”')) + '" aria-label="' + T('Növbəti addım', 'Next step') + '"><button type="submit" class="btn btn--pri">' + T('Əlavə et', 'Add') + '</button>' +
-        '<button type="button" class="tdbar__no" data-tdnoask>' + T('Daha soruşma', 'Don’t ask again') + '</button></form>', 9000);
+        tdUndoBtn() + '<button type="button" class="tdbar__no" data-tdnoask>' + T('Daha soruşma', 'Don’t ask again') + '</button></form>', 10000);
     }, 40);
   }
   function tdAskFu(it) {
     setTimeout(function () {
       tdBar('<div class="tdbar__f"><span class="tdbar__t">' + ic('user-check', 16) + '<span>' + T('«On Hold» statusuna keçdi. Nə vaxt soruşum?', 'On hold. When should I follow up?') + '</span></span>' +
         [[2, '2 gün', '2 days'], [3, '3 gün', '3 days'], [7, '1 həftə', '1 week'], [14, '2 həftə', '2 weeks']].map(function (d) { return '<button type="button" class="tdqd__b" data-tdfu="' + d[0] + '" data-id="' + it.id + '">' + esc(T(d[1], d[2])) + '</button>'; }).join('') +
-        '<button type="button" class="tdbar__no" data-tdbarx>' + T('Lazım deyil', 'No need') + '</button></div>', 12000);
+        tdUndoBtn() + '<button type="button" class="tdbar__no" data-tdbarx>' + T('Lazım deyil', 'No need') + '</button></div>', 12000);
     }, 40);
   }
 
@@ -5688,9 +5720,12 @@ a.tdact{text-decoration:none}
     if (!all.length) return '';
     var rv = tdReviewLeft(all);
     var b = function (attr, icn, label, on, extra) { return '<button type="button" class="tdact" ' + attr + (on != null ? ' aria-pressed="' + !!on + '"' : '') + '>' + ic(icn, 14) + '<span>' + esc(label) + '</span>' + (extra || '') + '</button>'; };
-    return '<div class="tdacts">' + b('data-tdreview', 'check-check', T('Həftəlik baxış', 'Weekly review'), !!tdUi.review, rv ? '<b>' + rv + '</b>' : '') + b('data-tdreport', 'file-text', T('Həftə hesabatı', 'Weekly report')) + '<a class="tdact" href="#hesabat">' + ic('chart-column', 14) + '<span>' + T('Hesabat paneli', 'Report dashboard') + '</span></a>' +
-      b('data-tdtpl', 'copy', T('Şablondan', 'From a template')) + b('data-tdnotes', 'notebook-pen', T('İclas qeydindən', 'From meeting notes')) +
-      (tdUi.view === 'list' && !tdUi.review ? b('data-tdselmode', 'square-check-big', T('Seç', 'Select'), !!tdUi.selMode) : '') + (tdPhone() ? '' : b('data-tdkeys', 'keyboard', T('Qısayollar', 'Shortcuts'))) + '</div>';
+    var more = b('data-tdreport', 'file-text', T('Həftə hesabatı', 'Weekly report')) + b('data-tdtpl', 'copy', T('Şablondan', 'From a template')) + b('data-tdnotes', 'notebook-pen', T('İclas qeydindən', 'From meeting notes')) +
+      (tdUi.view === 'list' && !tdUi.review && !tdUi.selMode ? b('data-tdselmode', 'square-check-big', T('Seç (toplu dəyişiklik)', 'Select (bulk changes)')) : '') + (tdPhone() ? '' : b('data-tdkeys', 'keyboard', T('Qısayollar', 'Shortcuts')));
+    return '<div class="tdacts">' + b('data-tdreview', 'check-check', T('Həftəlik baxış', 'Weekly review'), !!tdUi.review, rv ? '<b>' + rv + '</b>' : '') +
+      '<a class="tdact" href="#hesabat" title="' + esc(T('Həftəlik hesabatlar, qatdığım dəyər, tendensiyalar', 'Weekly reports, the value I added, trends')) + '">' + ic('chart-column', 14) + '<span>' + T('Hesabat paneli', 'Report dashboard') + '</span></a>' +
+      (tdUi.selMode ? b('data-tdselmode', 'square-check-big', T('Seçimi bitir', 'Stop selecting'), true) : '') +
+      '<details class="tdmorem"><summary class="tdact" title="' + esc(T('Şablon, iclas qeydi, həftə hesabatı, toplu seçim, qısayollar', 'Templates, meeting notes, weekly report, bulk select, shortcuts')) + '"><span>' + T('Daha çox', 'More') + ' ⋯</span></summary><div class="tdmorem__pop">' + more + '</div></details></div>';
   }
   function tdMoreFilters(all) {
     var nq = all.filter(function (x) { return tdLive(x) && +x.est && +x.est <= 15; }).length, ppl = {};
@@ -6000,11 +6035,11 @@ a.tdact{text-decoration:none}
     if ((b = t.closest('[data-tdperson]'))) { tdUi.person = tdUi.person === b.dataset.tdperson ? '' : b.dataset.tdperson; tdRepaint(); return; }
     if (t.closest('[data-tdselmode]')) { tdUi.selMode = !tdUi.selMode; tdUi.sel = {}; tdUi.open = ''; tdRepaint(); return; }
     if (t.closest('[data-tdbulkall]')) { Array.prototype.forEach.call(document.querySelectorAll('.tdpage .tdl .td[data-tdid]'), function (r) { tdUi.sel[r.dataset.tdid] = true; }); tdRepaint(); return; }
-    if ((b = t.closest('[data-tdbulkqd]'))) { var q = b.dataset.tdbulkqd, ids = tdSelIds(); tdQuiet = true; ids.forEach(function (i) { tdSetQd(i, q); }); tdQuiet = false; toast(ids.length + T(' işin tarixi dəyişdi.', ' tasks re-dated.')); tdRepaint(); return; }
+    if ((b = t.closest('[data-tdbulkqd]'))) { var q = b.dataset.tdbulkqd, ids = tdSelIds(); tdUndoable(ids.length + T(' işin tarixi dəyişdi', ' tasks re-dated'), function () { tdQuiet = true; ids.forEach(function (i) { tdSetQd(i, q); }); tdQuiet = false; }); tdRepaint(); return; }
     if (t.closest('[data-tdbulkdel]')) {
-      var di = tdSelIds(); if (!di.length || !window.confirm(T(di.length + ' iş silinsin?', 'Delete ' + di.length + ' tasks?'))) return;
-      var dl = tdDel(), now = Date.now(), set = {}; di.forEach(function (i) { dl[i] = now; set[i] = 1; });
-      tdSave(tdAll().filter(function (x) { return !set[x.id]; }), dl); tdUi.sel = {}; tdRepaint(); return;
+      var di = tdSelIds(); if (!di.length) return;
+      tdUndoable(di.length + T(' iş silindi', ' tasks deleted'), function () { var dl = tdDel(), now = Date.now(), set = {}; di.forEach(function (i) { dl[i] = now; set[i] = 1; }); tdSave(tdAll().filter(function (x) { return !set[x.id]; }), dl); });
+      tdUi.sel = {}; tdRepaint(); return;
     }
     if (t.closest('[data-tdkeys]')) { tdKeysHelp(); return; }
     if ((b = t.closest('[data-tdreviewgo]'))) { tdUi.review = true; tdUi.selMode = false; return; }   // the link itself goes to #tasks
@@ -6022,7 +6057,7 @@ a.tdact{text-decoration:none}
     if (t.closest('[data-tdxs]') || (t.classList && t.classList.contains('tdsheet--x'))) { tdUi.report = false; tdUi.tpl = false; tdUi.notes = false; tdRepaint(); return; }
     if (t.closest('[data-tdrepcopy]')) { copyText(tdReport(), T('Hesabat kopyalandı.', 'Report copied.')); return; }
     if ((b = t.closest('[data-tdtpluse]'))) { var nt = tdTplUse(+b.dataset.tdtpluse); tdUi.tpl = false; if (nt) { tdUi.open = nt.id; toast(T('Şablondan iş yarandı: tarixini qoyun.', 'Task created from the template: set its date.')); } tdRepaint(); return; }
-    if ((b = t.closest('[data-tdtpldel]'))) { var TL = tdTpls(), ti = +b.dataset.tdtpldel; if (TL[ti] && window.confirm(T('Şablon silinsin?\n', 'Delete the template?\n') + TL[ti].n)) { TL.splice(ti, 1); store.set('td:tpl', TL); tdRepaint(); } return; }
+    if ((b = t.closest('[data-tdtpldel]'))) { var TL = tdTpls(), ti = +b.dataset.tdtpldel; if (TL[ti]) { var tn = TL[ti].n; tdUndoable(T('Şablon silindi: ', 'Template deleted: ') + tn, function () { TL.splice(ti, 1); store.set('td:tpl', TL); }, ['td:tpl']); tdRepaint(); } return; }
     if (t.closest('[data-tdtplreset]')) { var TR = tdTpls(), names = {}; TR.forEach(function (x) { names[x.n] = 1; }); TD_TPL_DEF.forEach(function (x) { if (!names[x.n]) TR.push(JSON.parse(JSON.stringify(x))); }); store.set('td:tpl', TR); tdRepaint(); return; }
     if ((b = t.closest('[data-tdtplsave]'))) {
       it = tdGet(b.dataset.tdtplsave); if (!it) return;
@@ -6057,7 +6092,7 @@ a.tdact{text-decoration:none}
   });
   document.addEventListener('change', function (ev) {
     var t = ev.target; if (!(t instanceof Element)) return;
-    if (t.matches('[data-tdbulkst]') && t.value) { var ids = tdSelIds(), v = t.value; tdQuiet = true; ids.forEach(function (i) { tdPatch(i, { st: v }); }); tdQuiet = false; toast(ids.length + T(' işin statusu dəyişdi.', ' tasks updated.')); tdRepaint(); return; }
+    if (t.matches('[data-tdbulkst]') && t.value) { var ids = tdSelIds(), v = t.value; tdUndoable(ids.length + T(' işin statusu dəyişdi', ' tasks updated'), function () { tdQuiet = true; ids.forEach(function (i) { tdPatch(i, { st: v }); }); tdQuiet = false; }); tdRepaint(); return; }
     if (t.dataset && t.dataset.tdnc != null) { var o = (tdUi.nc || [])[+t.dataset.tdnc]; if (o) o.on = t.checked; var cn = document.getElementById('td-ncn'); if (cn) cn.textContent = (tdUi.nc || []).filter(function (x) { return x.on; }).length; return; }
     if (t.id === 'td-asknext') { store.set('td:noask', !t.checked); return; }
     if (t.id === 'td-cap') { var cv = +t.value; if (cv > 0) store.set('td:cap', cv); tdRepaint(); return; }
@@ -6113,6 +6148,11 @@ a.tdact{text-decoration:none}
   function tdNoCatN() { return tdAll().filter(function (x) { return !x.cat && (tdLive(x) || x.st === 'backlog'); }).length; }
   function tdCatChips(x) {
     var L = tdCatList().slice(0, 10); if (!L.length) return '';
+    var sg = !x.cat ? tdSuggestCat(x.t, x.id) : ''; if (sg) L = [sg].concat(L.filter(function (c) { return c !== sg; }));
+    return '<span class="tdcatchips">' + L.map(function (c) { return '<button type="button" class="tdqd__b' + (c === sg ? ' is-sug' : '') + '" data-tdsetcat="' + esc(c) + '" data-id="' + x.id + '" aria-pressed="' + (x.cat === c) + '"' + (c === sg ? ' title="' + esc(T('Oxşar işlərə görə təklif', 'Suggested from similar tasks')) + '"' : '') + '>' + (c === sg ? '✨ ' : '') + esc(c) + '</button>'; }).join('') + '</span>';
+  }
+  function tdCatChipsOld(x) {
+    var L = tdCatList().slice(0, 10); if (!L.length) return '';
     return '<span class="tdcatchips">' + L.map(function (c) { return '<button type="button" class="tdqd__b" data-tdsetcat="' + esc(c) + '" data-id="' + x.id + '" aria-pressed="' + (x.cat === c) + '">' + esc(c) + '</button>'; }).join('') + '</span>';
   }
   function tdCatMenu() {
@@ -6128,6 +6168,115 @@ a.tdact{text-decoration:none}
     ev.preventDefault(); var v = ((f.querySelector('input') || {}).value || '').trim(); if (!v) return;
     tdPatch(f.dataset.tdnewcat, { cat: v }); tdUi.catMenu = ''; tdRepaint(); toast(T('Kateqoriya: ', 'Category: ') + v);
   });
+
+  /* ── easier to use: «Ətraflı», undo, smart dates, category suggestions, long-press hints, sharing ── */
+  tdUi.adv = !!store.get('td:adv', false);
+  function tdAdvTog(x) {
+    var L = [x.who && !tdMine(x) ? T('məsul', 'owner') : '', x.rep ? T('təkrar', 'repeat') : '', +x.est ? T('vaxt', 'estimate') : '', x.ch ? 'charter' : '', x.val ? T('dəyər', 'value') : '', x.note ? T('qeyd', 'note') : ''].filter(Boolean);
+    return '<button type="button" class="tdadvtog" data-tdadv aria-expanded="' + !!tdUi.adv + '">' + ic('chevron-down', 15, 'chev') + '<span>' + (tdUi.adv ? T('Sadə görünüş', 'Simple view') : T('Ətraflı: məsul, təkrar, vaxt, qeyd, dəyər…', 'More: owner, repeat, estimate, note, value…')) + '</span>' + (!tdUi.adv && L.length ? '<em>' + esc(L.join(' · ')) + '</em>' : '') + '</button>';
+  }
+  // undo
+  var tdUndo = null;
+  function tdSnap(keys) { var o = {}; keys.forEach(function (k) { o[k] = JSON.parse(JSON.stringify(store.get(k, null))); }); return o; }
+  function tdUndoBtn() { return tdUndo && Date.now() - tdUndo.at < 10000 ? '<button type="button" class="tdqd__b tdundo" data-tdundoall>' + ic('rotate-ccw', 13) + T('Geri al', 'Undo') + '</button>' : ''; }
+  function tdUndoBar(label) { tdBar('<div class="tdbar__f"><span class="tdbar__t">' + ic('check', 16) + '<span>' + esc(label) + '</span></span>' + tdUndoBtn() + '</div>', 10000); }
+  function tdUndoable(label, fn, keys) { var snap = tdSnap(keys || ['todo2']); fn(); tdUndo = { snap: snap, at: Date.now() }; setTimeout(function () { tdUndoBar(label); }, 40); }
+  function tdUndoDo() {
+    if (!tdUndo) return; var now = Date.now();
+    Object.keys(tdUndo.snap).forEach(function (k) {
+      var sn = tdUndo.snap[k];
+      if (sn && Array.isArray(sn.items)) {   // item lists merge across devices: restored items get a newer stamp, later ones a tombstone
+        var cur = store.get(k, null) || { items: [], del: {} }, was = {}, keep = {}, del = {};
+        (cur.items || []).forEach(function (x) { was[x.id] = JSON.stringify(x); });
+        Object.keys(cur.del || {}).forEach(function (i) { del[i] = cur.del[i]; });
+        sn.items.forEach(function (x) { keep[x.id] = 1; if (was[x.id] !== JSON.stringify(x)) x.u = now; delete del[x.id]; });
+        (cur.items || []).forEach(function (x) { if (!keep[x.id]) del[x.id] = now; });
+        store.set(k, { items: sn.items, del: del });
+      } else store.set(k, sn);
+    });
+    tdUndo = null; tdBarHide(true); toast(T('Geri alındı.', 'Undone.')); tdRepaint();
+  }
+  // smart dates: «cümə», «gələn həftə», «3 gün sonra», «ayın sonu», «bazar ertəsi»…
+  function tdSmartDate(low) {
+    var t = today(), dow = new Date(t + 'T00:00:00').getDay(), m, B = '(?:^|\\s)', E = '(?=\\s|$|[,.;])';
+    var hit = function (re) { var r = new RegExp(B + re + E).exec(low); return r ? { i: r.index, n: r[0].length, m: r } : null; };
+    var out = function (h, iso) { return { iso: iso, i: h.i, n: h.n }; };
+    if ((m = hit('(\\d{1,2})\\s*(?:gun\\s*sonra|gune|gunden\\s*sonra|days?\\s*later)')) || (m = hit('in\\s+(\\d{1,2})\\s+days?'))) return out(m, tdAdd(t, +m.m[1]));
+    if ((m = hit('(\\d{1,2})\\s*(?:hefte\\s*sonra|hefteye|weeks?\\s*later)'))) return out(m, tdAdd(t, 7 * m.m[1]));
+    if ((m = hit('birigun'))) return out(m, tdAdd(t, 2));
+    if ((m = hit('(?:gelen\\s+hefte|next\\s+week)'))) return out(m, tdNextMon());
+    if ((m = hit('(?:bu\\s+hefte|this\\s+week)'))) return out(m, tdFri());
+    if ((m = hit('(?:ayin\\s+sonu(?:na)?|ay\\s+sonu|end\\s+of\\s+(?:the\\s+)?month)'))) { var d = new Date(t + 'T00:00:00'); d = new Date(d.getFullYear(), d.getMonth() + 1, 0); return out(m, d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2)); }
+    if ((m = hit('(?:gelen\\s+ay|next\\s+month)'))) { var d2 = new Date(t + 'T00:00:00'); d2 = new Date(d2.getFullYear(), d2.getMonth() + 1, 1); return out(m, d2.getFullYear() + '-' + ('0' + (d2.getMonth() + 1)).slice(-2) + '-01'); }
+    var W = [['bazar\\s+ertesi', 1], ['cersenbe\\s+axsami', 2], ['cume\\s+axsami', 4], ['cersenbe', 3], ['cume', 5], ['senbe', 6], ['bazar\\s+gunu', 0], ['bazar$', 0],
+      ['monday', 1], ['tuesday', 2], ['wednesday', 3], ['thursday', 4], ['friday', 5], ['saturday', 6], ['sunday', 0]];
+    for (var k = 0; k < W.length; k++) {
+      var nx = W[k][0].slice(-1) === '$';
+      if ((m = hit('(gelen\\s+|next\\s+)?' + (nx ? W[k][0].slice(0, -1) : W[k][0]))) && (!nx || m.i + m.n === low.length)) {
+        var diff = (W[k][1] - dow + 7) % 7;
+        return out(m, m.m[1] ? tdAdd(tdNextMon(), (W[k][1] + 6) % 7) : tdAdd(t, diff));
+      }
+    }
+    return null;
+  }
+  // category suggestion from earlier tasks with similar words
+  var TD_STOP = { ile: 1, ucun: 1, olan: 1, olmaq: 1, etmek: 1, the: 1, and: 1, for: 1, with: 1, from: 1, gorus: 1, ilə: 1 };
+  function tdSuggestCat(title, exceptId) {
+    var words = fold(title).split(/[^a-z0-9]+/).filter(function (w) { return w.length >= 3 && !TD_STOP[w]; }); if (!words.length) return '';
+    var score = {};
+    tdAll().forEach(function (x) {
+      if (!x.cat || x.id === exceptId) return;
+      var xw = fold(x.t).split(/[^a-z0-9]+/), hit = words.filter(function (w) { return xw.indexOf(w) >= 0; }).length;
+      if (fold(x.cat).split(/[^a-z0-9]+/).some(function (c) { return c.length >= 2 && words.indexOf(c) >= 0; })) hit += 3;
+      if (hit) score[x.cat] = (score[x.cat] || 0) + hit;
+    });
+    var best = '', bs = 0; Object.keys(score).forEach(function (c) { if (score[c] > bs) { bs = score[c]; best = c; } });
+    return bs >= 1 ? best : '';
+  }
+  document.addEventListener('input', function (ev) {
+    var t = ev.target; if (!(t instanceof Element) || t.id !== 'td-new') return;
+    var f = t.closest('form'); if (!f) return;
+    var box = f.nextElementSibling && f.nextElementSibling.classList.contains('tdsug') ? f.nextElementSibling : null;
+    var o = tdParseQuick(t.value || ''), sg = !o.cat && o.t.length >= 3 ? tdSuggestCat(o.t) : '';
+    if (!sg) { if (box) box.remove(); return; }
+    if (!box) { box = document.createElement('div'); box.className = 'tdsug'; f.parentNode.insertBefore(box, f.nextSibling); }
+    box.innerHTML = '<span>' + ic('sparkles', 13) + T('Kateqoriya təklifi:', 'Suggested category:') + '</span><button type="button" class="tdqd__b" data-tdsugcat="' + esc(sg) + '">#' + esc(sg) + ' ' + ic('check', 13) + '</button>';
+  });
+  // long-press on the phone shows what a counter, chip or button means
+  var tdLp = null, tdLpFired = false;
+  document.addEventListener('pointerdown', function (ev) {
+    if (ev.pointerType !== 'touch') return;
+    var el = ev.target instanceof Element ? ev.target.closest('[title]') : null; if (!el || el.closest('input, textarea, select')) return;
+    clearTimeout(tdLp && tdLp.t);
+    var lx = ev.clientX, ly = ev.clientY;
+    tdLp = { x: lx, y: ly, t: setTimeout(function () { tdLpFired = { x: lx, y: ly }; tdSw = null; toast(el.getAttribute('title')); }, 550) };
+  }, true);
+  document.addEventListener('pointermove', function (ev) { if (tdLp && Math.abs(ev.clientX - tdLp.x) + Math.abs(ev.clientY - tdLp.y) > 10) { clearTimeout(tdLp.t); tdLp = null; } }, true);
+  ['pointerup', 'pointercancel'].forEach(function (e) { document.addEventListener(e, function () { if (tdLp) { clearTimeout(tdLp.t); tdLp = null; } if (tdLpFired) setTimeout(function () { tdLpFired = false; }, 400); }, true); });   // only the click that ends the long-press is swallowed
+  document.addEventListener('click', function (ev) { if (tdLpFired && Math.abs(ev.clientX - tdLpFired.x) + Math.abs(ev.clientY - tdLpFired.y) < 24) { tdLpFired = false; ev.preventDefault(); ev.stopPropagation(); } }, true);   // only the click where the long-press was
+  document.addEventListener('contextmenu', function (ev) { if (tdLpFired && ev.target instanceof Element && ev.target.closest('[title]')) ev.preventDefault(); });
+  document.addEventListener('click', function (ev) {
+    var t = ev.target; if (!(t instanceof Element)) return;
+    var b;
+    if (t.closest('[data-tdadv]')) { tdUi.adv = !tdUi.adv; store.set('td:adv', tdUi.adv); tdRepaint(); return; }
+    if (t.closest('[data-tdundoall]')) { tdUndoDo(); return; }
+    if ((b = t.closest('[data-tdsugcat]'))) { var inp = document.getElementById('td-new'); if (inp) { inp.value = inp.value.replace(/\s+$/, '') + ' #' + b.dataset.tdsugcat.replace(/\s+/g, '_'); inp.focus(); } var bx = b.closest('.tdsug'); if (bx) bx.remove(); return; }
+    var mm = t.closest('.tdmorem'); if (mm && t.closest('.tdmorem__pop button, .tdmorem__pop a')) mm.open = false;
+    else if (!mm) Array.prototype.forEach.call(document.querySelectorAll('.tdmorem[open]'), function (d) { d.open = false; });
+  });
+  // opened from «Paylaş → İRİA» or the «Yeni iş» shortcut on the phone
+  (function () {
+    try {
+      var q = new URLSearchParams(location.search), raw = [q.get('title'), q.get('text'), q.get('url')].filter(Boolean).join('\n').trim();
+      if (!raw && !q.has('new')) return;
+      history.replaceState(null, '', location.pathname + '#tasks');
+      var first = (raw.split(/\n/).filter(function (l) { return l.trim(); })[0] || '').replace(/\s+/g, ' ').trim().slice(0, 140);
+      tdUi.prefillNote = raw && raw !== first ? raw.slice(0, 4000) : '';
+      tdUi.addOpen = true;
+      setTimeout(function () { go('tasks', function () { var n = document.getElementById('td-new'); if (n) { n.value = first; n.focus(); try { n.dispatchEvent(new Event('input', { bubbles: true })); } catch (e) { /* old browser */ } } }); }, 60);
+      if (raw) setTimeout(function () { toast(T('Paylaşılan mətn yeni işə yazıldı — yoxlayıb «Əlavə et» basın.', 'The shared text is in a new task — check it and press “Add”.')); }, 400);
+    } catch (e) { /* no URLSearchParams */ }
+  })();
 
   /* ── the assistant ─────────────────────────────────────────────────────────────────────────
      Requests are saved under «ai:req» in the synced data (the private «data» branch). A scheduled Claude task
@@ -6237,25 +6386,26 @@ a.tdact{text-decoration:none}
     var nl = aiNewList(2);
     return '<section class="sec lite aihome"><div class="sec__h"><h2>' + ic('sparkles', 17) + T('Asistent', 'Assistant') + (nl.n ? '<span class="aibadge">' + nl.n + T(' təklif', ' proposals') + '</span>' : '') + '</h2><a href="#asistent">' + T('Hamısı', 'All') + ic('chevron-right', 14) + '</a></div>' +
       (aiRepFresh() ? '<a class="aireport' + (aiRepNew() ? ' is-new' : '') + '" href="#hesabat" data-repgo>' + ic('chart-column', 16) + '<span><b>' + (aiRepNew() ? T('Yeni həftəlik hesabat dərc olundu', 'A new weekly report is published') : T('Həftəlik hesabat', 'Weekly report')) + '</b><small>' + esc(tdShort(aiRepFresh().from) + ' – ' + tdShort(aiRepFresh().to)) + ' · ' + (aiRepFresh().stats || {}).done + T(' iş bitdi', ' tasks done') + '</small></span>' + ic('chevron-right', 16) + '</a>' : '') +
-      aiForm(true) + aiPending() + nl.html + (nl.n > 2 ? '<a class="aimore" href="#asistent">' + T('+' + (nl.n - 2) + ' təklif daha', '+' + (nl.n - 2) + ' more proposals') + '</a>' : '') + '</section>';
+      aiForm(true) + aiPending() + (nl.n >= 2 ? '<div class="aiall">' + aiAllBtn(nl.n) + '</div>' : '') + nl.html + (nl.n > 2 ? '<a class="aimore" href="#asistent">' + T('+' + (nl.n - 2) + ' təklif daha', '+' + (nl.n - 2) + ' more proposals') + '</a>' : '') + '</section>';
   }
   function aiView() {
     var nl = aiNewList(), old = aiProps().filter(function (x) { return x.st !== 'new'; }).sort(function (a, b) { return (b.u || 0) - (a.u || 0); }).slice(0, 30);
     return '<div class="col col--wide aipage">' + pageHead('sparkles', T('Asistent', 'Assistant'), T('Yazın, sənəd əlavə edin — asistent iş saatlarında hər saat baxır və təklif hazırlayır. Heç nə özü dəyişmir: hər təklifi düzəldib təsdiqləyirsiniz və ya imtina edirsiniz.', 'Write, attach a document — the assistant checks every hour in work hours and prepares proposals. Nothing changes by itself: edit each proposal, then approve or reject it.')) +
       '<section class="sec lite">' + aiForm(false) + aiPending() + '</section>' + '<a class="aireport" href="#hesabat">' + ic('chart-column', 16) + '<span><b>' + T('Hesabat paneli', 'Report dashboard') + '</b><small>' + T('həftəlik hesabatlar, qatdığım dəyər, tendensiyalar', 'weekly reports, the value I added, trends') + '</small></span>' + ic('chevron-right', 16) + '</a>' +
-      '<section class="aiprops"><h3 class="tdg__h">' + ic('sparkles', 16) + T('Yeni təkliflər', 'New proposals') + '<span class="tdg__n">' + nl.n + '</span></h3>' + (nl.html || '<div class="emptybox">' + ic('sparkles', 24) + T('Yeni təklif yoxdur. Yuxarıdan istəyinizi yazın.', 'No new proposals. Write a request above.') + '</div>') + '</section>' +
+      '<section class="aiprops"><h3 class="tdg__h">' + ic('sparkles', 16) + T('Yeni təkliflər', 'New proposals') + '<span class="tdg__n">' + nl.n + '</span>' + (nl.n >= 2 ? aiAllBtn(nl.n) : '') + '</h3>' + (nl.html || '<div class="emptybox">' + ic('sparkles', 24) + T('Yeni təklif yoxdur. Yuxarıdan istəyinizi yazın.', 'No new proposals. Write a request above.') + '</div>') + '</section>' +
       (old.length ? '<section class="aiprops"><button type="button" class="tdg__h tdg__tog" data-aiold aria-expanded="' + aiUi.showOld + '">' + ic('archive', 16) + T('Əvvəlki təkliflər', 'Earlier proposals') + '<span class="tdg__n">' + old.length + '</span>' + ic('chevron-down', 16, 'chev') + '</button>' + (aiUi.showOld ? old.map(aiCard).join('') : '') + '</section>' : '') + '</div>';
   }
 
   /* ── approve / reject ── */
-  function aiApprove(id) {
+  function aiApprove(id, quiet) {
     var p = aiProp(id); if (!p || p.st !== 'new') return;
     var items = (p.items || []).filter(function (x) { return x.on !== false; }), n = 0;
     if (p.k === 'tasks') items.forEach(function (x) { if (!String(x.t || '').trim()) return; tdCreate({ t: x.t.trim(), due: x.due || '', tm: x.tm || '', who: x.who || '', pri: x.pri || 'm', cat: x.cat || '', est: x.est || '', st: x.st || '', note: x.note || '', subs: (x.subs || []).map(function (s) { return { t: String(s), d: false }; }) }); n++; });
     else if (p.k === 'subs') { var tk = tdGet(p.task); if (!tk) { toast(T('İş tapılmadı.', 'The task was not found.')); return; } var add = items.filter(function (x) { return String(x.t || '').trim(); }).map(function (x) { return { t: x.t.trim(), d: false }; }); tdPatch(tk.id, { subs: (tk.subs || []).concat(add) }); n = add.length; }
     else if (p.k === 'patch') { tdQuiet = true; items.forEach(function (x) { if (!tdGet(x.id)) return; var s = {}; ['due', 'tm', 'st', 'pri', 'fu'].forEach(function (k) { if (x.set && x.set[k] != null) s[k] = x.set[k]; }); tdPatch(x.id, s); n++; }); tdQuiet = false; }
-    var patch = { st: 'ok', dec: Date.now() }; if (p.k === 'draft') copyText(aiDraftText(p), T('Təsdiqləndi və kopyalandı.', 'Approved and copied.'));
+    var patch = { st: 'ok', dec: Date.now() }; if (p.k === 'draft' && !quiet) copyText(aiDraftText(p), T('Təsdiqləndi və kopyalandı.', 'Approved and copied.'));
     aiPatch(id, patch);
+    if (quiet) return n;
     toast(p.k === 'tasks' ? n + T(' iş əlavə olundu.', ' tasks added.') : p.k === 'subs' ? n + T(' alt addım əlavə olundu.', ' subtasks added.') : p.k === 'patch' ? n + T(' dəyişiklik tətbiq olundu.', ' changes applied.') : p.k === 'draft' ? T('Təsdiqləndi və kopyalandı.', 'Approved and copied.') : T('Saxlanıldı.', 'Kept.'));
   }
   function aiMailto(p) { var d = p.draft || {}, to = /@/.test(d.to || '') ? (/<([^>]+)>/.exec(d.to) || [0, d.to])[1].trim() : ''; return 'mailto:' + encodeURIComponent(to) + '?subject=' + encodeURIComponent(d.subject || '') + '&body=' + encodeURIComponent(((d.to && !to) ? d.to + ',\n\n' : '') + (d.body || '')); }
@@ -6481,6 +6631,16 @@ a.tdact{text-decoration:none}
     if (typeof tdNotify === 'function') tdNotify(T('Həftəlik hesabat dərc olundu', 'The weekly report is published'), (r.stats ? r.stats.done + T(' iş bitdi', ' tasks done') + (r.stats.avg_days != null ? T(', orta ', ', average ') + r.stats.avg_days + T(' gün', ' days') : '') : '') + ' · ' + T('Hesabat paneli', 'Report dashboard'));
   }
   setInterval(aiRepNotify, 60000); setTimeout(aiRepNotify, 3000);
+
+  /* approve every new proposal at once (with the default ticks); «Geri al» for 10 seconds */
+  function aiAllBtn(n) { return '<button type="button" class="btn btn--pri aiallbtn" data-aiokall title="' + esc(T('Hər təklifi işarəli sətirləri ilə qəbul et; məktub mətnləri kopyalanmır', 'Approve every proposal with its ticked rows; email texts are not copied')) + '">' + ic('check-check', 15) + T('Hamısını qəbul et', 'Approve all') + ' (' + n + ')</button>'; }
+  document.addEventListener('click', function (ev) {
+    var t = ev.target; if (!(t instanceof Element) || !t.closest('[data-aiokall]')) return;
+    var ids = aiProps().filter(function (x) { return x.st === 'new'; }).map(function (x) { return x.id; });
+    if (!ids.length) return;
+    tdUndoable(ids.length + T(' təklif qəbul edildi', ' proposals approved'), function () { ids.forEach(function (i) { aiApprove(i, true); }); }, ['todo2', 'ai:prop']);
+    paint({ keepScroll: true });
+  });
 
 
   /* ── routing + paint ────────────────────────────────── */
