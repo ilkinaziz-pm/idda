@@ -2438,6 +2438,49 @@ h1,h2,h3,.phead h1,.today h1{letter-spacing:-.025em}
 @media (min-width: 900px){ .dock .side,html.rail-min .dock .side{align-self:stretch;padding:0} }
 @media (min-width: 900px){ .dock .side a.dockbtn{color:#fff;font-weight:700;justify-content:center;padding:0;min-height:46px} .dock .side a.dockbtn:hover{background:var(--blue2)} }
 
+/* ── page heads: a big title tile and a gradient number tile (the site's «Projects») ── */
+.bhead{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:14px}
+.bhead__t{justify-content:flex-end;padding:26px 28px;min-height:220px}
+.bhead__h{font:800 clamp(56px,7.2vw,112px)/.9 var(--font-display);letter-spacing:-.055em;margin:8px 0 6px}
+.bhead__p{font-size:16px;line-height:1.55;color:var(--text-soft);margin:0;max-width:62ch}
+.bt--g1{background:var(--g1);color:#fff}
+.bt--g1 .bt__lab{color:#fff;opacity:.9}
+.bt--g1::after{background:radial-gradient(360px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.16),transparent 60%)}
+.bhead__num{font:800 clamp(60px,6vw,96px)/.9 var(--font-display);letter-spacing:-.05em}
+.hbars{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:9px}
+.hbars li{display:grid;grid-template-columns:1fr auto;gap:4px 10px;font-size:13.5px}
+.hbars li b{font-weight:700}
+.hbars li i{grid-column:1 / -1;height:6px;border-radius:99px;background:rgba(255,255,255,.88)}
+.hbars li.is-hot i{background:#ffb4a3}
+/* other pages: the old head as a tile */
+.phead{background:var(--surface);border-radius:var(--r);padding:22px 24px}
+.phead h1{font-weight:800;font-size:clamp(30px,3.6vw,48px);letter-spacing:-.04em}
+/* filter rows as pills */
+.seg{background:var(--surface);border-radius:99px;padding:6px}
+.seg [aria-selected="true"],.seg [aria-pressed="true"]{background:var(--sel);color:var(--sel-fg)}
+@media (max-width: 899px){
+  .bhead{grid-template-columns:1fr;gap:12px}
+  .bhead__t{min-height:0;padding:20px}
+  .bhead__h{font-size:60px}
+  .bhead__num{font-size:60px}
+}
+.seg button,.seg--pf a{border-radius:99px}
+.seg button[aria-selected="true"],.seg--pf a[aria-selected="true"]{background:var(--sel);color:var(--sel-fg);box-shadow:none}
+.seg--pf a[aria-selected="true"] .n{background:rgba(255,255,255,.2);color:inherit}
+.tdfab{background:var(--g1);box-shadow:0 14px 30px -12px rgba(42,92,255,.65)}
+@media (max-width: 899px){
+  .bhead__t{padding:16px 18px;gap:6px}
+  .bhead__h{font-size:46px;margin:2px 0}
+  .bhead__p{font-size:14px}
+  .bhead__n{padding:16px 18px;display:grid;grid-template-columns:auto 1fr;align-items:center;gap:4px 16px}
+  .bhead__n .bt__lab{grid-column:1 / -1}
+  .bhead__num{font-size:46px}
+  .hbars{margin:0;gap:6px}
+  .hbars li{font-size:12.5px}
+  .hbars li:nth-child(n+4){display:none}
+}
+@media (max-width: 899px){ .bhead__p{display:none} }
+
 </style>
 <div class="frame">
 <aside class="dock">
@@ -3404,6 +3447,13 @@ h1,h2,h3,.phead h1,.today h1{letter-spacing:-.025em}
       (simple ? T('Mənbə və nömrələri göstər', 'Show sources and act numbers') : T('Sadə görünüşə qayıt', 'Back to simple view')) + '</button>';
   }
   function plainList(arr) { return '<ul>' + (arr || []).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>'; }
+  /* a page head in the site's style: a white tile with a big title, and a gradient tile with the page's number and bars */
+  function heroHead(o) {
+    var bars = (o.bars || []).filter(function (x) { return x; }), mx = bars.reduce(function (m, x) { return Math.max(m, x[2] || x[1] || 0); }, 0) || 1;
+    return '<div class="bhead"><header class="bt bhead__t" style="--i:0"><span class="bt__lab">' + esc(o.lab || '') + '</span><h1 class="bhead__h">' + esc(o.title) + '</h1>' + (o.lede ? '<p class="bhead__p">' + o.lede + '</p>' : '') + (o.extra || '') + '</header>' +
+      '<aside class="bt bt--g1 bhead__n" style="--i:1"><span class="bt__lab">' + esc(o.numLab || '') + '</span><b class="bhead__num">' + esc(String(o.num)) + '</b>' +
+      (bars.length ? '<ul class="hbars">' + bars.map(function (x) { var w = Math.round(100 * (x[1] || 0) / (x[2] || mx)); return '<li' + (x[3] ? ' class="' + x[3] + '"' : '') + '><span>' + esc(x[0]) + '</span><b>' + esc(x[4] || String(x[1])) + '</b><i style="width:' + Math.max(w, x[1] ? 6 : 0) + '%"></i></li>'; }).join('') + '</ul>' : '') + '</aside></div>';
+  }
   function pageHead(icon, title, lede, cls) {
     return '<header class="phead ' + (cls || 'ph-rf') + '"><span class="bd bd--lg">' + ic(icon, 26) + '</span><div><h1>' + esc(title) + '</h1>' + (lede ? '<p>' + inline(lede) + '</p>' : '') + '</div></header>';
   }
@@ -3942,7 +3992,9 @@ h1,h2,h3,.phead h1,.today h1{letter-spacing:-.025em}
       '<div class="mybar"><button type="button" class="btn" data-backup>' + ic('download', 16) + T('Faylı yüklə', 'Download file') + '</button><label class="btn">' + ic('upload', 16) + T('Fayldan bərpa et', 'Restore from file') + '<input type="file" id="restore-file" accept="application/json,.json" hidden></label></div></div></details>' +
       '<p class="hint">' + ic('eye-off', 14) + T('Bura yazdıqlarınız yalnız sizin cihazınızda saxlanılır (şəxsi Claude linkində isə hesabınızla sinxron olur). Məxfi və ya xidməti istifadə üçün olan sənədlərin məzmununu bura yazmayın.', 'What you write here stays on your device (on your private Claude link it syncs with your account). Do not put the content of confidential or internal-use documents here.') + '</p>' +
       '<div class="syncst syncst--' + sync.state + '" id="sync-st">' + syncLabel() + '</div>';
-    return '<div class="col col--wide my">' + pageHead('folder-kanban', T('Portfel', 'Portfolio'), T('Plan tədbirləriniz, proqram charterləri, layihələr və tanış olduğunuz adamlar.', 'Your Plan measures, programme charters, projects and the people you meet.')) +
+    var pfLate = 0; try { areaItems().forEach(function (it) { if (dueInfo(it, itemPrj(it.no)).cls === 'late') pfLate++; }); } catch (e) { pfLate = 0; }
+    return '<div class="col col--wide my">' + heroHead({ lab: T('Portfelim', 'My portfolio'), title: T('Portfel', 'Portfolio'), lede: esc(T('Plan tədbirləriniz, proqram charterləri, layihələr və tanış olduğunuz adamlar.', 'Your Plan measures, programme charters, projects and the people you meet.')),
+      numLab: T('Tədbirlərim', 'My measures'), num: areaIds().length, bars: [[T('Charterlər', 'Charters'), chList().list.length], [T('Layihələr', 'Projects'), pj.length], [T('Adamlar', 'People'), pp.length], pfLate ? [T('Müddəti bitib', 'Past due'), pfLate, 0, 'is-hot'] : null] }) +
       seg + '<div class="tabbody" id="tabbody">' + body + '</div>' + foot + '</div>';
   }
   function myCard() {
@@ -4295,7 +4347,9 @@ h1,h2,h3,.phead h1,.today h1{letter-spacing:-.025em}
     var d = dayNo(), n = curWeek(), all = topicIds(), nRead = all.filter(isRead).length;
     var tile = function (href, icn, cls, title, sub) { return '<a class="libt ' + cls + '" href="' + href + '"><span class="bd">' + ic(icn, 20) + '</span><span><b>' + esc(title) + '</b><small>' + esc(sub) + '</small></span>' + ic('chevron-right', 16) + '</a>'; };
     var grp = function (title, html) { return '<section class="sec"><div class="sec__h"><h2>' + esc(title) + '</h2></div><div class="libgrid">' + html + '</div></section>'; };
-    return '<div class="col col--wide lib">' + pageHead('library', T('Kitabxana', 'Library'), T('Öyrənmə və arayış: ilk 90 günün planı, mövzular, Plan, aktlar, lüğət, videolar və fayllar.', 'Learning and reference: the 90-day plan, topics, the Plan, acts, glossary, videos and files.')) +
+    var lDay = Math.max(0, Math.min(91, d));
+    return '<div class="col col--wide lib">' + heroHead({ lab: T('Öyrənmə və arayış', 'Learning and reference'), title: T('Kitabxana', 'Library'), lede: esc(T('Öyrənmə və arayış: ilk 90 günün planı, mövzular, Plan, aktlar, lüğət, videolar və fayllar.', 'Learning and reference: the 90-day plan, topics, the Plan, acts, glossary, videos and files.')),
+      numLab: T('İlk 90 gün · həftə', 'First 90 days · week'), num: (n > 0 ? Math.min(n, NW) : 0) + ' / ' + NW, bars: [[T('Oxunan mövzular', 'Topics read'), nRead, all.length, '', nRead + ' / ' + all.length], [T('Keçən günlər', 'Days gone'), lDay, 91, '', lDay + ' / 91']] }) +
       grp(T('İlk 90 gün', 'First 90 days'),
         tile('#h' + n, 'calendar-days', 'ph-w1', d < 1 ? T('Hazırlıq həftəsi', 'Preparation week') : wLabel(n) + ': ' + wk(n).title, T('Bu həftənin məqsədi, mövzuları və işləri', 'This week’s goal, topics and tasks')) +
         tile('#topics', 'layers', 'ph-m1', T('13 həftəlik plan', 'The 13-week plan'), nRead + ' / ' + all.length + T(' mövzu oxunub', ' topics read')) +
@@ -4424,7 +4478,12 @@ h1,h2,h3,.phead h1,.today h1{letter-spacing:-.025em}
 
   /* my tasks: to-dos, questions, notes, dates */
   function tasksView() {
-    if (current === 'tasks') return '<div class="col col--wide">' + pageHead('list-checks', T('İşlər', 'Tasks'), '', 'ph-rf phead--sm') + todoView() + '</div>';
+    if (current === 'tasks') {
+      var tA = tdAll(), tS = tdStats(tA), tC = tdCats(), tK = Object.keys(tC).filter(function (k) { return tC[k]; }).sort(function (a, b) { return tC[b] - tC[a]; });
+      var tBars = tK.length ? tK.slice(0, 5).map(function (k) { return [k, tC[k]]; }) : [[T('gecikir', 'overdue'), tS.late], [T('bu gün', 'today'), tS.today], [T('bu həftə', 'this week'), tS.week], ['On Hold', tS.wait]];
+      return '<div class="col col--wide">' + heroHead({ lab: T('Mənim işlərim', 'My tasks'), title: T('İşlər', 'Tasks'), lede: esc(tS.open + T(' açıq', ' open') + (tS.late ? ' · ' + tS.late + T(' gecikir', ' overdue') : '') + ' · ' + tS.wait + ' On Hold · ' + T('bu həftə ', 'this week ') + tS.doneWk + T(' bitib', ' done')) + '. ' + T('Yazın, kateqoriya verin, tarix qoyun — qalanını panel izləyir.', 'Type, add a category and a date — the panel keeps track of the rest.'),
+        numLab: tK.length ? T('Açıq işlər · kateqoriyalar', 'Open tasks · categories') : T('Açıq işlər', 'Open tasks'), num: tS.open, bars: tBars }) + todoView() + '</div>';
+    }
     var tab = ui.tasksTab && ui.tasksTab !== 'mine' ? ui.tasksTab : 'todo', d = dayNo(), cw = curWeek(), live = inPlan() || d < 1;
     var tabs = [['todo', T('Həftələrin işləri', 'Tasks by week')], ['asks', T('Suallar', 'Questions')], ['notes', T('Qeydlər', 'Notes')], ['dates', T('Tarixlər', 'Dates')]];
     var seg = '<div class="seg" role="tablist" data-seg="tasks">' + tabs.map(function (t) {
@@ -7019,7 +7078,10 @@ h1,h2,h3,.phead h1,.today h1{letter-spacing:-.025em}
         (!tod.length && !up.length && !shownPast.length ? '<div class="emptybox">' + T('Bu axtarışa uyğun görüş yoxdur.', 'No meetings match.') + '</div>' : '');
     var tpl = '<div class="mttpl"><span>' + T('Şablonla:', 'From a template:') + '</span>' + MT_TPL.map(function (x, i) { return '<button type="button" class="tdqd__b" data-mttpl="' + i + '" aria-pressed="' + (mtUi.tpl === i) + '" title="' + esc(T('Gündəlik hazır gəlir: ', 'Comes with an agenda: ') + x.ag.split('\n').join(' · ')) + '">' + esc(x.n) + '</button>'; }).join('') + '</div>' +
       (mtUi.newDate ? '<p class="mtdaysel">' + ic('calendar-days', 14) + T('Yeni görüş ' + tdShort(mtUi.newDate) + ' tarixinə yaradılacaq', 'The new meeting goes on ' + tdShort(mtUi.newDate)) + ' <button type="button" class="tdx" data-mtdayx aria-label="' + T('Tarixi sıfırla', 'Clear the date') + '">' + ic('x', 14) + '</button></p>' : '');
-    return '<div class="col col--wide mtpage">' + pageHead('users', T('Görüşlər', 'Meetings'), T('Görüşün gündəliyi, qeydləri, qərarları və tapşırıqları bir yerdə. Qeyddəki tapşırıqlar bir toxunuşla «İşlər»ə keçir.', 'Agenda, notes, decisions and tasks of each meeting in one place. Tasks in the notes go to “Tasks” in one tap.')) + add + tpl + search + body + mtCal() + '</div>';
+    var mA = mtAll(), mT = today(), mW = tdAdd(mT, 7 - tdDow()), m30 = tdAdd(mT, -30), mMo = mT.slice(0, 7);
+    var mUp = mA.filter(function (m) { return m.d >= mT && m.st !== 'done'; }).length, mDec = mA.filter(function (m) { return m.d >= m30 && m.d <= mT; }).reduce(function (k, m) { return k + (m.dec || []).length; }, 0);
+    return '<div class="col col--wide mtpage">' + heroHead({ lab: T('Görüş qeydləri', 'Meeting notes'), title: T('Görüşlər', 'Meetings'), lede: esc(T('Görüşün gündəliyi, qeydləri, qərarları və tapşırıqları bir yerdə. Qeyddəki tapşırıqlar bir toxunuşla «İşlər»ə keçir.', 'Agenda, notes, decisions and tasks of each meeting in one place. Tasks in the notes go to “Tasks” in one tap.')),
+      numLab: T('Qarşıdakı görüşlər', 'Coming meetings'), num: mUp, bars: [[T('Bu gün', 'Today'), mA.filter(function (m) { return m.d === mT; }).length], [T('Bu həftə', 'This week'), mA.filter(function (m) { return m.d >= mT && m.d < mW; }).length], [T('Bu ay', 'This month'), mA.filter(function (m) { return m.d.slice(0, 7) === mMo; }).length], [T('Keçirilib · 30 gün', 'Held · 30 days'), mA.filter(function (m) { return m.d >= m30 && (m.st === 'done' || m.d < mT); }).length], [T('Qərarlar · 30 gün', 'Decisions · 30 days'), mDec]] }) + add + tpl + search + body + mtCal() + '</div>';
   }
 
   /* ── one meeting (#g-<id>) ── */
