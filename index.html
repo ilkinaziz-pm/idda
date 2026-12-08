@@ -2756,6 +2756,12 @@ h1,h2,h3,.phead h1,.today h1{letter-spacing:-.025em}
 .sv__add{grid-column:1/-1}
 .sv__add input{width:100%;border:1px dashed var(--line-2);border-radius:10px;padding:7px 10px;background:transparent;color:var(--text);font:inherit;font-size:13px}
 @media (max-width:640px){.sv__o,.sv__f,.sv__hint{margin-left:0}.sv__f{grid-template-columns:1fr}}
+.svrow{display:flex;gap:6px;align-items:stretch}
+.svrow .svopt{flex:1;min-width:0}
+.svdel{flex:none;width:36px;border:1px solid transparent;border-radius:12px;background:transparent;color:var(--muted);display:grid;place-items:center;cursor:pointer;opacity:.5}
+.svrow:hover .svdel,.svdel:focus-visible{opacity:1}
+.svdel:hover{color:#c0392b;border-color:var(--line);background:var(--surface)}
+@media (hover:none){.svdel{opacity:.8}}
 
 </style>
 <div class="frame">
@@ -7641,7 +7647,7 @@ h1,h2,h3,.phead h1,.today h1{letter-spacing:-.025em}
         var pk = x.pick || [];
         return '<div class="sv__q' + (svAnswer(x) ? ' is-done' : '') + '"><div class="sv__t"><span class="sv__no">' + (i + 1) + '</span><b>' + esc(x.q) + '</b></div>' +
           (x.multi ? '<small class="sv__hint">' + T('Bir neçəsini seçmək olar', 'You can pick several') + '</small>' : '') +
-          '<div class="sv__o">' + (x.o || []).map(function (o, j) { return '<button type="button" class="svopt" aria-pressed="' + (pk.indexOf(o) >= 0) + '" data-svpick="' + m.id + '" data-i="' + i + '" data-j="' + j + '">' + ic(x.multi ? 'check' : 'circle-check', 14) + '<span>' + esc(o) + '</span></button>'; }).join('') + '</div>' +
+          '<div class="sv__o">' + (x.o || []).map(function (o, j) { return '<div class="svrow"><button type="button" class="svopt" aria-pressed="' + (pk.indexOf(o) >= 0) + '" data-svpick="' + m.id + '" data-i="' + i + '" data-j="' + j + '">' + ic(x.multi ? 'check' : 'circle-check', 14) + '<span>' + esc(o) + '</span></button><button type="button" class="svdel" data-svdel="' + m.id + '" data-i="' + i + '" data-j="' + j + '" title="' + esc(T('Variantı sil', 'Delete the option')) + '" aria-label="' + esc(T('Variantı sil: ', 'Delete the option: ') + o) + '">' + ic('x', 15) + '</button></div>'; }).join('') + '</div>' +
           '<div class="sv__f"><label class="tdf"><span>' + T('Digər', 'Other') + '</span><input type="text" data-svf="oth" data-id="' + m.id + '" data-i="' + i + '" value="' + esc(x.oth || '') + '" placeholder="' + esc(T('Öz cavabınız', 'Your own answer')) + '"></label>' +
           '<label class="tdf"><span>' + T('Qeyd', 'Note') + '</span><input type="text" data-svf="note" data-id="' + m.id + '" data-i="' + i + '" value="' + esc(x.note || '') + '" placeholder="' + esc(T('Rəqəm, ad, tarix, şərt…', 'A figure, name, date, condition…')) + '"></label>' +
           '<form class="sv__add" data-svadd="' + m.id + '" data-i="' + i + '"><input type="text" aria-label="' + esc(T('Variant əlavə et', 'Add an option')) + '" placeholder="' + esc(T('+ variant əlavə et', '+ add an option')) + '"></form></div></div>';
@@ -7655,6 +7661,11 @@ h1,h2,h3,.phead h1,.today h1{letter-spacing:-.025em}
     if ((b = t.closest('[data-svpick]'))) {
       var i = +b.dataset.i, j = +b.dataset.j;
       svSet(b.dataset.svpick, i, function (x) { var o = x.o[j], pk = (x.pick || []).slice(), k = pk.indexOf(o); if (k >= 0) pk.splice(k, 1); else if (x.multi) pk.push(o); else pk = [o]; x.pick = pk; });
+      mtSavedNow(); paint({ keepScroll: true }); return;
+    }
+    if ((b = t.closest('[data-svdel]'))) {
+      var di = +b.dataset.i, dj = +b.dataset.j, did = b.dataset.svdel, dm = mtGet(did), dx = dm && dm.qs && dm.qs[di], dop = dx && dx.o[dj]; if (dop == null) return;
+      tdUndoable(T('Variant silindi: ', 'Option deleted: ') + '«' + dop.slice(0, 40) + '»', function () { svSet(did, di, function (x) { var k = x.o.indexOf(dop); if (k >= 0) x.o.splice(k, 1); x.pick = (x.pick || []).filter(function (p) { return p !== dop; }); }); }, ['mt']);
       mtSavedNow(); paint({ keepScroll: true }); return;
     }
     if ((b = t.closest('[data-svmake]'))) { m = mtGet(b.dataset.svmake); if (!m) return; var Q = svFromAgenda(m); if (!Q.length) { toast(T('Gündəlik boşdur — əvvəl sualları yazın, hər biri yeni sətirdə.', 'The agenda is empty — write the questions first, one per line.')); return; } mtPatch(m.id, { qs: Q }); paint({ keepScroll: true }); var s = document.getElementById('sv'); if (s) s.scrollIntoView({ block: 'start' }); return; }
