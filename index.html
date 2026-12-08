@@ -3027,6 +3027,11 @@ h1,h2,h3,.phead h1,.today h1{letter-spacing:-.025em}
   try { var lv = localStorage.getItem('iria:lang'); if (lv) lang = JSON.parse(lv); } catch (e) { /* default */ }
   var EN = lang === 'en';
   function T(az, en) { return EN ? en : az; }
+  function withLang(en, fn) {   // render one piece (e.g. an English-language programme) in a fixed language, whatever the panel language
+    en = !!en; if (en === EN || !L10N) return fn();
+    var prev = EN; applyL10n(en); EN = en;
+    try { return fn(); } finally { EN = prev; applyL10n(prev); }
+  }
   var L10N = null;
   function applyL10n(en) {
     var m = en ? L10N.MONTHS_EN : L10N.MONTHS_AZ; for (var i = 0; i < 12; i++) MONTHS[i] = m[i];
@@ -7357,6 +7362,7 @@ h1,h2,h3,.phead h1,.today h1{letter-spacing:-.025em}
     var L = mtAll(), m = { id: 'g' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), t: o.t || T('Görüş', 'Meeting'), d: o.d || today(), tm: o.tm || '', te: '', st: o.st || 'plan', ppl: o.ppl || [], cat: o.cat || '', ch: '', ag: o.ag || '', notes: '', dec: [], tasks: [], rep: o.rep || '', series: o.series || '', u: Date.now() };
     L.push(m); mtSave(L); return m;
   }
+  function mtEn(m) { return !!(m && m.pg && typeof pgEn === 'function' && pgEn(m.pg)); }   // a meeting of an English-language programme is shown in English
   function mtSort(a, b) { var A = a.d + ' ' + (a.tm || '99:99'), B = b.d + ' ' + (b.tm || '99:99'); return A < B ? -1 : A > B ? 1 : 0; }
   function mtWhen(m) { var t = today(), n = Math.round((new Date(m.d + 'T00:00:00') - new Date(t + 'T00:00:00')) / 864e5); var d = n === 0 ? T('bu gün', 'today') : n === 1 ? T('sabah', 'tomorrow') : n === -1 ? T('dünən', 'yesterday') : tdShort(m.d); return d + (m.tm ? ' ' + m.tm + (m.te ? '–' + m.te : '') : ''); }
   function mtTasks(m) { return (m.tasks || []).map(tdGet).filter(Boolean); }
@@ -7482,7 +7488,7 @@ h1,h2,h3,.phead h1,.today h1{letter-spacing:-.025em}
       var o2 = (tdParseNotes('- ' + v.trim())[0]) || tdParseQuick(v.trim()); var c2 = {}; Object.keys(o2).forEach(function (k) { if (k !== 'on') c2[k] = o2[k]; }); c2.mt = m.id; if (!c2.cat && m.cat) c2.cat = m.cat; if (m.ch) c2.ch = m.ch;
       mtPatch(m.id, { tasks: (m.tasks || []).concat([tdCreate(c2).id]) }); toast(T('İş əlavə olundu.', 'Task added.')); paint({ keepScroll: true }); return;
     }
-    if ((b = t.closest('[data-mtcopy]'))) { m = mtGet(b.dataset.mtcopy); if (m) copyText(mtProtocol(m), T('Protokol kopyalandı.', 'Minutes copied.')); return; }
+    if ((b = t.closest('[data-mtcopy]'))) { m = mtGet(b.dataset.mtcopy); if (m) withLang(EN || mtEn(m), function () { copyText(mtProtocol(m), T('Protokol kopyalandı.', 'Minutes copied.')); }); return; }
     if ((b = t.closest('[data-mtheld]'))) { mtPatch(b.dataset.mtheld, { st: 'done' }); mtMaybeNext(b.dataset.mtheld); paint({ keepScroll: true }); return; }
     if ((b = t.closest('[data-mtdel]'))) { m = mtGet(b.dataset.mtdel); if (!m) return; var mid = m.id; tdUndoable(T('Görüş silindi: ', 'Meeting deleted: ') + '«' + m.t.slice(0, 40) + '»', function () { var d = (store.get('mt', null) || {}).del || {}; d[mid] = Date.now(); mtSave(mtAll().filter(function (x) { return x.id !== mid; }), d); }, ['mt']); go('gorusler'); return; }
   });
@@ -7627,10 +7633,10 @@ h1,h2,h3,.phead h1,.today h1{letter-spacing:-.025em}
 
   /* ── a survey on a meeting: agenda questions with ready answers, «Digər» and a note ──
      m.qs = [{q, o: [options], multi, pick: [chosen option texts], oth, note}]. The answers go into the minutes and can become decisions. */
-  var SV_DEF = ['Bəli', 'Qismən', 'Xeyr', 'Hələ müəyyən deyil'];
+  function svDef() { return [T('Bəli', 'Yes'), T('Qismən', 'Partly'), T('Xeyr', 'No'), T('Hələ müəyyən deyil', 'Not decided yet')]; }
   function svFromAgenda(m) {
     return String(m.ag || '').split(/\n+/).map(function (s) { return s.trim().replace(/^(?:[-•*]|\d+[.)])\s*/, ''); }).filter(Boolean)
-      .map(function (q) { return { q: q, o: SV_DEF.slice(), multi: false, pick: [], oth: '', note: '' }; });
+      .map(function (q) { return { q: q, o: svDef(), multi: false, pick: [], oth: '', note: '' }; });
   }
   function svAnswer(x) { var a = (x.pick || []).slice(); if (x.oth && x.oth.trim()) a.push(x.oth.trim()); return a.join('; '); }
   function svShort(q) { var s = String(q || '').split('?')[0]; return (s.length > 90 ? s.slice(0, 88).replace(/\s+\S*$/, '') + '…' : s) + '?'; }
@@ -7668,8 +7674,8 @@ h1,h2,h3,.phead h1,.today h1{letter-spacing:-.025em}
       tdUndoable(T('Variant silindi: ', 'Option deleted: ') + '«' + dop.slice(0, 40) + '»', function () { svSet(did, di, function (x) { var k = x.o.indexOf(dop); if (k >= 0) x.o.splice(k, 1); x.pick = (x.pick || []).filter(function (p) { return p !== dop; }); }); }, ['mt']);
       mtSavedNow(); paint({ keepScroll: true }); return;
     }
-    if ((b = t.closest('[data-svmake]'))) { m = mtGet(b.dataset.svmake); if (!m) return; var Q = svFromAgenda(m); if (!Q.length) { toast(T('Gündəlik boşdur — əvvəl sualları yazın, hər biri yeni sətirdə.', 'The agenda is empty — write the questions first, one per line.')); return; } mtPatch(m.id, { qs: Q }); paint({ keepScroll: true }); var s = document.getElementById('sv'); if (s) s.scrollIntoView({ block: 'start' }); return; }
-    if ((b = t.closest('[data-svcopy]'))) { m = mtGet(b.dataset.svcopy); if (m) copyText(m.t + '\n\n' + svText(m) + '\n'); return; }
+    if ((b = t.closest('[data-svmake]'))) { m = mtGet(b.dataset.svmake); if (!m) return; var Q = withLang(EN || mtEn(m), function () { return svFromAgenda(m); }); if (!Q.length) { toast(T('Gündəlik boşdur — əvvəl sualları yazın, hər biri yeni sətirdə.', 'The agenda is empty — write the questions first, one per line.')); return; } mtPatch(m.id, { qs: Q }); paint({ keepScroll: true }); var s = document.getElementById('sv'); if (s) s.scrollIntoView({ block: 'start' }); return; }
+    if ((b = t.closest('[data-svcopy]'))) { m = mtGet(b.dataset.svcopy); if (m) withLang(EN || mtEn(m), function () { copyText(m.t + '\n\n' + svText(m) + '\n'); }); return; }
     if ((b = t.closest('[data-svdec]'))) {
       m = mtGet(b.dataset.svdec); if (!m) return; var D = (m.dec || []).slice(), have = {}, add = 0; D.forEach(function (d) { have[d.t] = 1; });
       (m.qs || []).forEach(function (x) { var a = svAnswer(x); if (!a) return; var tx = svShort(x.q) + ' — ' + a + (x.note && x.note.trim() ? ' (' + x.note.trim() + ')' : ''); if (!have[tx]) { D.push({ t: tx }); have[tx] = 1; add++; } });
@@ -7916,6 +7922,10 @@ h1,h2,h3,.phead h1,.today h1{letter-spacing:-.025em}
   function pgChip(set, v, cls) { var n = pgOptName(set, v); return n ? '<span class="pgst pgst--' + esc(String(v || 'na')) + (cls ? ' ' + cls : '') + '">' + esc(n) + '</span>' : ''; }
   function pgRagDot(v) { return '<i class="pgdot pgdot--' + esc(v || 'na') + '"></i>'; }
   function pgGoBtn(pid, tab, reg, rid, label, cls) { return '<button type="button" class="' + (cls || 'pglink') + '" data-pggo="' + pid + '" data-tab="' + (tab || '') + '" data-reg="' + (reg || '') + '" data-rid="' + (rid || '') + '">' + label + '</button>'; }
+
+  /* a programme can be kept in English: its pages, exports and copies then use English whatever the panel language */
+  function pgEn(pid) { var P = pgProgOf(pid); return !!(P && P.lang === 'en'); }
+  function pgL(pid, fn) { return withLang(EN || pgEn(pid), fn); }
 
   /* ── the list page (#proqram) ── */
   function pgListView() {
@@ -8184,6 +8194,7 @@ h1,h2,h3,.phead h1,.today h1{letter-spacing:-.025em}
     return '<section class="sec lite"><div class="pgsec__h"><h3 class="mth">' + ic('key-round', 16) + T('Mandat kartı', 'Mandate card') + '</h3><span class="tdg__n">' + PG_MANDATE.filter(function (m) { return String(P[m[0]] || '').trim(); }).length + ' / ' + PG_MANDATE.length + '</span></div><p class="tdxs__p">' + T('Sponsorla ilk görüşün nəticəsi: bir səhifəlik ilkin mandat. Sərhədlər yazılı olmasa, səlahiyyətiniz olmayan işlərin nəticəsi də sizdən soruşula bilər.', 'The result of the first sponsor meeting: a one-page mandate. Without written boundaries you may be held to results you have no authority over.') + '</p>' + pgMandate(P) + '</section>' +
       '<section class="sec lite"><div class="pgsec__h"><h3 class="mth">' + ic('target', 16) + T('Proqramın özü', 'The programme') + '</h3></div><div class="pgform">' +
         '<label class="tdf tdf--wide"><span>' + T('Ad', 'Name') + '</span><input type="text" data-pgpf="t" data-id="' + pid + '" value="' + esc(P.t) + '"></label><label class="tdf"><span>' + T('Qısa ad', 'Short name') + '</span><input type="text" data-pgpf="lab" data-id="' + pid + '" value="' + esc(P.lab || '') + '"></label><label class="tdf"><span>' + T('Tərəflər', 'Parties') + '</span><input type="text" data-pgpf="org" data-id="' + pid + '" value="' + esc(P.org || '') + '"></label>' +
+        '<label class="tdf"><span>' + T('Dil', 'Language') + '</span><select data-pgpf="lang" data-id="' + pid + '"><option value="">Azərbaycanca</option><option value="en"' + (P.lang === 'en' ? ' selected' : '') + '>English</option></select></label>' +
         fld('goal', 'Razılaşdırılmış məqsəd', 'Agreed goal') + fld('status', 'Bir cümləlik vəziyyət (başlıqda görünür)', 'One-sentence status (shown in the header)') + fld('scope', 'Birinci mərhələnin sərhədləri', 'Boundaries of the first phase') + '</div></section>' +
       '<section class="sec lite"><div class="pgsec__h"><h3 class="mth">' + ic('repeat-2', 16) + T('İdarəetmə ritmi', 'Governance rhythm') + '</h3></div><p class="tdxs__p">' + T('Steering Committee: əsas qərarlar, prioritetlər, resurslar, həll olunmayan məsələlər. İşçi qrup: gündəlik koordinasiya, iş planı, risklər və asılılıqlar. Görüş yaradanda gündəlik avtomatik dolur: qərar gözləyənlər, qırmızı risklər, yaxın keçid qərarı, sarı/qırmızı iş axınları.', 'Steering Committee: key decisions, priorities, resources, unresolved issues. Working group: day-to-day coordination, plan, risks and dependencies. A new meeting comes with an agenda: pending decisions, red risks, the next gate, amber/red workstreams.') + '</p>' +
         '<div class="pgform"><label class="tdf"><span>' + T('SC, hər … gün', 'SC every … days') + '</span><input type="number" data-pgpf="sc" data-id="' + pid + '" value="' + esc(P.sc || '30') + '"></label><label class="tdf"><span>' + T('İşçi qrup, hər … gün', 'Working group every … days') + '</span><input type="number" data-pgpf="wg" data-id="' + pid + '" value="' + esc(P.wg || '7') + '"></label></div>' + pgGovBtns(P) +
@@ -8367,9 +8378,9 @@ h1,h2,h3,.phead h1,.today h1{letter-spacing:-.025em}
       var mm = mtCreate({ t: (kind === 'sc' ? 'Steering Committee · ' : T('İşçi qrup · ', 'Working group · ')) + (P.lab || P.t), d: d0, tm: kind === 'sc' ? '15:00' : '10:00', ag: pgAgenda(P, kind), rep: kind === 'wg' ? String(P.wg || 7) : String(P.sc || 30) === '30' ? '30' : '' });
       mtPatch(mm.id, { pg: P.id, kind: kind, cat: P.lab || '' }); toast(T('Görüş yaradıldı, gündəlik hazırdır.', 'Meeting created with its agenda.')); location.hash = '#g-' + mm.id; return;
     }
-    if ((b = t.closest('[data-pgcopy]'))) { P = pgProgOf(b.dataset.pg); if (P) copyText(b.dataset.pgcopy === 'sc' ? pgScPack(P) : pgStatus(P), T('Kopyalandı.', 'Copied.')); return; }
-    if ((b = t.closest('[data-pgword]'))) { P = pgProgOf(b.dataset.pg); if (P) pgWord(P, b.dataset.pgword); return; }
-    if ((b = t.closest('[data-pgxls]'))) { P = pgProgOf(b.dataset.pgxls); if (P) pgXls(P); return; }
+    if ((b = t.closest('[data-pgcopy]'))) { P = pgProgOf(b.dataset.pg); if (P) pgL(P.id, function () { copyText(b.dataset.pgcopy === 'sc' ? pgScPack(P) : pgStatus(P), T('Kopyalandı.', 'Copied.')); }); return; }
+    if ((b = t.closest('[data-pgword]'))) { P = pgProgOf(b.dataset.pg); if (P) pgL(P.id, function () { pgWord(P, b.dataset.pgword); }); return; }
+    if ((b = t.closest('[data-pgxls]'))) { P = pgProgOf(b.dataset.pgxls); if (P) pgL(P.id, function () { pgXls(P); }); return; }
     if ((b = t.closest('[data-pgsearch]'))) { var s = document.getElementById('q'); if (s) { s.value = b.dataset.pgsearch; s.dispatchEvent(new Event('input', { bubbles: true })); s.focus(); } return; }
     if ((b = t.closest('[data-pgai]'))) {
       P = pgProgOf(b.dataset.pg); if (!P || typeof aiUi === 'undefined') return; var kd = b.dataset.pgai;
@@ -8449,9 +8460,9 @@ h1,h2,h3,.phead h1,.today h1{letter-spacing:-.025em}
     else if (current === 'asistent') html = aiView();
     else if (current === 'hesabat') html = hesabatView();
     else if (current === 'gorusler') html = mtListView();
-    else if (isMeeting(current)) html = mtView(current.slice(2));
+    else if (isMeeting(current)) { html = withLang(EN || mtEn(mtGet(current.slice(2))), function () { return mtView(current.slice(2)); }); if (!EN && mtEn(mtGet(current.slice(2)))) html = html.replace(/^<div /, '<div lang="en" '); }
     else if (current === 'proqram') html = pgListView();
-    else if (isProg(current)) html = pgView(current.slice(3));
+    else if (isProg(current)) { html = withLang(EN || pgEn(current.slice(3)), function () { return pgView(current.slice(3)); }); if (!EN && pgEn(current.slice(3))) html = html.replace(/^<div /, '<div lang="en" '); }   // English casing rules (no dotted İ in capitals)
     else if (current === 'videos') html = videosView();
     else if (sections[current]) html = topicView(current);
     else html = pageView(current);
