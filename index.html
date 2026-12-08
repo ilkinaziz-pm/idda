@@ -2731,6 +2731,31 @@ h1,h2,h3,.phead h1,.today h1{letter-spacing:-.025em}
 .seg--pg button{flex:none!important;white-space:nowrap;display:inline-flex;align-items:center;gap:6px;overflow:visible;min-width:max-content}
 .seg--pg button svg{margin-right:0}
 @media (max-width:760px){.seg--pg{scrollbar-width:none}.seg--pg::-webkit-scrollbar{display:none}}
+/* simplified programme page: sub-chips under Report / Overview, the folded «more» tiles */
+.pgsub{margin:0 0 14px}
+.pgmore{margin-top:16px}
+.pgmore > .bento{padding:12px 0 0}
+/* meeting survey */
+.sv__h{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.sv__h .mth{margin:0}
+.sv__m{flex:1;min-width:120px;max-width:280px}
+.sv__q{border-top:1px solid var(--line);padding:16px 0 14px}
+.sv__q:first-of-type{border-top:0}
+.sv__t{display:flex;gap:10px;align-items:flex-start}
+.sv__t b{font-weight:600;line-height:1.45}
+.sv__no{flex:none;width:24px;height:24px;border-radius:8px;background:var(--bg-2);color:var(--text-soft);display:grid;place-items:center;font-size:12px;font-weight:700}
+.sv__q.is-done .sv__no{background:var(--sel);color:var(--sel-fg)}
+.sv__hint{display:block;color:var(--muted);margin:4px 0 0 34px;font-size:12px}
+.sv__o{display:flex;flex-direction:column;gap:6px;margin:10px 0 0 34px}
+.svopt{display:flex;gap:10px;align-items:flex-start;text-align:left;width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--text);font:inherit;font-size:14px;line-height:1.4;cursor:pointer}
+.svopt .ic{flex:none;margin-top:2px;opacity:.25}
+.svopt:hover{border-color:var(--line-2)}
+.svopt[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent-ink)}
+.svopt[aria-pressed="true"] .ic{opacity:1}
+.sv__f{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;margin:10px 0 0 34px}
+.sv__add{grid-column:1/-1}
+.sv__add input{width:100%;border:1px dashed var(--line-2);border-radius:10px;padding:7px 10px;background:transparent;color:var(--text);font:inherit;font-size:13px}
+@media (max-width:640px){.sv__o,.sv__f,.sv__hint{margin-left:0}.sv__f{grid-template-columns:1fr}}
 
 </style>
 <div class="frame">
@@ -7394,12 +7419,13 @@ h1,h2,h3,.phead h1,.today h1{letter-spacing:-.025em}
       '<div class="tdxs__a"><button type="button" class="btn btn--pri" data-mtcopy="' + m.id + '">' + ic('copy', 15) + T('Protokolu kopyala', 'Copy the minutes') + '</button><a class="btn" href="' + esc(mtMailto(m)) + '">' + ic('external-link', 15) + T('Məktub kimi aç', 'Open as an email') + '</a>' +
       (m.st !== 'done' ? '<button type="button" class="btn" data-mtheld="' + m.id + '">' + ic('circle-check', 15) + T('Keçirildi kimi qeyd et', 'Mark as held') + '</button>' : '') + '<button type="button" class="btn btn--ghost" data-mtdel="' + m.id + '">' + ic('trash-2', 15) + T('Sil', 'Delete') + '</button></div></section>';
     var agTpl = !String(m.ag || '').trim() ? '<div class="mttpl mttpl--in"><span>' + T('Gündəlik şablonu:', 'Agenda template:') + '</span>' + MT_TPL.map(function (x, i) { return '<button type="button" class="tdqd__b" data-mttplag="' + i + '" data-id="' + m.id + '">' + esc(x.n) + '</button>'; }).join('') + '</div>' : '';
-    return '<div class="col col--wide mtpage mtone">' + head + facts + mtOpenBox(m) + '<div class="mtcols"><div>' + text('ag', T('Gündəlik', 'Agenda'), 'list-ordered', T('Müzakirə olunacaq məsələlər — hər biri yeni sətirdə', 'Topics to discuss — one per line'), 4).replace('</section>', agTpl + '</section>') + text('notes', T('Qeydlər', 'Notes'), 'notebook-pen', T('Görüş zamanı yazın. Tapşırıqları «- Ad: iş tarix» kimi yazsanız, aşağıda bir toxunuşla «İşlər»ə keçər.', 'Write during the meeting. Write tasks as “- Name: task date” and they go to “Tasks” in one tap below.'), 12) + '</div><div>' + dec + tasks + proto + mtSeriesBox(m) + '</div></div>' + mtSaveBar(m) + '</div>';
+    return '<div class="col col--wide mtpage mtone">' + head + facts + mtOpenBox(m) + mtSurvey(m) + '<div class="mtcols"><div>' + text('ag', T('Gündəlik', 'Agenda'), 'list-ordered', T('Müzakirə olunacaq məsələlər — hər biri yeni sətirdə', 'Topics to discuss — one per line'), 4).replace('</section>', agTpl + (String(m.ag || '').trim() && !(m.qs || []).length ? '<div class="tdxs__a"><button type="button" class="btn" data-svmake="' + m.id + '">' + ic('list-checks', 15) + T('Gündəliyi anket kimi doldur', 'Fill the agenda as a survey') + '</button></div>' : '') + '</section>') + text('notes', T('Qeydlər', 'Notes'), 'notebook-pen', T('Görüş zamanı yazın. Tapşırıqları «- Ad: iş tarix» kimi yazsanız, aşağıda bir toxunuşla «İşlər»ə keçər.', 'Write during the meeting. Write tasks as “- Name: task date” and they go to “Tasks” in one tap below.'), 12) + '</div><div>' + dec + tasks + proto + mtSeriesBox(m) + '</div></div>' + mtSaveBar(m) + '</div>';
   }
   function mtProtocol(m) {
     var L = [T('Görüş: ', 'Meeting: ') + m.t, T('Tarix: ', 'Date: ') + tdShort(m.d) + (m.tm ? ', ' + m.tm + (m.te ? '–' + m.te : '') : '')];
     if ((m.ppl || []).length) L.push(T('İştirakçılar: ', 'Attendees: ') + m.ppl.join(', '));
     if (m.ag && m.ag.trim()) { L.push('', T('GÜNDƏLİK', 'AGENDA')); m.ag.split(/\n+/).filter(function (x) { return x.trim(); }).forEach(function (x) { L.push('• ' + x.trim().replace(/^[-•*]\s*/, '')); }); }
+    if ((m.qs || []).some(svAnswer)) L.push('', T('SUALLAR VƏ CAVABLAR', 'QUESTIONS AND ANSWERS'), svText(m));
     if ((m.dec || []).length) { L.push('', T('QƏRARLAR', 'DECISIONS')); m.dec.forEach(function (d) { L.push('• ' + d.t); }); }
     var tk = mtTasks(m); if (tk.length) { L.push('', T('TAPŞIRIQLAR', 'ACTION ITEMS')); tk.forEach(function (x) { L.push('• ' + x.t + ' — ' + (x.who || tdMe() || T('mən', 'me')) + (x.due ? ', ' + tdShort(x.due) + (x.tm ? ' ' + x.tm : '') : '')); }); }
     if (m.notes && m.notes.trim()) L.push('', T('QEYDLƏR', 'NOTES'), m.notes.trim());
@@ -7592,6 +7618,64 @@ h1,h2,h3,.phead h1,.today h1{letter-spacing:-.025em}
   });
   // Ctrl/Cmd+S on a meeting page saves too
   document.addEventListener('keydown', function (ev) { if ((ev.ctrlKey || ev.metaKey) && (ev.key === 's' || ev.key === 'S')) { var b = document.querySelector('[data-mtsave]'); if (b) { ev.preventDefault(); b.click(); } } });
+
+  /* ── a survey on a meeting: agenda questions with ready answers, «Digər» and a note ──
+     m.qs = [{q, o: [options], multi, pick: [chosen option texts], oth, note}]. The answers go into the minutes and can become decisions. */
+  var SV_DEF = ['Bəli', 'Qismən', 'Xeyr', 'Hələ müəyyən deyil'];
+  function svFromAgenda(m) {
+    return String(m.ag || '').split(/\n+/).map(function (s) { return s.trim().replace(/^(?:[-•*]|\d+[.)])\s*/, ''); }).filter(Boolean)
+      .map(function (q) { return { q: q, o: SV_DEF.slice(), multi: false, pick: [], oth: '', note: '' }; });
+  }
+  function svAnswer(x) { var a = (x.pick || []).slice(); if (x.oth && x.oth.trim()) a.push(x.oth.trim()); return a.join('; '); }
+  function svShort(q) { var s = String(q || '').split('?')[0]; return (s.length > 90 ? s.slice(0, 88).replace(/\s+\S*$/, '') + '…' : s) + '?'; }
+  function svText(m) {
+    return (m.qs || []).map(function (x, i) { var a = svAnswer(x); return (i + 1) + '. ' + x.q + '\n   ' + T('Cavab: ', 'Answer: ') + (a || '—') + (x.note && x.note.trim() ? '\n   ' + T('Qeyd: ', 'Note: ') + x.note.trim() : ''); }).join('\n');
+  }
+  function mtSurvey(m) {
+    var Q = m.qs || []; if (!Q.length) return '';
+    var n = Q.filter(svAnswer).length;
+    return '<section class="sec lite mtcard sv" id="sv"><div class="sv__h"><h3 class="mth">' + ic('list-checks', 16) + T('Anket', 'Survey') + '<span class="tdg__n">' + n + ' / ' + Q.length + '</span></h3>' +
+      '<div class="pgmeter pgmeter--b sv__m"><i style="width:' + Math.round(n / Q.length * 100) + '%"></i></div></div>' +
+      '<p class="tdxs__p">' + T('Uyğun cavabı seçin; heç biri tam uyğun deyilsə, «Digər» xanasına yazın. Hər şey özü yadda saxlanılır.', 'Pick the closest answer; if none fits, write it under “Other”. Everything saves itself.') + '</p>' +
+      Q.map(function (x, i) {
+        var pk = x.pick || [];
+        return '<div class="sv__q' + (svAnswer(x) ? ' is-done' : '') + '"><div class="sv__t"><span class="sv__no">' + (i + 1) + '</span><b>' + esc(x.q) + '</b></div>' +
+          (x.multi ? '<small class="sv__hint">' + T('Bir neçəsini seçmək olar', 'You can pick several') + '</small>' : '') +
+          '<div class="sv__o">' + (x.o || []).map(function (o, j) { return '<button type="button" class="svopt" aria-pressed="' + (pk.indexOf(o) >= 0) + '" data-svpick="' + m.id + '" data-i="' + i + '" data-j="' + j + '">' + ic(x.multi ? 'check' : 'circle-check', 14) + '<span>' + esc(o) + '</span></button>'; }).join('') + '</div>' +
+          '<div class="sv__f"><label class="tdf"><span>' + T('Digər', 'Other') + '</span><input type="text" data-svf="oth" data-id="' + m.id + '" data-i="' + i + '" value="' + esc(x.oth || '') + '" placeholder="' + esc(T('Öz cavabınız', 'Your own answer')) + '"></label>' +
+          '<label class="tdf"><span>' + T('Qeyd', 'Note') + '</span><input type="text" data-svf="note" data-id="' + m.id + '" data-i="' + i + '" value="' + esc(x.note || '') + '" placeholder="' + esc(T('Rəqəm, ad, tarix, şərt…', 'A figure, name, date, condition…')) + '"></label>' +
+          '<form class="sv__add" data-svadd="' + m.id + '" data-i="' + i + '"><input type="text" aria-label="' + esc(T('Variant əlavə et', 'Add an option')) + '" placeholder="' + esc(T('+ variant əlavə et', '+ add an option')) + '"></form></div></div>';
+      }).join('') +
+      '<div class="tdxs__a"><button type="button" class="btn btn--pri" data-svdec="' + m.id + '"' + (n ? '' : ' disabled') + '>' + ic('gavel', 15) + T('Cavabları qərarlara köçür', 'Turn the answers into decisions') + '</button><button type="button" class="btn" data-svcopy="' + m.id + '">' + ic('copy', 15) + T('Sual-cavabı kopyala', 'Copy questions and answers') + '</button><button type="button" class="btn btn--ghost" data-svx="' + m.id + '">' + ic('trash-2', 15) + T('Anketi sil', 'Delete the survey') + '</button></div></section>';
+  }
+  function svSet(id, i, fn) { var m = mtGet(id); if (!m || !m.qs || !m.qs[i]) return null; var Q = JSON.parse(JSON.stringify(m.qs)); fn(Q[i]); mtPatch(id, { qs: Q }); return Q; }
+  var svTimers = {};
+  document.addEventListener('click', function (ev) {
+    var t = ev.target; if (!(t instanceof Element)) return; var b, m;
+    if ((b = t.closest('[data-svpick]'))) {
+      var i = +b.dataset.i, j = +b.dataset.j;
+      svSet(b.dataset.svpick, i, function (x) { var o = x.o[j], pk = (x.pick || []).slice(), k = pk.indexOf(o); if (k >= 0) pk.splice(k, 1); else if (x.multi) pk.push(o); else pk = [o]; x.pick = pk; });
+      mtSavedNow(); paint({ keepScroll: true }); return;
+    }
+    if ((b = t.closest('[data-svmake]'))) { m = mtGet(b.dataset.svmake); if (!m) return; var Q = svFromAgenda(m); if (!Q.length) { toast(T('Gündəlik boşdur — əvvəl sualları yazın, hər biri yeni sətirdə.', 'The agenda is empty — write the questions first, one per line.')); return; } mtPatch(m.id, { qs: Q }); paint({ keepScroll: true }); var s = document.getElementById('sv'); if (s) s.scrollIntoView({ block: 'start' }); return; }
+    if ((b = t.closest('[data-svcopy]'))) { m = mtGet(b.dataset.svcopy); if (m) copyText(m.t + '\n\n' + svText(m) + '\n'); return; }
+    if ((b = t.closest('[data-svdec]'))) {
+      m = mtGet(b.dataset.svdec); if (!m) return; var D = (m.dec || []).slice(), have = {}, add = 0; D.forEach(function (d) { have[d.t] = 1; });
+      (m.qs || []).forEach(function (x) { var a = svAnswer(x); if (!a) return; var tx = svShort(x.q) + ' — ' + a + (x.note && x.note.trim() ? ' (' + x.note.trim() + ')' : ''); if (!have[tx]) { D.push({ t: tx }); have[tx] = 1; add++; } });
+      mtPatch(m.id, { dec: D }); toast(add ? add + T(' cavab qərar kimi əlavə olundu', ' answers added as decisions') : T('Yeni cavab yoxdur — hamısı artıq qərarlardadır', 'Nothing new — all are already decisions')); paint({ keepScroll: true }); return;
+    }
+    if ((b = t.closest('[data-svx]'))) { m = mtGet(b.dataset.svx); if (!m) return; var mid = m.id; tdUndoable(T('Anket silindi', 'Survey deleted'), function () { mtPatch(mid, { qs: [] }); }, ['mt']); paint({ keepScroll: true }); return; }
+  });
+  document.addEventListener('input', function (ev) {
+    var t = ev.target; if (!(t instanceof Element) || !t.dataset || !t.dataset.svf) return;
+    var id = t.dataset.id, i = +t.dataset.i, k = t.dataset.svf, v = t.value, key = id + i + k; clearTimeout(svTimers[key]); mtSaveSt(T('Saxlanılır…', 'Saving…'), 'is-busy');
+    svTimers[key] = setTimeout(function () { svSet(id, i, function (x) { x[k] = v; }); mtSavedNow(); var q = t.closest('.sv__q'), mm = mtGet(id); if (q && mm && mm.qs[i]) q.classList.toggle('is-done', !!svAnswer(mm.qs[i])); }, 450);
+  });
+  document.addEventListener('submit', function (ev) {
+    var f = ev.target; if (!(f instanceof Element) || !f.dataset || !f.dataset.svadd) return; ev.preventDefault();
+    var inp = f.querySelector('input'), v = inp && inp.value.trim(); if (!v) return;
+    svSet(f.dataset.svadd, +f.dataset.i, function (x) { if ((x.o || []).indexOf(v) < 0) x.o = (x.o || []).concat([v]); }); paint({ keepScroll: true });
+  });
 
   /* ── «Proqramlar»: a programme cockpit (e.g. a technology park) with registers, a Gantt plan, gates and an attention engine ──
      Stored under the synced key «pg» ({items, del}, merged item by item like the task list). Every record is flat:
