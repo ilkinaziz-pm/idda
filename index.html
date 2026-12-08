@@ -2480,6 +2480,257 @@ h1,h2,h3,.phead h1,.today h1{letter-spacing:-.025em}
   .hbars li:nth-child(n+4){display:none}
 }
 @media (max-width: 899px){ .bhead__p{display:none} }
+/* ── «Proqramlar»: programme cockpit, registers, Gantt, attention (programs.js) ───────────────────────── */
+:root{--pg-r:#e5484d;--pg-a:#f59e0b;--pg-g:#16a34a;--pg-n:#9aa1b9;--pg-rs:rgba(229,72,77,.12);--pg-as:rgba(245,158,11,.14);--pg-gs:rgba(22,163,74,.12);--pg-ns:rgba(154,161,185,.16)}
+.pgpage .bhead__h{font-size:clamp(40px,5.4vw,84px)}
+.pgbody{display:flex;flex-direction:column;gap:16px}
+.seg--pg{flex-wrap:wrap}
+.seg--pg button svg{margin-right:6px;vertical-align:-2px}
+.pgdot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--pg-n);flex:none}
+.pgdot--g{background:var(--pg-g)}.pgdot--a{background:var(--pg-a)}.pgdot--r{background:var(--pg-r)}
+.pgdot--na{background:transparent;border:2px dashed var(--pg-n);width:8px;height:8px}
+.pgst{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:600;line-height:1;padding:5px 9px;border-radius:999px;background:var(--pg-ns);color:var(--text-soft);white-space:nowrap}
+.pgst--g,.pgst--ok,.pgst--done,.pgst--ans,.pgst--tesdiq,.pgst--made,.pgst--agreed,.pgst--live,.pgst--acc,.pgst--conf,.pgst--rev,.pgst--closed{background:var(--pg-gs);color:var(--pg-g)}
+.pgst--a,.pgst--risk,.pgst--part,.pgst--var,.pgst--pend,.pgst--watch,.pgst--hold,.pgst--spec,.pgst--agr,.pgst--req{background:var(--pg-as);color:#b45309}
+.pgst--r,.pgst--yox{background:var(--pg-rs);color:var(--pg-r)}
+.pgst--na{background:repeating-linear-gradient(135deg,var(--pg-ns) 0 6px,transparent 6px 12px);color:var(--muted);border:1px dashed var(--pg-n)}
+.pgst--elan,.pgst--open,.pgst--plan,.pgst--go,.pgst--def,.pgst--prop,.pgst--need,.pgst--got{background:var(--accent-soft);color:var(--accent-ink)}
+.pgst--rt{background:var(--bg-2);color:var(--text)}
+.pgscore{display:inline-grid;place-items:center;min-width:26px;height:22px;border-radius:8px;font-size:12px;font-weight:800;color:#fff;background:var(--pg-g)}
+.pgscore--a{background:var(--pg-a)}.pgscore--r{background:var(--pg-r)}
+.pgkv{font-weight:800;font-size:13px}
+.pgflag{display:inline-block;width:9px;height:9px;border-radius:3px;flex:none;background:var(--pg-n)}
+.pgflag--r{background:var(--pg-r)}.pgflag--a{background:var(--pg-a)}.pgflag--g{background:var(--pg-g)}.pgflag--n{background:transparent;border:2px dashed var(--pg-n)}
+.pglink{display:inline-flex;align-items:center;gap:4px;font:600 13px/1 var(--font-body);color:var(--accent-ink);background:none;border:0;padding:4px 0;cursor:pointer}
+.pglink--w{color:#fff}
+.pgmut{color:var(--muted);margin:0}
+.pgok{display:flex;gap:8px;align-items:center;margin:0;opacity:.85}
+.pgnote{margin:0 0 12px}
+
+/* list page */
+.pggrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;margin:16px 0}
+.pgcard{text-decoration:none;color:inherit;transition:transform .15s}
+.pgcard:hover{transform:translateY(-2px)}
+.pgcard__t{font-size:26px;font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.pgcard__ws{display:flex;gap:6px}
+.pgcard__n{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--text-soft)}
+.pgcard__n .is-r{color:var(--pg-r);font-weight:700}.pgcard__n .is-a{color:#b45309;font-weight:700}
+.bt--ink .pgcard__n{color:rgba(255,255,255,.8)}.bt--ink .pgcard__n .is-r{color:#ff8a8d}.bt--ink .pgcard__n .is-a{color:#fcd34d}
+.pgnewf{display:grid;grid-template-columns:2fr 1fr 1.4fr 1fr auto;gap:10px;align-items:end}
+.pgnewf .btn{height:44px}
+
+/* cockpit tiles */
+.pgbento{margin-top:4px}
+.pgt{gap:10px}
+.pgt__h{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.pgbig{font-size:clamp(40px,4.6vw,64px);font-weight:800;letter-spacing:-.03em;line-height:1}
+.pgt--gate p{margin:0;font-weight:600}
+.pgt--gate small,.pgt--kpi small{opacity:.85}
+.pgmeter{height:8px;border-radius:99px;background:rgba(255,255,255,.22);overflow:hidden}
+.pgmeter i{display:block;height:100%;border-radius:inherit;background:#fff}
+.pgmeter--b{background:var(--bg-2)}
+.pgmeter--b i{background:var(--accent)}
+.pgws{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.pgws__c{position:relative;display:flex;flex-direction:column;gap:6px;text-align:left;border:0;border-radius:18px;padding:14px 14px 12px;background:var(--bg);color:var(--text);cursor:pointer;font:inherit;min-width:0;border-top:4px solid var(--pg-n)}
+.pgws__c--g{border-top-color:var(--pg-g)}.pgws__c--a{border-top-color:var(--pg-a)}.pgws__c--r{border-top-color:var(--pg-r)}
+.pgws__c--na{border-top-style:dashed}
+.pgws__c b{font-size:14.5px;line-height:1.25}
+.pgws__c small{display:flex;gap:4px;align-items:center;color:var(--text-soft);font-size:12px;line-height:1.35}
+.pgws__c em,.pgr em{color:#b45309;font-style:normal}
+.pgws__nx{display:block!important;overflow:hidden;display:-webkit-box!important;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.pgws__no{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:8px;background:var(--sel);color:var(--sel-fg);font-size:12px;font-weight:800;flex:none}
+.pgws__st{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--text-soft)}
+.pgrow{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:0;background:none;color:inherit;font:inherit;padding:9px 0;border-top:1px solid var(--line-2);cursor:pointer;flex-wrap:wrap}
+.pgrow:first-of-type{border-top:0}
+.pgrow b{flex:1 1 60%;font-size:14px;font-weight:600;line-height:1.3;min-width:0}
+.pgrow small{color:var(--muted);font-size:12px}
+.pgrow .pgflag{order:-1}
+.pgatt{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:0;background:none;color:inherit;font:inherit;padding:9px 2px;border-top:1px solid var(--line-2);cursor:pointer}
+.pgatt span{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.pgatt b{font-size:14px;font-weight:600;line-height:1.3}
+.pgatt small{font-size:12px;color:var(--muted)}
+.bt--ink .pgatt{border-top-color:rgba(255,255,255,.12)}
+.bt--ink .pgatt small{color:rgba(255,255,255,.7)}
+.pgatt:hover b{text-decoration:underline}
+.pgfacts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 18px}
+.pgfacts>div{display:flex;flex-direction:column;gap:5px}
+.pgfacts b{font-size:30px;font-weight:800;letter-spacing:-.02em;line-height:1}
+.pgfacts b small{font-size:15px;color:var(--muted);font-weight:600}
+.pgfacts span{font-size:12.5px;color:var(--text-soft)}
+.pgstack{display:flex;height:8px;border-radius:99px;overflow:hidden;background:var(--bg-2);gap:2px}
+.pgstack i{display:block}
+.pgstack--tesdiq{background:var(--pg-g)}.pgstack--var{background:var(--pg-a)}.pgstack--elan{background:var(--accent)}.pgstack--yox{background:var(--pg-r)}
+.pgpair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pgpair div{display:flex;flex-direction:column;gap:4px}
+.pgpair b{font-size:clamp(36px,4vw,54px);font-weight:800;letter-spacing:-.03em;line-height:1}
+.pgpair span{font-size:13px;opacity:.85}
+.pgkpitop .pgpair b{color:var(--accent-ink)}
+.pgkpitop{display:flex;flex-direction:column;gap:6px;background:var(--bg);border-radius:18px;padding:16px;margin-bottom:12px}
+.pgtk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px}
+
+/* risk matrix */
+.pgmx{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;max-width:340px}
+.pgmx--mini{max-width:200px;gap:3px}
+.pgmx__c{aspect-ratio:1;border:0;border-radius:8px;font:800 14px/1 var(--font-body);color:#fff;cursor:pointer;opacity:.38}
+.pgmx__c:not(:empty){opacity:1}
+.pgmx__c.is-on{outline:3px solid var(--sel);outline-offset:1px}
+.pgmx--mini .pgmx__c{border-radius:5px;font-size:11px}
+.pgmx--g{background:var(--pg-g)}.pgmx--a{background:var(--pg-a)}.pgmx--r{background:var(--pg-r)}
+.pgmx__ax{display:flex;justify-content:space-between;max-width:340px;font-size:11.5px;color:var(--muted);margin-top:4px}
+.pgraidtop{display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:start;margin-bottom:12px}
+
+/* sections and registers */
+.pgsec__h{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.pgsec__h .mth{margin:0}
+.pgsec__a{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pgregs{display:flex;flex-wrap:wrap;gap:8px}
+.pgpill{display:inline-flex;align-items:center;gap:6px;border:0;border-radius:999px;padding:9px 14px;background:var(--surface);color:var(--text);font:600 13px/1 var(--font-body);cursor:pointer}
+.pgpill .n{font-size:11px;font-weight:700;padding:3px 7px;border-radius:99px;background:var(--bg-2);color:var(--text-soft)}
+.pgpill[aria-selected="true"],.pgpill[aria-pressed="true"],.pgpill.is-on{background:var(--sel);color:var(--sel-fg)}
+.pgpill[aria-selected="true"] .n{background:rgba(255,255,255,.18);color:inherit}
+.pgreg .pgpill{background:var(--bg)}
+.pgreg .pgpill[aria-pressed="true"],.pgreg .pgpill.is-on{background:var(--sel)}
+.pgwsf{border-radius:999px;padding:9px 12px;border:0;background:var(--bg);color:var(--text);font:500 13px var(--font-body);max-width:220px}
+.pggh{display:flex;justify-content:space-between;gap:8px;margin:16px 0 6px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.pgrows{display:flex;flex-direction:column}
+.pgr{border-top:1px solid var(--line-2)}
+.pgr:first-child{border-top:0}
+.pgr__b{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:0;background:none;color:inherit;font:inherit;padding:12px 4px;cursor:pointer}
+.pgr__t{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.pgr__t b{font-size:14.5px;font-weight:600;line-height:1.35}
+.pgr__t small{display:flex;flex-wrap:wrap;align-items:center;gap:4px;font-size:12px;color:var(--muted)}
+.pgr__t small svg{vertical-align:-2px}
+.pgr__s{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.pgr .chev{transition:transform .2s;color:var(--muted);flex:none}
+.pgr.is-ed .chev{transform:rotate(180deg)}
+.pgr.is-closed .pgr__t b{color:var(--muted)}
+.pgr.is-late .pgr__t b{color:var(--pg-r)}
+.is-late{color:var(--pg-r)}
+.pgr.is-ed{background:var(--bg);border-radius:18px;padding:0 12px 12px;margin:6px -12px;border-top:0}
+.pgform{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 14px;padding:4px 0 2px}
+.pgform .tdf--wide{grid-column:1/-1}
+.pgform textarea{min-height:58px;resize:vertical}
+.pgform input,.pgform select,.pgform textarea{width:100%}
+.pgform__a{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;padding-top:4px}
+.pgchk{flex-direction:row!important;align-items:center;gap:8px}
+.pgchk input{width:auto!important}
+.pgkh{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px}
+.pgmand{grid-template-columns:1fr 1fr}
+.pgpre{white-space:pre-wrap;font:13.5px/1.6 var(--font-body);background:var(--bg);border-radius:18px;padding:18px;margin:0;max-height:560px;overflow:auto}
+.pglinks{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.pgboard{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:12px}
+.pgboard div{background:var(--bg);border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:4px}
+.pgboard b{font-size:26px;font-weight:800;line-height:1}
+.pgboard span{font-size:12.5px;color:var(--text-soft)}
+.pgfrommt{background:var(--accent-soft);border-radius:16px;padding:12px 14px;margin-bottom:12px}
+.pgfrommt h4{display:flex;gap:6px;align-items:center;margin:0 0 6px;font-size:13.5px}
+.pgshm{margin-bottom:12px}
+.pgshm__g{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;max-width:720px}
+.pgshm__c{min-height:84px;border-radius:14px;padding:8px;display:flex;flex-wrap:wrap;align-content:flex-start;gap:5px;background:var(--bg)}
+.pgshm--hi{background:var(--accent-soft)}
+.pgshm__c small{width:100%;font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.pgshm__p{border:2px solid transparent;border-radius:999px;background:var(--surface);color:var(--text);font:600 12px/1.2 var(--font-body);padding:5px 9px;cursor:pointer}
+.pgshm__p.is-stale{border-color:var(--pg-a)}
+.pgjr{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-bottom:12px;counter-reset:j}
+.pgjr__s{background:var(--bg);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:6px;position:relative}
+.pgjr__s b{font-size:13px;line-height:1.25}
+.pgjr__s small{font-size:11.5px;color:var(--muted)}
+
+/* attention page and the weekly review */
+.pgatthead{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;background:var(--surface);border-radius:var(--r);padding:18px 22px}
+.pgatthead .tdxs__p{flex:1 1 380px;margin:0}
+.pghist{display:flex;gap:6px;align-items:flex-end;height:58px}
+.pghist span{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:1px;height:100%}
+.pghist i{display:block;width:14px;border-radius:3px}
+.pghist i.is-r{background:var(--pg-r)}.pghist i.is-a{background:var(--pg-a)}
+.pghist small{font-size:9.5px;color:var(--muted)}
+.pgag .tdg__h{width:100%}
+.pgag .tdg__h .pgflag{margin-right:6px}
+.pgag__l{display:flex;flex-direction:column;margin-top:6px}
+.pgrv{display:flex;flex-direction:column;gap:12px}
+.pgrv__top{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center}
+.pgrv__h{display:flex;align-items:center;gap:10px;margin:6px 0 0;font-size:22px;letter-spacing:-.01em}
+.pgrv__t{margin:0;font-size:17px;font-weight:600}
+.pgrv__a{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;border-top:1px solid var(--line-2);padding-top:12px}
+.pgrvdone{align-items:flex-start}
+
+/* plan: Gantt and phases */
+.gnt__scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.gnt{--gl:280px;position:relative;min-width:860px}
+.gnt__m{display:grid;grid-template-columns:var(--gl) 1fr;position:sticky;top:0}
+.gnt__mt{position:relative;height:28px;border-bottom:1px solid var(--line)}
+.gnt__mt span{position:absolute;top:0;bottom:0;padding:6px 0 0 6px;font-size:11.5px;font-weight:600;color:var(--muted);border-left:1px solid var(--line-2);white-space:nowrap;overflow:hidden}
+.gnt__ph{display:flex;align-items:baseline;gap:10px;padding:14px 0 4px;border-bottom:1px solid var(--line-2)}
+.gnt__ph b{font-size:13px}
+.gnt__ph small{font-size:11.5px;color:var(--muted)}
+.gnt__r{display:grid;grid-template-columns:var(--gl) 1fr;align-items:center;min-height:40px;border-bottom:1px solid var(--line-2)}
+.gnt__r.is-ed{background:var(--bg)}
+.gnt__n{display:flex;flex-direction:column;gap:2px;text-align:left;border:0;background:none;color:var(--text);font:600 13px/1.25 var(--font-body);padding:6px 12px 6px 0;cursor:pointer;min-width:0}
+.gnt__n small{font-weight:500;font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gnt__tr{position:relative;height:40px}
+.gnt__bar{position:absolute;top:11px;height:18px;border:0;border-radius:6px;padding:0;overflow:hidden;cursor:pointer;background:rgba(42,92,255,.28)}
+.gnt__bar i{display:block;height:100%;background:var(--accent)}
+.gnt--go{background:rgba(124,58,237,.3)}.gnt--go i{background:#7c3aed}
+.gnt--done{background:var(--pg-gs)}.gnt--done i{background:var(--pg-g)}
+.gnt--na{background:repeating-linear-gradient(135deg,var(--pg-ns) 0 5px,transparent 5px 10px);border:1px dashed var(--pg-n)}
+.gnt--hold{background:var(--pg-as)}.gnt--hold i{background:var(--pg-a)}
+.gnt__bar.is-late{box-shadow:0 0 0 2px var(--pg-r)}
+.gnt__bar.is-slip{box-shadow:0 0 0 2px var(--pg-a)}
+.gnt__base{position:absolute;top:32px;height:4px;border-radius:2px;background:var(--muted);opacity:.55}
+.gnt__gate{position:absolute;top:11px;width:18px;height:18px;margin-left:-9px;border:0;background:var(--g1);transform:rotate(45deg);border-radius:3px;cursor:pointer}
+.gnt__gate.is-late{background:var(--pg-r)}
+.gnt__today{position:absolute;top:0;bottom:0;width:2px;background:var(--pg-r);opacity:.7;pointer-events:none}
+.gnt__ed{padding:8px 0 12px;border-bottom:1px solid var(--line-2)}
+.gnt__leg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12px;color:var(--text-soft);margin-bottom:8px}
+.gnt__leg span{display:flex;align-items:center;gap:6px}
+.gnt__leg i{display:inline-block;width:18px;height:10px;border-radius:3px;position:static}
+.gnt__leg .gnt--plan{background:var(--accent)}.gnt__leg .gnt--go{background:#7c3aed}.gnt__leg .gnt--done{background:var(--pg-g)}
+.gnt__leg .gnt__base{height:4px;opacity:.55}
+.gnt__und{margin-top:16px;background:var(--bg);border-radius:18px;padding:14px 16px}
+.gnt__und h4{display:flex;gap:6px;align-items:center;margin:0 0 4px;font-size:14px}
+.pgphase{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--text-soft)}
+.pgphase select{border-radius:999px;border:0;background:var(--bg);padding:8px 12px;font:500 13px var(--font-body);color:var(--text)}
+.pgphs{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.pgph{background:var(--bg);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.pgph.is-now{box-shadow:inset 0 0 0 2px var(--accent)}
+.pgph__h{display:flex;justify-content:space-between;gap:8px}
+.pgph__h b{font-size:14px;line-height:1.3}
+.pgph__h span{font-size:12px;font-weight:700;color:var(--muted);white-space:nowrap}
+.pgph__g{display:flex;flex-direction:column;gap:2px;text-align:left;border:0;border-radius:12px;background:var(--surface);padding:8px 10px;font:600 12.5px/1.3 var(--font-body);color:var(--text);cursor:pointer}
+.pgph__g small{font-weight:500;color:var(--muted)}
+.pggc{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+.pggc li{display:flex;gap:8px;align-items:flex-start}
+.pggc li.is-ok .pggc__t{color:var(--muted);text-decoration:line-through}
+.pggc__t{flex:1;text-align:left;border:0;background:none;color:inherit;font:500 13px/1.35 var(--font-body);padding:2px 0;cursor:pointer;display:flex;flex-direction:column;gap:2px}
+.pggc__t small{display:flex;gap:4px;align-items:center;font-size:11px;color:var(--muted);text-decoration:none}
+.pggc__ed{display:block!important}
+.pggc__ed .pgform{grid-template-columns:1fr}
+
+/* home tile, meeting link */
+.pghome{text-decoration:none;gap:8px}
+.pghome__t{font-size:22px;font-weight:800;letter-spacing:-.02em;line-height:1.15}
+.pghome__top{font-size:12.5px;opacity:.8}
+.aipgk{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--accent-ink)}
+
+@media (max-width:1100px){.pgws{grid-template-columns:repeat(2,minmax(0,1fr))}.pgjr{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:760px){
+  .pgnewf,.pgform,.pgmand{grid-template-columns:1fr}
+  .pgws,.pgtk{grid-template-columns:1fr}
+  .pgboard{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pgraidtop{grid-template-columns:1fr}
+  .pgjr{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .gnt{--gl:170px;min-width:680px}
+  .pgr__b{flex-wrap:wrap}
+  .pgr__s{justify-content:flex-start;padding-left:0}
+  .pgrv__top{grid-template-columns:1fr auto}
+  .pgrv__top .pgmeter{grid-column:1/-1;order:3}
+  .seg--pg{flex-wrap:nowrap;overflow-x:auto}
+}
+.gnt__today--h{background:var(--pg-r)}
+.seg--pg{position:static}
+.seg--pg button{flex:none!important;white-space:nowrap;display:inline-flex;align-items:center;gap:6px;overflow:visible;min-width:max-content}
+.seg--pg button svg{margin-right:0}
+@media (max-width:760px){.seg--pg{scrollbar-width:none}.seg--pg::-webkit-scrollbar{display:none}}
 
 </style>
 <div class="frame">
@@ -2864,13 +3115,13 @@ h1,h2,h3,.phead h1,.today h1{letter-spacing:-.025em}
     if (SYNTH[id]) return Object.assign({ id: id, blocks: [] }, SYNTH[id]);
     return null;
   }
-  var VIEWS = { home: 1, topics: 1, tasks: 1, acts: 1, plantable: 1, my: 1, charters: 1, files: 1, videos: 1, sync: 1, library: 1, learn: 1, area: 1, asistent: 1, hesabat: 1, gorusler: 1 };
+  var VIEWS = { home: 1, topics: 1, tasks: 1, acts: 1, plantable: 1, my: 1, charters: 1, files: 1, videos: 1, sync: 1, library: 1, learn: 1, area: 1, asistent: 1, hesabat: 1, gorusler: 1, proqram: 1 };
   function isCharter(id) { return /^c-./.test(id || '') && !!chGet(id.slice(2)); }
   function isMeeting(id) { return /^g-./.test(id || '') && typeof mtGet === 'function' && !!mtGet(id.slice(2)); }
   function isMeasure(id) { return /^t-\d/.test(id || '') && !!areaItem(id.slice(2)); }
   function isWeek(id) { var m = /^h(\d+)$/.exec(id || ''); return m && +m[1] >= 1 && +m[1] <= NW ? +m[1] : 0; }
   function exists(id) {
-    if (VIEWS[id] || isWeek(id) || isMeasure(id) || isCharter(id) || isMeeting(id)) return true;
+    if (VIEWS[id] || isWeek(id) || isMeasure(id) || isCharter(id) || isMeeting(id) || (typeof isProg === 'function' && isProg(id))) return true;
     if (id === 'ref' || PHASES.some(function (p) { return p.id === id; })) return true;
     if (id === 'glossary') return terms.length > 0 || !!sections.glossary;
     if (id === 'quiz') return allQuiz().length > 0;
@@ -3662,7 +3913,7 @@ h1,h2,h3,.phead h1,.today h1{letter-spacing:-.025em}
     var dates = up.length ? '<section class="sec lite"><div class="sec__h"><h2>' + ic('calendar-days', 17) + T('Yaxın tarixlər', 'Coming up') + '</h2><a href="#learn" data-ttab="dates">' + T('Hamısı', 'All') + ic('chevron-right', 14) + '</a></div><ul class="litelist">' +
       up.map(function (u) { return '<li><a href="#' + u.sec + '" data-tab="detail" data-bi="' + u.bi + '"><span class="litelist__d">' + esc(fmtDate(u.date).replace(/\s\d{4}$/, '')) + '</span><span>' + esc(stripInline(u.title)) + '</span></a></li>'; }).join('') + '</ul></section>' : '';
     var clock = '<section class="bt bt--clock"><span class="bt__lab">' + T('Bakı', 'Baku') + '</span><b data-clock>' + hm + '</b><small>GMT+4 · ' + esc(WD[now.getDay()]) + '</small></section>';
-    var side = '<div class="bwrap b5 bstack" style="--i:' + (i++) + '">' + (typeof tdCalCard === 'function' ? tdCalCard() : '') + pfSnapshot() + clock + dates + '</div>';
+    var side = '<div class="bwrap b5 bstack" style="--i:' + (i++) + '">' + (typeof pgHomeTile === 'function' ? pgHomeTile() : '') + (typeof tdCalCard === 'function' ? tdCalCard() : '') + pfSnapshot() + clock + dates + '</div>';
     return '<div class="col col--wide home home--lite home--bento"><div class="bento">' + hero + num + nowb + ai + wk + tasks + side + '</div>' + foot + '</div>';
   }
   setInterval(function () { var c = document.querySelectorAll('[data-clock]'); if (!c.length) return; var d = new Date(), v = ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2); Array.prototype.forEach.call(c, function (e) { if (e.textContent !== v) e.textContent = v; }); }, 20000);
@@ -3950,10 +4201,10 @@ h1,h2,h3,.phead h1,.today h1{letter-spacing:-.025em}
   }
   function pfTabs(act) {   // one tab bar for the whole portfolio: measures, charters, projects, people
     var L = chList().list.length;
-    var tabs = [['mx', T('Tədbirlər', 'Measures'), areaIds().length], ['ch', T('Charterlər', 'Charters'), L], ['prj', T('Layihələr', 'Projects'), projects().length], ['ppl', T('Adamlar', 'People'), people().length]];
+    var tabs = [['mx', T('Tədbirlər', 'Measures'), areaIds().length], ['ch', T('Charterlər', 'Charters'), L], ['pg', T('Proqramlar', 'Programmes'), typeof pgProgs === 'function' ? pgProgs().length : 0], ['prj', T('Layihələr', 'Projects'), projects().length], ['ppl', T('Adamlar', 'People'), people().length]];
     return '<div class="seg seg--pf" role="tablist" data-seg="my">' + tabs.map(function (t) {
       var on = t[0] === act, inner = esc(t[1]) + (t[2] ? '<span class="n">' + t[2] + '</span>' : '');
-      return t[0] === 'ch' ? '<a role="tab" aria-selected="' + on + '" href="#charters">' + inner + '</a>' : '<button type="button" role="tab" aria-selected="' + on + '" data-mytab="' + t[0] + '">' + inner + '</button>';
+      return t[0] === 'ch' || t[0] === 'pg' ? '<a role="tab" aria-selected="' + on + '" href="#' + (t[0] === 'ch' ? 'charters' : 'proqram') + '">' + inner + '</a>' : '<button type="button" role="tab" aria-selected="' + on + '" data-mytab="' + t[0] + '">' + inner + '</button>';
     }).join('') + '</div>';
   }
   function myView() {
@@ -4601,7 +4852,7 @@ h1,h2,h3,.phead h1,.today h1{letter-spacing:-.025em}
     var hits = index.filter(function (e) { return words.every(function (w) { return e.f.indexOf(w) >= 0; }); })
       .map(function (e) { var s = 0; if (e.ft.indexOf(q) === 0) s += 6; if (e.ft.indexOf(q) >= 0) s += 4; if (words.every(function (w) { return e.ft.indexOf(w) >= 0; })) s += 2; if (e.kind === 'Bölmə') s += 1; return { e: e, s: s }; })
       .sort(function (a, b) { return b.s - a.s; });
-    var tdh = (typeof tdSearchHits === 'function' ? tdSearchHits(words) : []).concat(typeof mtSearchHits === 'function' ? mtSearchHits(words) : []);   // my tasks and charters first
+    var tdh = (typeof tdSearchHits === 'function' ? tdSearchHits(words) : []).concat(typeof mtSearchHits === 'function' ? mtSearchHits(words) : []).concat(typeof pgSearchHits === 'function' ? pgSearchHits(words) : []);   // my tasks and charters first
     var total = hits.length + tdh.length;
     hits = hits.slice(0, 60);
     var html = hits.map(function (h) {
@@ -5548,7 +5799,7 @@ h1,h2,h3,.phead h1,.today h1{letter-spacing:-.025em}
   function tdCreate(o) {
     var items = tdAll();
     var it = { id: tdId(), no: tdNextNo(items), t: o.t, st: o.st || (o.who && !tdMine({ who: o.who }) ? 'hold' : 'todo'), due: o.due || '', who: o.who || tdMe(), pri: o.pri || 'm', cat: o.cat || '', note: o.note || '', subs: o.subs || [], rep: o.rep || '', fu: o.fu || '', tm: o.tm || '', est: o.est || '', u: Date.now() };
-    ['ch', 'src', 'from', 'mail', 'mt'].forEach(function (k) { if (o[k]) it[k] = o[k]; });
+    ['ch', 'src', 'from', 'mail', 'mt', 'pg', 'pgr'].forEach(function (k) { if (o[k]) it[k] = o[k]; });
     if (it.tm && !it.due) it.due = today();
     var mo = items.reduce(function (m, x) { return x.ord != null ? Math.max(m, x.ord) : m; }, -1); if (mo >= 0) it.ord = mo + 10;   // with a hand-made order, a new task joins at the end
     items.push(it); tdSave(items); return it;
@@ -5645,7 +5896,8 @@ h1,h2,h3,.phead h1,.today h1{letter-spacing:-.025em}
     var people = tdPeople(), cats = Object.keys(tdCats()).sort(), mine = tdMine(x);
     var sel = function (key, opts, val) { return '<select data-tdf="' + key + '" data-id="' + x.id + '">' + opts.map(function (o) { return '<option value="' + o[0] + '"' + (String(val || '') === o[0] ? ' selected' : '') + '>' + esc(T(o[1], o[2])) + '</option>'; }).join('') + '</select>'; };
     var mtm = x.mt && typeof mtGet === 'function' ? mtGet(x.mt) : null;
-    return '<div class="td__ed' + (tdUi.adv ? ' is-adv' : '') + '">' + (mtm ? '<a class="tdf--wide tdmtlink" href="#g-' + mtm.id + '">' + ic('users', 14) + T('Görüşdən: ', 'From the meeting: ') + esc(mtm.t) + ' · ' + esc(tdShort(mtm.d)) + '</a>' : '') +
+    var pgp = x.pg && typeof pgProgOf === 'function' ? pgProgOf(x.pg) : null, pgr = pgp && x.pgr ? pgGet(x.pgr) : null;
+    return '<div class="td__ed' + (tdUi.adv ? ' is-adv' : '') + '">' + (pgp ? '<button type="button" class="tdf--wide tdmtlink" data-pggo="' + pgp.id + '" data-tab="' + (pgr ? (pgr.k === 'ms' || pgr.k === 'gc' || pgr.k === 'my' ? 'plan' : 'reg') : 'cockpit') + '" data-reg="' + (pgr ? pgr.k : '') + '" data-rid="' + (pgr ? pgr.id : '') + '">' + ic('folder-kanban', 14) + esc(pgp.lab || pgp.t) + (pgr ? ' · ' + esc(String(pgr.t || '').slice(0, 80)) : '') + '</button>' : '') + (mtm ? '<a class="tdf--wide tdmtlink" href="#g-' + mtm.id + '">' + ic('users', 14) + T('Görüşdən: ', 'From the meeting: ') + esc(mtm.t) + ' · ' + esc(tdShort(mtm.d)) + '</a>' : '') +
       '<label class="tdf tdf--wide"><span>' + T('İş', 'Task') + '</span><input type="text" data-tdf="t" data-id="' + x.id + '" value="' + esc(x.t) + '"></label>' +
       '<label class="tdf"><span>' + T('Son tarix', 'Deadline') + '</span><input type="date" data-tdf="due" data-id="' + x.id + '" value="' + esc(x.due || '') + '"></label>' +
       '<label class="tdf"><span>' + T('Saat', 'Time') + '</span><input type="time" data-tdf="tm" data-id="' + x.id + '" value="' + esc(x.tm || '') + '"></label>' +
@@ -6688,6 +6940,9 @@ h1,h2,h3,.phead h1,.today h1{letter-spacing:-.025em}
     ['report', 'file-text', 'Hesabat', 'Report', 'Bu həftənin status hesabatını rəhbər üçün yaz.', '', ''],
     ['review', 'check-check', 'Həftəlik baxış', 'Weekly review', 'Həftəlik baxış üçün hər iş üzrə təklif ver: saxla, keçir, ləğv et.', '', ''],
     ['portfolio', 'folder-kanban', 'Portfel', 'Portfolio', 'Portfelin riskli yerlərini və qərar gözləyən məsələləri göstər.', '', ''],
+    ['pgdoc', 'folder-kanban', 'Proqram: sənəddən', 'Programme: from a document', '', 'Sənədi əlavə edin (memorandum, protokol…): öhdəliklər, iddialar, qərarlar, risklər və sualların cavabları təklif olunacaq', 'Attach a document: obligations, claims, decisions, risks and answers will be proposed'],
+    ['pgwatch', 'radar', 'Proqram: diqqət', 'Programme: attention', '', 'Proqramın diqqət siyahısı və statusu üzrə nə lazımdır?', 'What do you need on the programme’s attention list or status?'],
+    ['pgsc', 'landmark', 'Proqram: SC paketi', 'Programme: SC pack', '', 'Növbəti Steering Committee üçün nə vacibdir?', 'What matters for the next Steering Committee?'],
     ['ask', 'circle-help', 'Sual', 'Question', '', 'Sualınız: Fəaliyyət Planı, aktlar, işləriniz… Məs. «8.2.10-un son müddəti nədir?»', 'Your question']
   ];
   function aiList(k) { var d = store.get(k, null); return d && Array.isArray(d.items) ? d.items : []; }
@@ -6718,7 +6973,7 @@ h1,h2,h3,.phead h1,.today h1{letter-spacing:-.025em}
   /* ── views ── */
   function aiForm(compact) {
     var k = aiKind(aiUi.kind);
-    return '<form class="aiform" id="ai-form" autocomplete="off"><div class="aikinds" role="group" aria-label="' + T('Nə lazımdır', 'What you need') + '">' + AI_KINDS.map(function (x) { return '<button type="button" class="aikind" data-aikind="' + x[0] + '" aria-pressed="' + (x[0] === k[0]) + '">' + ic(x[1], 14) + esc(T(x[2], x[3])) + '</button>'; }).join('') + '</div>' +
+    return '<form class="aiform" id="ai-form" autocomplete="off"><div class="aikinds" role="group" aria-label="' + T('Nə lazımdır', 'What you need') + '">' + AI_KINDS.filter(function (x) { return !/^pg/.test(x[0]) || x[0] === k[0] || (typeof pgProgs === 'function' && pgProgs().length); }).map(function (x) { return '<button type="button" class="aikind" data-aikind="' + x[0] + '" aria-pressed="' + (x[0] === k[0]) + '">' + ic(x[1], 14) + esc(T(x[2], x[3])) + '</button>'; }).join('') + '</div>' +
       '<div class="aibox"><textarea id="ai-text" rows="' + (compact ? 2 : 3) + '" placeholder="' + esc(T(k[5] || 'Əlavə izah (istəyə bağlı)…', k[6] || 'Anything to add (optional)…')) + '" aria-label="' + T('Asistentə yazın', 'Write to the assistant') + '">' + esc(aiUi.draft || '') + '</textarea>' +
       '<div class="aibox__a"><label class="aiattach" title="' + esc(T('Sənəd əlavə edin: asistent yalnız bu sorğu üçün oxuyacaq (PDF, Word, Excel, PowerPoint, mətn; 8 MB-a qədər)', 'Attach a document: used only for this request (PDF, Word, Excel, PowerPoint, text; up to 8 MB)')) + '">' + ic('upload', 15) + '<span>' + (aiUi.file ? esc(aiUi.file.name) : T('Sənəd əlavə et', 'Attach a document')) + '</span><input type="file" id="ai-file" hidden accept=".pdf,.docx,.doc,.xlsx,.xls,.csv,.pptx,.txt,.md,.png,.jpg,.jpeg"></label>' +
       (aiUi.file ? '<button type="button" class="tdx" data-aifilex aria-label="' + T('Sənədi çıxar', 'Remove the document') + '">' + ic('x', 14) + '</button>' : '') +
@@ -6735,7 +6990,7 @@ h1,h2,h3,.phead h1,.today h1{letter-spacing:-.025em}
         '<button type="button" class="tdx" data-aireqx="' + r.id + '" aria-label="' + T('Sorğunu ləğv et', 'Cancel the request') + '">' + ic('x', 14) + '</button></li>';
     }).join('') + '</ul>';
   }
-  var AI_PICON = { tasks: 'list-todo', subs: 'list-checks', patch: 'calendar-clock', draft: 'notebook-pen', text: 'file-text' };
+  var AI_PICON = { tasks: 'list-todo', subs: 'list-checks', patch: 'calendar-clock', draft: 'notebook-pen', text: 'file-text', pgrec: 'folder-kanban' };
   function aiCard(p) {
     var open = p.st === 'new', tk = p.task && tdGet(p.task), items = p.items || [], on = function (x) { return x.on !== false; };
     var head = '<div class="aicard__h">' + ic(AI_PICON[p.k] || 'sparkles', 16) + '<b>' + esc(p.title || T('Təklif', 'Proposal')) + '</b><small>' + aiWhen(p.at || p.u) + '</small>' + (open ? '' : '<span class="aicard__st aicard__st--' + p.st + '">' + (p.st === 'ok' ? T('təsdiqləndi', 'approved') : T('imtina edildi', 'rejected')) + '</span>') + '</div>' +
@@ -6759,6 +7014,12 @@ h1,h2,h3,.phead h1,.today h1{letter-spacing:-.025em}
       if (s.fu) bits.push(T('soruş → ', 'follow up → ') + tdShort(s.fu));
       return '<li' + (t0 ? '' : ' class="is-gone"') + '><input type="checkbox" data-aion="' + p.id + '" data-i="' + i + '"' + (on(x) && t0 ? ' checked' : '') + (t0 ? dis : ' disabled') + ' aria-label="' + esc(t0 ? t0.t : '') + '"><div class="airows__b"><b>' + esc(t0 ? t0.t : T('(iş silinib)', '(task deleted)')) + '</b><small>' + esc(bits.join(' · ')) + (x.why ? ' — ' + esc(x.why) : '') + '</small></div></li>';
     }).join('') + '</ul>';
+    else if (p.k === 'pgrec') body = '<ul class="airows">' + items.map(function (x, i) {
+      var reg = typeof PG_REG !== 'undefined' ? PG_REG[x.k] : null, cur = x.id && typeof pgGet === 'function' ? pgGet(x.id) : null, set = x.set || {};
+      var bits = Object.keys(cur ? set : x).filter(function (k) { return ['k', 't', 'on', 'id', 'set', 'p'].indexOf(k) < 0 && String((cur ? set : x)[k]) !== ''; }).map(function (k) { var f = reg ? reg.f.filter(function (q) { return q[0] === k; })[0] : null, v = (cur ? set : x)[k]; return (f ? T(f[1], f[2]) : k) + ': ' + (f && f[3] === 'sel' ? pgOptName(f[4], v) || v : v); });
+      return '<li' + (x.id && !cur ? ' class="is-gone"' : '') + '><input type="checkbox" data-aion="' + p.id + '" data-i="' + i + '"' + (on(x) && (!x.id || cur) ? ' checked' : '') + dis + ' aria-label="' + esc(x.t || (cur && cur.t) || '') + '"><div class="airows__b"><small class="aipgk">' + esc((reg ? T(reg.one[0], reg.one[1]) : x.k) + (cur ? T(' · yeniləmə', ' · update') : T(' · yeni', ' · new'))) + '</small>' +
+        (cur ? '<b>' + esc(cur.t) + '</b>' : '<input type="text" data-aif="t" data-pid="' + p.id + '" data-i="' + i + '" value="' + esc(x.t || '') + '"' + dis + ' aria-label="' + T('Ad', 'Title') + '">') + (bits.length ? '<small>' + esc(bits.join(' · ')) + '</small>' : '') + '</div></li>';
+    }).join('') + '</ul>';
     else if (p.k === 'draft') { var d = p.draft || {}; body = '<div class="aidraft"><label><span>' + T('Kimə', 'To') + '</span><input type="text" data-aif="to" data-pid="' + p.id + '" value="' + esc(d.to || '') + '"' + dis + '></label><label><span>' + T('Mövzu', 'Subject') + '</span><input type="text" data-aif="subject" data-pid="' + p.id + '" value="' + esc(d.subject || '') + '"' + dis + '></label><label><span>' + T('Mətn', 'Text') + '</span><textarea rows="7" data-aif="body" data-pid="' + p.id + '"' + dis + '>' + esc(d.body || '') + '</textarea></label></div>' +
       (p.st === 'ok' ? '<p class="aicard__note">' + ic('circle-check', 13) + T('Təsdiqləndi, mətn kopyalandı. Öz poçtunuzda göndərin.', 'Approved and copied. Send it from your own mail.') + ' <a href="' + esc(aiMailto(p)) + '">' + T('Məktub kimi aç', 'Open as an email') + '</a></p>' : ''); }
     else body = '<div class="aitext">' + esc(p.text || '') + '</div>';
@@ -6766,7 +7027,7 @@ h1,h2,h3,.phead h1,.today h1{letter-spacing:-.025em}
     var acts = !open ? '' : '<div class="aicard__a">' +
       (p.k === 'tasks' ? '<button type="button" class="btn btn--pri" data-aiok="' + p.id + '">' + ic('check', 15) + T('Seçilənləri əlavə et', 'Add the ticked ones') + ' (' + nOn + ')</button>'
         : p.k === 'subs' ? '<button type="button" class="btn btn--pri" data-aiok="' + p.id + '"' + (tk ? '' : ' disabled') + '>' + ic('check', 15) + T('Alt addımlara əlavə et', 'Add as subtasks') + ' (' + nOn + ')</button>'
-        : p.k === 'patch' ? '<button type="button" class="btn btn--pri" data-aiok="' + p.id + '">' + ic('check', 15) + T('Seçilənləri tətbiq et', 'Apply the ticked ones') + ' (' + nOn + ')</button>'
+        : p.k === 'patch' || p.k === 'pgrec' ? '<button type="button" class="btn btn--pri" data-aiok="' + p.id + '">' + ic('check', 15) + T('Seçilənləri tətbiq et', 'Apply the ticked ones') + ' (' + nOn + ')</button>'
         : p.k === 'draft' ? '<button type="button" class="btn btn--pri" data-aiok="' + p.id + '">' + ic('check', 15) + T('Təsdiqlə və kopyala', 'Approve and copy') + '</button><a class="btn" href="' + esc(aiMailto(p)) + '">' + ic('external-link', 15) + T('Məktub kimi aç', 'Open as an email') + '</a>'
         : '<button type="button" class="btn btn--pri" data-aiok="' + p.id + '">' + ic('check', 15) + T('Oxudum, saxla', 'Read, keep it') + '</button><button type="button" class="btn" data-aicopy="' + p.id + '">' + ic('copy', 15) + T('Kopyala', 'Copy') + '</button>' + (tk ? '<button type="button" class="btn" data-ainote="' + p.id + '">' + ic('notebook-pen', 15) + T('İşin qeydinə əlavə et', 'Add to the task’s note') + '</button>' : '')) +
       '<button type="button" class="btn btn--ghost" data-aino="' + p.id + '">' + ic('x', 15) + T('İmtina', 'Reject') + '</button></div>';
@@ -6797,10 +7058,20 @@ h1,h2,h3,.phead h1,.today h1{letter-spacing:-.025em}
     if (p.k === 'tasks') items.forEach(function (x) { if (!String(x.t || '').trim()) return; tdCreate({ t: x.t.trim(), due: x.due || '', tm: x.tm || '', who: x.who || '', pri: x.pri || 'm', cat: x.cat || '', est: x.est || '', st: x.st || '', note: x.note || '', subs: (x.subs || []).map(function (s) { return { t: String(s), d: false }; }) }); n++; });
     else if (p.k === 'subs') { var tk = tdGet(p.task); if (!tk) { toast(T('İş tapılmadı.', 'The task was not found.')); return; } var add = items.filter(function (x) { return String(x.t || '').trim(); }).map(function (x) { return { t: x.t.trim(), d: false }; }); tdPatch(tk.id, { subs: (tk.subs || []).concat(add) }); n = add.length; }
     else if (p.k === 'patch') { tdQuiet = true; items.forEach(function (x) { if (!tdGet(x.id)) return; var s = {}; ['due', 'tm', 'st', 'pri', 'fu'].forEach(function (k) { if (x.set && x.set[k] != null) s[k] = x.set[k]; }); tdPatch(x.id, s); n++; }); tdQuiet = false; }
+    else if (p.k === 'pgrec') {
+      var pid = p.pg && typeof pgProgOf === 'function' && pgProgOf(p.pg) ? p.pg : (typeof pgProgs === 'function' && pgProgs().length === 1 ? pgProgs()[0].id : '');
+      if (!pid) { toast(T('Proqram tapılmadı.', 'The programme was not found.')); return; }
+      var nw = [];
+      items.forEach(function (x) {
+        if (x.id) { if (!pgGet(x.id)) return; var st = {}; Object.keys(x.set || {}).forEach(function (k) { st[k] = x.set[k]; }); pgPatch(x.id, st); n++; return; }
+        if (!x.k || !PG_REG[x.k] || !String(x.t || '').trim()) return; var o = { k: x.k, p: pid }; Object.keys(x).forEach(function (k) { if (['on', 'id', 'set', 'p'].indexOf(k) < 0) o[k] = x[k]; }); o.t = String(o.t).trim(); nw.push(o); n++;
+      });
+      if (nw.length) pgAdd(nw);
+    }
     var patch = { st: 'ok', dec: Date.now() }; if (p.k === 'draft' && !quiet) copyText(aiDraftText(p), T('Təsdiqləndi və kopyalandı.', 'Approved and copied.'));
     aiPatch(id, patch);
     if (quiet) return n;
-    toast(p.k === 'tasks' ? n + T(' iş əlavə olundu.', ' tasks added.') : p.k === 'subs' ? n + T(' alt addım əlavə olundu.', ' subtasks added.') : p.k === 'patch' ? n + T(' dəyişiklik tətbiq olundu.', ' changes applied.') : p.k === 'draft' ? T('Təsdiqləndi və kopyalandı.', 'Approved and copied.') : T('Saxlanıldı.', 'Kept.'));
+    toast(p.k === 'tasks' ? n + T(' iş əlavə olundu.', ' tasks added.') : p.k === 'subs' ? n + T(' alt addım əlavə olundu.', ' subtasks added.') : p.k === 'patch' || p.k === 'pgrec' ? n + T(' dəyişiklik tətbiq olundu.', ' changes applied.') : p.k === 'draft' ? T('Təsdiqləndi və kopyalandı.', 'Approved and copied.') : T('Saxlanıldı.', 'Kept.'));
   }
   function aiMailto(p) { var d = p.draft || {}, to = /@/.test(d.to || '') ? (/<([^>]+)>/.exec(d.to) || [0, d.to])[1].trim() : ''; return 'mailto:' + encodeURIComponent(to) + '?subject=' + encodeURIComponent(d.subject || '') + '&body=' + encodeURIComponent(((d.to && !to) ? d.to + ',\n\n' : '') + (d.body || '')); }
   function aiDraftText(p) { var d = p.draft || {}; return (d.to ? T('Kimə: ', 'To: ') + d.to + '\n' : '') + (d.subject ? T('Mövzu: ', 'Subject: ') + d.subject + '\n\n' : '') + (d.body || ''); }
@@ -7104,7 +7375,7 @@ h1,h2,h3,.phead h1,.today h1{letter-spacing:-.025em}
         (ppl.length ? '<div class="tdcatchips">' + ppl.map(function (p) { return '<button type="button" class="tdqd__b" data-mtpaddone="' + esc(p) + '" data-id="' + m.id + '">+ ' + esc(p) + '</button>'; }).join('') + '</div>' : '') +
         '<datalist id="mt-people">' + mtPeople().map(function (p) { return '<option value="' + esc(p) + '">'; }).join('') + '</datalist></div>' +
       '<div class="tdf"><span>' + T('Kateqoriya', 'Category') + '</span><input type="text" list="td-cats-m" data-mtf="cat" data-id="' + m.id + '" value="' + esc(m.cat || '') + '" placeholder="PMO, Jira…">' + (cats.length ? '<span class="tdcatchips">' + cats.map(function (c) { return '<button type="button" class="tdqd__b" data-mtcat="' + esc(c) + '" data-id="' + m.id + '" aria-pressed="' + (m.cat === c) + '">' + esc(c) + '</button>'; }).join('') + '</span>' : '') + '<datalist id="td-cats-m">' + cats.map(function (c) { return '<option value="' + esc(c) + '">'; }).join('') + '</datalist></div>' +
-      (chL.length ? f('Charter', '<select data-mtf="ch" data-id="' + m.id + '"><option value="">—</option>' + chL.map(function (c) { return '<option value="' + esc(c.id) + '"' + (m.ch === c.id ? ' selected' : '') + '>' + esc((c.code ? c.code + ' · ' : '') + c.name) + '</option>'; }).join('') + '</select>') : '') + '</div></section>';
+      (chL.length ? f('Charter', '<select data-mtf="ch" data-id="' + m.id + '"><option value="">—</option>' + chL.map(function (c) { return '<option value="' + esc(c.id) + '"' + (m.ch === c.id ? ' selected' : '') + '>' + esc((c.code ? c.code + ' · ' : '') + c.name) + '</option>'; }).join('') + '</select>') : '') + (typeof pgMeetSelect === 'function' ? pgMeetSelect(m) : '') + '</div></section>';
     var text = function (k, title, icn, ph, rows) { return '<section class="sec lite mtcard"><h3 class="mth">' + ic(icn, 16) + esc(title) + '</h3><textarea class="mttext" rows="' + rows + '" data-mtf="' + k + '" data-id="' + m.id + '" placeholder="' + esc(ph) + '">' + esc(m[k] || '') + '</textarea></section>'; };
     var dec = '<section class="sec lite mtcard"><h3 class="mth">' + ic('gavel', 16) + T('Qərarlar', 'Decisions') + '<span class="tdg__n">' + (m.dec || []).length + '</span></h3><ul class="tdsubs">' + (m.dec || []).map(function (d, i) {
       return '<li><input type="text" class="tdsub__t" data-mtdec="' + m.id + '" data-i="' + i + '" value="' + esc(d.t) + '" aria-label="' + T('Qərarı düzəlt', 'Edit the decision') + '"><button type="button" class="tdx" data-mtdecx="' + m.id + '" data-i="' + i + '" aria-label="' + T('Sil', 'Remove') + '">' + ic('x', 14) + '</button></li>';
@@ -7216,7 +7487,7 @@ h1,h2,h3,.phead h1,.today h1{letter-spacing:-.025em}
     var ser = m.series || m.id; if (!m.series) mtPatch(m.id, { series: ser });
     if (mtAll().some(function (x) { return (x.series === ser || x.id === ser) && x.d > m.d; })) return null;
     var nx = mtCreate({ t: m.t, d: mtNextDate(m), tm: m.tm, ppl: (m.ppl || []).slice(), cat: m.cat, rep: m.rep, series: ser });
-    mtPatch(nx.id, { te: m.te || '', ch: m.ch || '' });
+    mtPatch(nx.id, { te: m.te || '', ch: m.ch || '', pg: m.pg || '', kind: m.kind || '' });
     toast(T('Növbəti görüş yaradıldı: ', 'Next meeting created: ') + tdShort(nx.d));
     return nx;
   }
@@ -7310,7 +7581,7 @@ h1,h2,h3,.phead h1,.today h1{letter-spacing:-.025em}
       ev.preventDefault(); var src = mtGet(b.getAttribute('href').slice(3)); if (!src) return;
       var ser = src.series || src.id; if (!src.series) mtPatch(src.id, { series: ser });
       var g = mtCreate({ t: src.t, d: b.dataset.mtghost, tm: src.tm, ppl: (src.ppl || []).slice(), cat: src.cat, rep: src.rep, series: ser });
-      mtPatch(g.id, { te: src.te || '', ch: src.ch || '' }); location.hash = '#g-' + g.id; return;
+      mtPatch(g.id, { te: src.te || '', ch: src.ch || '', pg: src.pg || '', kind: src.kind || '' }); location.hash = '#g-' + g.id; return;
     }
     if ((b = t.closest('[data-mtday]'))) { mtUi.newDate = mtUi.newDate === b.dataset.mtday ? '' : b.dataset.mtday; paint({ keepScroll: true }); var n2 = document.getElementById('mt-new'); if (n2 && mtUi.newDate) { n2.focus(); n2.scrollIntoView({ block: 'center' }); } return; }
     if (t.closest('[data-mtdayx]')) { mtUi.newDate = ''; paint({ keepScroll: true }); return; }
@@ -7318,6 +7589,704 @@ h1,h2,h3,.phead h1,.today h1{letter-spacing:-.025em}
   });
   // Ctrl/Cmd+S on a meeting page saves too
   document.addEventListener('keydown', function (ev) { if ((ev.ctrlKey || ev.metaKey) && (ev.key === 's' || ev.key === 'S')) { var b = document.querySelector('[data-mtsave]'); if (b) { ev.preventDefault(); b.click(); } } });
+
+  /* ── «Proqramlar»: a programme cockpit (e.g. a technology park) with registers, a Gantt plan, gates and an attention engine ──
+     Stored under the synced key «pg» ({items, del}, merged item by item like the task list). Every record is flat:
+     {id, p (programme id), k (kind), t, …fields, u}. The programme itself is {id, k: 'prog', p: id, …mandate, rhythm, review}.
+     The code only holds a generic template (workstreams, question bank, phases and gate criteria, typical risks, KPIs,
+     resident journey, infrastructure checklist, 30/60/90 plan, documents). A real programme's data lives in the synced data only.
+     Nothing is ever green by itself: a new record starts as «Qiymətləndirilməyib / məlumat gözlənilir». */
+  MERGE.pg = MERGE.todo2;
+  var pgUi = { tab: 'cockpit', reg: 'ws', edit: '', all: false, ws: '', rv: null, grp: {}, cell: '' };
+
+  /* ── option sets ── */
+  var NA = ['na', 'Qiymətləndirilməyib', 'Not assessed'];
+  var PG_OPT = {
+    rag: [NA, ['g', 'Qaydasındadır', 'On track'], ['a', 'Diqqət tələb edir', 'Needs attention'], ['r', 'Problem var', 'In trouble']],
+    qst: [['open', 'Açıq', 'Open'], ['part', 'Qismən cavablanıb', 'Partly answered'], ['ans', 'Cavablanıb', 'Answered']],
+    lvl: [['elan', 'Elan edilib', 'Announced'], ['var', 'Nəzərdən keçirilən variant', 'Option under review'], ['tesdiq', 'Təsdiqlənib (sənədlə)', 'Confirmed (by document)'], ['yox', 'Dəyişib / qüvvədə deyil', 'Changed / void']],
+    ob: [NA, ['ok', 'Qrafikdədir', 'On schedule'], ['risk', 'Risk altındadır', 'At risk'], ['done', 'İcra olunub', 'Fulfilled']],
+    dec: [['pend', 'Qərar gözləyir', 'Pending'], ['made', 'Qərar verilib', 'Made'], ['defer', 'Təxirə salınıb', 'Deferred'], ['drop', 'Lazım deyil', 'Not needed']],
+    rt: [['R', 'Risk', 'Risk'], ['A', 'Fərziyyə', 'Assumption'], ['I', 'Problem', 'Issue'], ['D', 'Asılılıq', 'Dependency']],
+    rst: [['open', 'Açıq', 'Open'], ['watch', 'Müşahidədə', 'Watching'], ['closed', 'Bağlanıb', 'Closed']],
+    p5: [['', '—', '—'], ['1', '1 · çox aşağı', '1 · very low'], ['2', '2 · aşağı', '2 · low'], ['3', '3 · orta', '3 · medium'], ['4', '4 · yüksək', '4 · high'], ['5', '5 · çox yüksək', '5 · very high']],
+    dep: [NA, ['ok', 'Qrafikdədir', 'On schedule'], ['risk', 'Risk altındadır', 'At risk'], ['done', 'Təmin olunub', 'Delivered']],
+    ms: [NA, ['plan', 'Planlı', 'Planned'], ['go', 'İcradadır', 'In progress'], ['hold', 'Dayanıb', 'On hold'], ['done', 'Bitib', 'Done']],
+    ph: [['1', '1 · Mövcud vəziyyət və konsepsiya', '1 · Current state and concept'], ['2', '2 · Model və plan', '2 · Model and plan'], ['3', '3 · Hazırlıq və paralel icra', '3 · Preparation and parallel delivery'], ['4', '4 · İlk mərhələnin istifadəyə verilməsi', '4 · Opening of the first phase'], ['5', '5 · Böyümə və inkişaf', '5 · Growth']],
+    kg: [['build', 'Layihənin qurulması', 'Building the programme'], ['attr', 'Şirkətlərin cəlbi', 'Attracting companies'], ['imp', 'Faktiki təsir', 'Real impact']],
+    kst: [['prop', 'Təklifdir (müzakirə üçün)', 'Proposal (to discuss)'], ['agreed', 'Razılaşdırılıb', 'Agreed'], ['drop', 'İzlənmir', 'Not tracked']],
+    svc: [NA, ['def', 'Sahibi təyin olunub', 'Owner set'], ['agr', 'Razılaşdırılıb', 'Agreed'], ['live', 'İşləyir', 'Live']],
+    stage: [['1', 'İlkin maraq', 'First interest'], ['2', 'Qiymətləndirmə', 'Evaluation'], ['3', 'Qərar', 'Decision'], ['4', 'Ölkəyə giriş', 'Market entry'], ['5', 'Köçmə', 'Moving in'], ['6', 'Fəaliyyət', 'Operating']],
+    inf: [NA, ['open', 'Açıq sual', 'Open question'], ['spec', 'Dizayna daxildir', 'In the design'], ['conf', 'Təsdiqlənib', 'Confirmed'], ['acc', 'Qəbul edilib', 'Accepted']],
+    per: [['30', 'İlk 30 gün', 'First 30 days'], ['60', '31–60 gün', 'Days 31–60'], ['90', '61–90 gün', 'Days 61–90']],
+    dk: [['doc', 'Sənəd / material', 'Document / material'], ['out', 'Hazırlayacağım sənəd', 'Document I prepare'], ['act', 'Hüquqi akt', 'Legal act'], ['link', 'Keçid', 'Link']],
+    dst: [['need', 'İstənilməlidir', 'To request'], ['req', 'İstənilib', 'Requested'], ['got', 'Alınıb', 'Received'], ['rev', 'Oxunub / hazırdır', 'Read / ready']],
+    inf3: [['', '—', '—'], ['1', 'Aşağı', 'Low'], ['2', 'Orta', 'Medium'], ['3', 'Yüksək', 'High']],
+    yn: [['', '—', '—'], ['free', 'Ödənişsiz', 'Free'], ['paid', 'Ödənişli', 'Paid'], ['tbd', 'Müəyyən ediləcək', 'To be decided']]
+  };
+  // the registers: [key, label az, label en, type, option set or hint]
+  var F = function (k, az, en, ty, o) { return [k, az, en, ty || 'text', o]; };
+  var PG_REG = {
+    ws: { n: ['İş axınları', 'Workstreams'], one: ['İş axını', 'Workstream'], icon: 'network', st: 'rag', f: [F('t', 'İş axını', 'Workstream'), F('q', 'Əsas sual', 'Key question', 'long'), F('own', 'Rəhbəri', 'Lead', 'person'), F('rag', 'Vəziyyət', 'Status', 'sel', 'rag'), F('nx', 'Növbəti addım', 'Next step', 'long'), F('due', 'Növbəti addımın tarixi', 'Next step date', 'date'), F('rv', 'Növbəti baxış', 'Next review', 'date'), F('note', 'Qeyd', 'Note', 'long')] },
+    q: { n: ['Cari vəziyyət sualları', 'Current-state questions'], one: ['Sual', 'Question'], icon: 'message-circle-question', st: 'qst', grp: 'sec', f: [F('t', 'Sual', 'Question', 'long'), F('sec', 'Bölmə', 'Section', 'text'), F('ws', 'İş axını', 'Workstream', 'ws'), F('st', 'Vəziyyət', 'Status', 'sel', 'qst'), F('ans', 'Nə qərar verilib?', 'What has been decided?', 'long'), F('doc', 'Nə sənədlə təsdiqlənib?', 'Which document confirms it?', 'text'), F('own', 'Kim cavabdehdir?', 'Who is responsible?', 'person'), F('gap', 'Nə çatışmır?', 'What is missing?', 'long'), F('nxd', 'Növbəti qərar nədir?', 'What is the next decision?', 'long'), F('src', 'Mənbə (kimdən / hansı görüş)', 'Source (who / which meeting)', 'text'), F('due', 'Cavab lazımdır', 'Answer needed by', 'date')] },
+    claim: { n: ['Elan · variant · təsdiq', 'Announced · option · confirmed'], one: ['İddia', 'Claim'], icon: 'scale', st: 'lvl', f: [F('t', 'Nə deyilir', 'What is said', 'long'), F('lvl', 'Səviyyə', 'Level', 'sel', 'lvl'), F('src', 'Mənbə (elan, sənəd, tarix)', 'Source (announcement, document, date)', 'text'), F('conf', 'Kim / hansı sənəd təsdiqləyir', 'Who / which document confirms', 'text'), F('own', 'Yoxlayan', 'Checked by', 'person'), F('ws', 'İş axını', 'Workstream', 'ws'), F('rv', 'Yenidən yoxla', 'Re-check on', 'date'), F('note', 'Qeyd', 'Note', 'long')] },
+    ob: { n: ['Öhdəliklər', 'Obligations'], one: ['Öhdəlik', 'Obligation'], icon: 'shield-check', st: 'ob', f: [F('t', 'Öhdəlik / razılaşma', 'Obligation / agreement', 'long'), F('party', 'Cavabdeh tərəf', 'Responsible party'), F('own', 'Bizdə izləyən', 'Tracked by', 'person'), F('due', 'Müddət', 'Deadline', 'date'), F('st', 'Vəziyyət', 'Status', 'sel', 'ob'), F('nx', 'Növbəti addım', 'Next step', 'long'), F('src', 'Mənbə (bənd)', 'Source (clause)'), F('ws', 'İş axını', 'Workstream', 'ws'), F('rv', 'Növbəti baxış', 'Next review', 'date')] },
+    dec: { n: ['Qərarlar', 'Decisions'], one: ['Qərar', 'Decision'], icon: 'gavel', st: 'dec', due: 'need', f: [F('t', 'Hansı qərar lazımdır', 'Decision needed', 'long'), F('st', 'Vəziyyət', 'Status', 'sel', 'dec'), F('by', 'Kim qərar verir', 'Who decides', 'person'), F('need', 'Nə vaxta lazımdır', 'Needed by', 'date'), F('opt', 'Variantlar və tövsiyə', 'Options and recommendation', 'long'), F('own', 'Hazırlayan', 'Prepared by', 'person'), F('ws', 'İş axını', 'Workstream', 'ws'), F('sc', 'Steering Committee-yə çıxarılır', 'Goes to the Steering Committee', 'chk'), F('made', 'Qərar tarixi', 'Decided on', 'date'), F('out', 'Qərar (nəticə)', 'Outcome', 'long'), F('src', 'Mənbə (protokol, məktub)', 'Source (minutes, letter)')] },
+    raid: { n: ['RAID', 'RAID'], one: ['RAID qeydi', 'RAID entry'], icon: 'triangle-alert', st: 'rst', grp: 'rt', f: [F('t', 'Təsvir', 'Description', 'long'), F('rt', 'Növ', 'Type', 'sel', 'rt'), F('st', 'Vəziyyət', 'Status', 'sel', 'rst'), F('prob', 'Ehtimal', 'Probability', 'sel', 'p5'), F('imp', 'Təsir', 'Impact', 'sel', 'p5'), F('eff', 'Nəticə', 'Consequence', 'long'), F('act', 'Tədbir / növbəti addım', 'Mitigation / next step', 'long'), F('own', 'Sahibi', 'Owner', 'person'), F('due', 'Tədbirin tarixi', 'Action date', 'date'), F('ws', 'İş axını', 'Workstream', 'ws'), F('rv', 'Növbəti baxış', 'Next review', 'date')] },
+    dep: { n: ['Asılılıqlar', 'Dependencies'], one: ['Asılılıq', 'Dependency'], icon: 'arrow-left-right', st: 'dep', due: 'need', f: [F('t', 'Nə lazımdır', 'What is needed', 'long'), F('from', 'Verən iş axını', 'From workstream', 'ws'), F('ws', 'Gözləyən iş axını', 'Waiting workstream', 'ws'), F('need', 'Nə vaxta lazımdır', 'Needed by', 'date'), F('st', 'Vəziyyət', 'Status', 'sel', 'dep'), F('own', 'Sahibi', 'Owner', 'person'), F('note', 'Qeyd', 'Note', 'long')] },
+    ms: { n: ['Plan (Gantt)', 'Plan (Gantt)'], one: ['Mərhələ / iş', 'Milestone / activity'], icon: 'milestone', st: 'ms', due: 'e', grp: 'ph', f: [F('t', 'Ad', 'Name'), F('ph', 'Faza', 'Phase', 'sel', 'ph'), F('ws', 'İş axını', 'Workstream', 'ws'), F('s', 'Başlayır', 'Starts', 'date'), F('e', 'Bitir', 'Ends', 'date'), F('pct', 'İcra, %', 'Done, %', 'num'), F('st', 'Vəziyyət', 'Status', 'sel', 'ms'), F('own', 'Sahibi', 'Owner', 'person'), F('dep', 'Bundan sonra başlayır', 'Starts after', 'msdep'), F('gate', 'Keçid qərarıdır (gate)', 'It is a gate decision', 'chk'), F('bs', 'Baza: başlanğıc', 'Baseline start', 'date'), F('be', 'Baza: son', 'Baseline end', 'date'), F('note', 'Qeyd', 'Note', 'long')] },
+    gc: { n: ['Keçid meyarları', 'Gate criteria'], one: ['Meyar', 'Criterion'], icon: 'square-check-big', grp: 'ph', f: [F('t', 'Meyar / iş', 'Criterion / work item', 'long'), F('ph', 'Faza', 'Phase', 'sel', 'ph'), F('ok', 'Yerinə yetirilib', 'Met', 'chk'), F('ev', 'Sübut (sənəd, protokol)', 'Evidence (document, minutes)'), F('own', 'Sahibi', 'Owner', 'person')] },
+    kpi: { n: ['KPI-lar', 'KPIs'], one: ['KPI', 'KPI'], icon: 'trending-up', st: 'kst', grp: 'grp', f: [F('t', 'Göstərici', 'Indicator'), F('grp', 'Qrup', 'Group', 'sel', 'kg'), F('st', 'Status', 'Status', 'sel', 'kst'), F('val', 'Son dəyər', 'Latest value', 'num'), F('at', 'Dəyərin tarixi', 'Value as of', 'date'), F('tgt', 'Hədəf (razılaşdırılıbsa)', 'Target (if agreed)'), F('unit', 'Vahid', 'Unit'), F('how', 'Necə ölçülür', 'How it is measured', 'long'), F('src', 'Mənbə', 'Source'), F('own', 'Sahibi', 'Owner', 'person'), F('freq', 'Yenilənmə, gün', 'Update every, days', 'num')] },
+    sh: { n: ['Maraqlı tərəflər', 'Stakeholders'], one: ['Tərəf', 'Stakeholder'], icon: 'users', f: [F('t', 'Ad / vəzifə', 'Name / role'), F('org', 'Qurum', 'Organisation'), F('role', 'Layihədə rolu', 'Role in the programme', 'long'), F('inf', 'Təsiri', 'Influence', 'sel', 'inf3'), F('int', 'Marağı', 'Interest', 'sel', 'inf3'), F('raci', 'RACI', 'RACI'), F('last', 'Son əlaqə', 'Last contact', 'date'), F('freq', 'Əlaqə tezliyi, gün', 'Contact every, days', 'num'), F('nx', 'Növbəti əlaqə / mövzu', 'Next contact / topic', 'long'), F('own', 'Əlaqə saxlayan', 'Kept in touch by', 'person')] },
+    svc: { n: ['Soft Landing xidmətləri', 'Soft-landing services'], one: ['Xidmət', 'Service'], icon: 'route', st: 'svc', grp: 'stage', f: [F('t', 'Xidmət / ehtiyac', 'Service / need', 'long'), F('stage', 'Yol xəritəsində mərhələ', 'Journey stage', 'sel', 'stage'), F('st', 'Vəziyyət', 'Status', 'sel', 'svc'), F('own', 'Xidmətin sahibi', 'Service owner', 'person'), F('who', 'İştirak edən tərəflər', 'Parties involved'), F('dur', 'İcra müddəti', 'Lead time'), F('docs', 'Şirkətdən tələb olunan sənədlər', 'Documents from the company', 'long'), F('pay', 'Ödəniş', 'Fee', 'sel', 'yn'), F('esc', 'Problem olsa, hara', 'Escalate to'), F('q', 'Cavablandırılmalı sual', 'Open question', 'long')] },
+    inf: { n: ['İnfrastruktur tələbləri', 'Infrastructure requirements'], one: ['Tələb', 'Requirement'], icon: 'wrench', st: 'inf', f: [F('t', 'Tələb', 'Requirement', 'long'), F('st', 'Vəziyyət', 'Status', 'sel', 'inf'), F('own', 'Cavabdeh', 'Responsible', 'person'), F('src', 'Mənbə (plan, şərt)', 'Source (plan, spec)'), F('due', 'Tarix', 'Date', 'date'), F('note', 'Qeyd', 'Note', 'long')] },
+    doc: { n: ['Sənədlər və aktlar', 'Documents and acts'], one: ['Sənəd', 'Document'], icon: 'files', st: 'dst', grp: 'dk', f: [F('t', 'Sənəd', 'Document'), F('dk', 'Növ', 'Kind', 'sel', 'dk'), F('st', 'Vəziyyət', 'Status', 'sel', 'dst'), F('url', 'Keçid', 'Link', 'url'), F('own', 'Kimdən / kim', 'From / by whom', 'person'), F('due', 'Tarix', 'Date', 'date'), F('note', 'Niyə lazımdır', 'Why it is needed', 'long')] },
+    my: { n: ['30 / 60 / 90 planım', 'My 30 / 60 / 90 plan'], one: ['Addım', 'Step'], icon: 'flag', grp: 'per', f: [F('t', 'Nə edirəm', 'What I do', 'long'), F('per', 'Dövr', 'Period', 'sel', 'per'), F('ok', 'Edildi', 'Done', 'chk'), F('out', 'Dövrün sonunda nəticə', 'Result by the end', 'long'), F('due', 'Tarix', 'Date', 'date')] }
+  };
+  var PG_REGS = ['ws', 'q', 'claim', 'ob', 'dec', 'raid', 'dep', 'kpi', 'sh', 'svc', 'inf', 'doc'];
+
+  /* ── store ── */
+  function pgAll() { var d = store.get('pg', null); return d && Array.isArray(d.items) ? d.items : []; }
+  function pgSave(items, del) { var d = store.get('pg', null) || {}; store.set('pg', { items: items, del: del || d.del || {} }); }
+  function pgGet(id) { return pgAll().filter(function (x) { return x.id === id; })[0] || null; }
+  function pgProgs() { return pgAll().filter(function (x) { return x.k === 'prog'; }).sort(function (a, b) { return (a.t || '') < (b.t || '') ? -1 : 1; }); }
+  function pgOf(pid, k) { return pgAll().filter(function (x) { return x.p === pid && (!k || x.k === k); }); }
+  function pgId() { return 'r' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
+  function pgPatch(id, p) { var L = pgAll(); L.forEach(function (x) { if (x.id === id) { Object.keys(p).forEach(function (k) { x[k] = p[k]; }); x.u = Date.now(); } }); pgSave(L); }
+  function pgAdd(recs) { var L = pgAll(), now = Date.now(); recs.forEach(function (r, i) { if (!r.id) r.id = pgId() + i; r.u = now; L.push(r); }); pgSave(L); return recs; }
+  function pgRemove(ids) { var d = store.get('pg', null) || {}, del = d.del || {}, now = Date.now(); ids.forEach(function (id) { del[id] = now + 1; }); pgSave(pgAll().filter(function (x) { return ids.indexOf(x.id) < 0; }), del); }
+  function isProg(id) { return /^pg-./.test(id || '') && !!pgProgOf(id.slice(3)); }
+  function pgProgOf(id) { var x = pgGet(id); return x && x.k === 'prog' ? x : null; }
+  function pgOptName(set, v) { var o = (PG_OPT[set] || []).filter(function (x) { return x[0] === String(v == null ? '' : v); })[0]; return o ? T(o[1], o[2]) : ''; }
+  function pgDays(a, b) { return Math.round((new Date(b + 'T00:00:00') - new Date(a + 'T00:00:00')) / 864e5); }
+  function pgWsName(pid, wid) { var w = pgGet(wid); return w ? w.t : ''; }
+  function pgWsList(pid) { return pgOf(pid, 'ws').sort(function (a, b) { return (a.no || 0) - (b.no || 0); }); }
+  function pgPeople(pid) { var o = {}; pgOf(pid).forEach(function (x) { ['own', 'by'].forEach(function (k) { if (x[k]) o[x[k]] = 1; }); if (x.k === 'sh' && x.t) o[x.t] = 1; }); tdPeople().forEach(function (p) { o[p] = 1; }); return Object.keys(o).sort(function (a, b) { return fold(a) < fold(b) ? -1 : 1; }); }
+  function pgScore(r) { return (+r.prob || 0) * (+r.imp || 0); }
+  function pgDue(r) { var reg = PG_REG[r.k]; return (reg && reg.due ? r[reg.due] : r.due) || ''; }
+  function pgClosed(r) {
+    switch (r.k) {
+      case 'q': return r.st === 'ans';
+      case 'claim': return r.lvl === 'tesdiq' || r.lvl === 'yox';
+      case 'ob': case 'ms': case 'dep': return r.st === 'done';
+      case 'dec': return r.st && r.st !== 'pend';
+      case 'raid': return r.st === 'closed';
+      case 'gc': case 'my': return !!r.ok;
+      case 'svc': return r.st === 'live';
+      case 'inf': return r.st === 'acc';
+      case 'doc': return r.st === 'rev';
+      case 'kpi': return r.st === 'drop';
+      default: return false;
+    }
+  }
+  function pgStat(r) { if (r.k === 'ws') return r.rag || 'na'; if (r.k === 'claim') return r.lvl || 'elan'; if (r.k === 'raid' && r.rt === 'R' && !pgScore(r) && r.st !== 'closed') return 'na'; if (r.k === 'gc' || r.k === 'my') return r.ok ? 'ok' : 'open'; return r.st || ''; }
+  function pgLinked(pid, rid) { return tdAll().filter(function (x) { return x.pg === pid && (!rid || x.pgr === rid); }); }
+  function pgMeets(pid) { return typeof mtAll === 'function' ? mtAll().filter(function (m) { return m.pg === pid; }).sort(mtSort) : []; }
+
+  /* ── the template (generic; no programme's internal data) ── */
+  function pgTemplate(pid, o) {
+    var t0 = o.start || today(), R = [], add = function (k, x) { x.k = k; x.p = pid; R.push(x); return x; };
+    var ws = [['Strategiya və idarəetmə', 'Nə yaratmaq istəyirik, kim qərar verir və kim nəyə cavabdehdir?'], ['Hüquqi model və tərəfdaşlıq', 'Texnopark hansı hüquqi və təşkilati model əsasında fəaliyyət göstərəcək?'], ['İnfrastruktur və tikinti', 'Məkan nə vaxt və hansı imkanlarla hazır olacaq?'], ['Maliyyə və kommersiya modeli', 'Kim nəyi maliyyələşdirir və texnopark necə dayanıqlı işləyəcək?'], ['Rezidentlərin cəlbi', 'Hansı şirkətləri, hansı təkliflə və necə cəlb edəcəyik?'], ['Rezident xidmətləri və əməliyyatlar', 'Şirkət maraq göstərdikdən sonra ona hansı xidmətləri kim göstərəcək?'], ['Ekosistem və tərəfdaşlıqlar', 'Universitetlər, investorlar, dövlət qurumları və şirkətlər necə cəlb olunacaq?'], ['Kommunikasiya və hesabatlılıq', 'Tərəflər necə əlaqələnəcək, qərarlar və irəliləyiş necə izlənəcək?']]
+      .map(function (w, i) { return add('ws', { id: pid + 'w' + (i + 1), no: i + 1, t: w[0], q: w[1], rag: 'na', own: '', nx: '', due: '' }); });
+    var W = function (n) { return ws[n - 1].id; };
+    var QB = [
+      ['4.1 Məqsəd və gözlənilən nəticələr', 1, ['Layihənin əsas məqsədi nədir: xarici investisiya, texnologiya şirkətlərinin cəlbi, iş yerləri, ixrac, innovasiya ekosistemi, yoxsa bunların kombinasiyası?', 'Tərəflərin hər biri üçün gözlənilən faydalar hansılardır?', 'Hansı şirkətlər hədəflənir: beynəlxalq böyük şirkətlər, regional ofislər, startaplar, R&D mərkəzləri, yerli İT şirkətləri?', 'Prioritet sahələr seçilibmi?', 'Səsləndirilən uzunmüddətli gözləntilər hansı hesablamalara əsaslanır?', 'İlk mərhələdə konkret olaraq nə istifadəyə veriləcək?']],
+      ['4.2 Memorandum və tərəflərin öhdəlikləri', 2, ['Tərəflərin üzərinə konkret hansı öhdəliklər qoyulub?', 'Hansı müddətlər və mərhələlər qeyd edilib?', 'Maliyyə öhdəliyi nəzərdə tutulurmu?', 'Birgə komitə, işçi qrup və ya məsul şəxslər müəyyən edilibmi?', 'Hansı məsələlər əlavə müqavilə və ya qərarla tənzimlənməlidir?', 'Memorandumda hüquqi baxımdan məcburi və ya məcburi olmayan müddəalar varmı? (hüquq komandası qiymətləndirməlidir)', 'Memorandumdan əlavə məktub, protokol və ya şifahi razılaşma varmı?']],
+      ['4.3 İdarəetmə və qərarvermə', 1, ['Bizim tərəfdə sponsor və qərarvericilər kimlərdir?', 'Tərəfdaşın qərarvericisi və gündəlik əlaqələndiricisi kimdir?', 'Nazirlik və digər dövlət qurumları hansı mövzularda iştirak etməlidir?', 'Birgə rəhbər komitə yaradılıbmı?', 'Hər iş axınının rəhbəri varmı?', 'Büdcə, həcm, hədəflər və kommunikasiya üzrə təsdiqləmə səlahiyyəti kimdədir?', 'İki tərəf arasında fikir ayrılığı olduqda kim qərar verəcək?']],
+      ['4.4 Fiziki məkan və tikinti', 3, ['Texnopark üçün ayrılan ərazi və binalar dəqiqləşibmi?', 'Tikintisi davam edən bina məhz hansı məqsəd üçün nəzərdə tutulub?', 'O binada texnopark üçün nə qədər sahə ayrılacaq?', 'İlkin memarlıq konsepsiyası təsdiqlənib, yoxsa variantdır?', 'Birinci mərhələnin istifadəyə verilməsi üçün tarix varmı? Bu tarix nə qədər əsaslandırılıb?', 'Tikinti, layihələndirmə, təchizat və istismar kimə aiddir?', 'İcazələr və texniki şərtlərin vəziyyəti nədir?', 'Rezidentlərin texniki tələbləri dizayna daxil edilibmi?']],
+      ['4.5 Hüquqi status və rezidentlik', 2, ['Layihə mövcud texnopark mexanizmi çərçivəsində fəaliyyət göstərəcək, yoxsa ayrıca hüquqi/institusional model tələb olunur?', 'Ərazi və operatorla bağlı hansı hüquqi qərarlar lazımdır?', 'Rezident statusunu kim və hansı qaydada verəcək?', 'Ərazidə yerləşən hər bir şirkət status ala bilərmi, yoxsa əlavə meyarlar var?', 'Rezidentlik statusu ilə icarə müqaviləsi arasındakı əlaqə necə olacaq?', 'Xarici şirkətlərin qeydiyyatı və fəaliyyəti ilə bağlı hansı tələblər var?', 'Tərəflər, operator və rezident arasında hansı müqavilələr lazımdır?', 'Məlumatların qorunması, əmək münasibətləri və miqrasiya üzrə hansı tələblər tətbiq edilir?', 'Yeni qüvvəyə minən güzəştlərin konkret şərtləri və bu modelə tətbiqi hüquq/vergi komandası tərəfindən təsdiqlənibmi?']],
+      ['4.6 Maliyyə və biznes modeli', 4, ['Hansı xərcləri hansı tərəf qarşılayır?', 'Dövlət və ya başqa mənbələrdən maliyyələşmə nəzərdə tutulurmu?', 'Təsdiqlənmiş büdcə varmı?', 'Operator necə gəlir əldə edəcək?', 'İcarə qiymətləri və xidmət haqları necə müəyyən ediləcək?', 'Bizim üçün maliyyə öhdəliyi yaranırmı?', 'Aşağı, orta və yüksək doluluq ssenarilərində model necə işləyir?', 'Birinci mərhələnin fəaliyyətə başlaması üçün minimum hansı resurslar lazımdır?']],
+      ['4.7 Rezidentlərin cəlbi və bazar tələbi', 5, ['Hədəflənən ölkələr və şirkət kateqoriyaları müəyyən edilibmi?', 'Artıq danışıq aparılan şirkətlər varmı?', 'Hər hansı şirkətin maraq məktubu və ya başqa yazılı niyyəti varmı?', 'Şirkətlər niyə məhz bura gəlməlidir?', 'Onların əsas tələbləri nədir: vergi mühiti, müştəriyə çıxış, kadrlar, regional bazar, infrastruktur, yaşayış?', 'Ərazinin şəhər mərkəzinə məsafəsi və gündəlik gediş-gəliş qərara necə təsir edəcək?', 'Əvvəlcə bir neçə böyük anchor tenant cəlb etmək planlaşdırılırmı?', 'Yerli və xarici şirkətlər arasında əməkdaşlıq necə qurulacaq?', 'Yalnız qeydiyyatdan keçən deyil, real əməliyyat quran şirkətləri necə fərqləndirəcəyik?']],
+      ['4.8 Soft Landing və gündəlik əməliyyatlar', 6, ['Xarici şirkət ilk dəfə kimə müraciət edir?', 'Biznes, hüquq, vergi və məkan barədə məlumatı hansı komanda verir?', 'Kommersiya təklifini kim təsdiqləyir?', 'Qeydiyyat, bank, miqrasiya və digər prosedurların hər birinə kim cavabdehdir?', 'Məkan nə vaxt istifadəyə hazırdır?', 'Şirkətlə davamlı kim işləyir?']]
+    ];
+    QB.forEach(function (s) { s[2].forEach(function (q, i) { add('q', { sec: s[0], no: i + 1, t: q, ws: W(s[1]), st: 'open' }); }); });
+    [['Layihə üzrə mənim mandatım: bütün təşəbbüsü, yoxsa yalnız bizim öhdəliklərimizi və tərəfdaşla koordinasiyanı idarə edirəm?', 1, 'Sponsor'], ['İdarəetmə modeli: birgə Steering Committee və onun altında işçi qrup', 1, 'Sponsor'], ['Hüquqi və institusional model', 2, ''], ['Birinci mərhələnin həcmi, resursları və icra planı', 1, 'Steering Committee'], ['Xərclərin tərəflər arasında bölgüsü', 4, '']]
+      .forEach(function (d) { add('dec', { t: d[0], ws: W(d[1]), by: d[2], st: 'pend', sc: d[2] === 'Steering Committee' }); });
+    [['Tərəflərin məqsədləri fərqli başa düşməsi', 'Sonradan istiqamət və prioritet mübahisələri', 'Birgə məqsəd və nəticələri yazılı razılaşdırmaq', 1], ['Tərəflər arasında rol bölgüsünün qeyri-müəyyənliyi', 'İşlərin sahibsiz qalması və ya təkrarlanması', 'Öhdəlik cədvəli və RACI hazırlamaq', 1], ['Hüquqi modelin gec dəqiqləşməsi', 'Rezidentlərə verilən vədlərin və açılışın gecikməsi', 'Hüquqi sualları erkən mərhələdə ekspertlərə yönləndirmək', 2], ['İnfrastrukturla bazar tələbinin uyğun gəlməməsi', 'Hazır sahəyə tələbin aşağı olması', 'Şirkətlərlə erkən görüşlər keçirmək', 3], ['Tikinti qrafikinin dəyişməsi', 'Şirkətlərin köçmə tarixinin gecikməsi', 'Mərhələli plan və alternativ yerləşmə imkanını araşdırmaq', 3], ['Rezident xidmətlərinin sahibi olmaması', 'Xarici şirkətlərin prosesdə ilişməsi', 'Xidmət kataloqu və cavabdehləri müəyyənləşdirmək', 6], ['Maliyyə modelinin qeyri-müəyyənliyi', 'Resurs çatışmazlığı və ya dayanıqsız fəaliyyət', 'Xərc bölgüsü və ssenariləri hazırlamaq', 4], ['Şirkət sayına fokuslanıb real fəaliyyəti ölçməmək', 'Göstəricilər yaxşı görünsə də faktiki iqtisadi təsirin zəif olması', 'Real fəaliyyət və nəticə KPI-ları müəyyən etmək', 8], ['İctimai elanlarla real hazırlıq arasında fərq', 'Gözləntilərin idarə edilməməsi', 'Vədləri, təsdiqli məlumatları və açıq məsələləri ayrıca izləmək («Elan · variant · təsdiq» reyestri)', 8]]
+      .forEach(function (r) { add('raid', { rt: 'R', t: r[0], eff: r[1], act: r[2], ws: W(r[3]), st: 'open', prob: '', imp: '' }); });
+    [['Tərəflərin «texnopark» dedikdə eyni şeyi nəzərdə tutduğu', 1], ['Rezidentlərin ehtiyacları bəlli olmadan məkanın bütün tələblərini bağlamaq mümkün deyil — infrastruktur planı ilə paralel getməlidir', 3]]
+      .forEach(function (r, i) { add('raid', { rt: i ? 'D' : 'A', t: r[0], ws: W(r[1]), st: 'open' }); });
+    add('dep', { t: 'Hədəf şirkətlərin texniki ehtiyacları (enerji, rabitə, sahə bölgüsü) dizayna daxil edilsin', from: W(5), ws: W(3), st: 'na' });
+    add('dep', { t: 'Hüquqi model və rezidentlik qaydası — kommersiya təklifi və xidmət kataloqu üçün', from: W(2), ws: W(6), st: 'na' });
+    add('dep', { t: 'Xərc bölgüsü və ssenarilər — icarə qiyməti və birinci mərhələnin həcmi üçün', from: W(4), ws: W(1), st: 'na' });
+    var PH = [
+      [1, ['Tərəflərin gözləntiləri', 'Mövcud sənədlər və razılaşmalar', 'İlkin iş modeli', 'Bazar tələbinin yoxlanması', 'Açıq qərarların müəyyənləşdirilməsi'], 'Keçid qərarı: tərəflər hansı modeli daha detallı işləyəcəkləri barədə razılığa gəlirlər'],
+      [2, ['Hüquqi və idarəetmə modeli', 'Maliyyə və kommersiya modeli', 'Birinci mərhələnin həcmi', 'İnfrastruktur və xidmət tələbləri', 'Rezidentlərin cəlbi planı', 'Əsas resurs və tarixlərin dəqiqləşdirilməsi'], 'Keçid qərarı: birinci mərhələnin həcmi, resursları və icra planı təsdiqlənir'],
+      [3, ['Məkanın hazırlanması', 'Əməliyyat və xidmət proseslərinin qurulması', 'Şirkətlərlə danışıqlar', 'Tərəfdaşların cəlbi', 'Komandanın və sistemlərin hazırlanması'], 'Keçid: birinci mərhələnin qəbul meyarlarına hazırlıq'],
+      [4, ['Məkan təhlükəsiz və istifadəyə hazırdır', 'Zəruri texniki xidmətlər işləyir', 'İdarəetmə və əməliyyat cavabdehləri müəyyən edilib', 'Rezidentlərlə bağlı hüquqi və kommersiya prosesləri işləyir', 'Şirkətlərin müraciət və dəstək mexanizmi hazırdır'], 'Keçid qərarı: qəbul meyarları əsasında birinci mərhələnin fəaliyyətə başlaması'],
+      [5, ['Yeni rezidentlərin cəlbi', 'Növbəti sahələrin açılması', 'Xidmətlərin təkmilləşdirilməsi', 'Ekosistem proqramlarının inkişafı', 'Təsirin ölçülməsi və modelin yenilənməsi'], 'Növbəti mərhələ üzrə qərar']
+    ];
+    PH.forEach(function (p) {
+      p[1].forEach(function (c) { add('gc', { ph: String(p[0]), t: c, ok: false }); });
+      add('ms', { t: p[2], ph: String(p[0]), gate: true, st: 'na', ws: W(1) });
+    });
+    // the first month (a proposed working plan, not an approved schedule)
+    [['1-ci həftə: sponsorla görüş, mandatın dəqiqləşdirilməsi, sənədlərin toplanması, əsas şəxslərin müəyyən edilməsi', 0, 6], ['2-ci həftə: daxildə və tərəfdaşla ayrıca görüşlər; hüquq, tikinti, maliyyə və rezidentlik üzrə ilkin məlumat', 7, 13], ['3-cü həftə: məlumatların müqayisəsi; ziddiyyətlər, risklər, asılılıqlar, qərar ehtiyacları → Current State Assessment və RAID', 14, 20], ['4-cü həftə: birgə iş sessiyası; iş axınları, cavabdehlər, idarəetmə, növbəti 90 gün → yol xəritəsi və qərar paketi', 21, 27]]
+      .forEach(function (m, i) { add('ms', { id: pid + 'm' + (i + 1), t: m[0], ph: '1', s: tdAdd(t0, m[1]), e: tdAdd(t0, m[2]), pct: 0, st: 'plan', ws: W(1), dep: i ? pid + 'm' + i : '' }); });
+    [['build', ['Hüquqi və idarəetmə modelinin təsdiqi', 'Birinci mərhələ üzrə əsas qərarların verilməsi', 'İnfrastruktur mərhələlərinin tamamlanması', 'Rezident xidmətlərinin istifadəyə hazır olması', 'Birinci mərhələ üzrə açılış hazırlığı']],
+     ['attr', ['Əlaqə qurulan hədəf şirkətlərin sayı', 'Aktiv danışıqların sayı və mərhələsi', 'Yazılı maraq və ya niyyət bildirən şirkətlərin sayı', 'Müqavilə bağlayan şirkətlərin sayı', 'Cəlb prosesində mərhələdən mərhələyə keçid faizi']],
+     ['imp', ['Qeydiyyatdan keçən rezident şirkətlərin sayı', 'Real fəaliyyət göstərən rezidentlərin sayı', 'Yaradılan iş yerləri', 'Cəlb edilən investisiya', 'İxrac və yerli biznes əlaqələri (məlumat əldə etmək mümkün olduqda)', 'Universitetlər və yerli şirkətlərlə əməkdaşlıqlar', 'Rezident məmnuniyyəti və qalma göstəricisi']]]
+      .forEach(function (g) { g[1].forEach(function (t, i) { add('kpi', { grp: g[0], t: t, st: 'prop', freq: '30', pair: g[0] === 'imp' && i < 2 ? (i ? 'act' : 'reg') : '' }); }); });
+    [['1', 'Ölkə və texnopark barədə məlumat', 'Şirkət kimə müraciət edir?'], ['2', 'Biznes, hüquq, vergi və məkan barədə məlumat', 'Məlumatı hansı komanda verir?'], ['3', 'Təklif, xərc və şərtlər', 'Kommersiya təklifini kim təsdiqləyir?'], ['4', 'Şirkətin qeydiyyatı', 'Kim cavabdehdir?'], ['4', 'Bank hesabının açılması', 'Kim cavabdehdir?'], ['4', 'Müvəqqəti yaşama icazəsi və miqrasiya', 'Kim cavabdehdir?'], ['4', 'Hüquqi dəstək', 'Kim cavabdehdir?'], ['4', 'Mühasibat dəstəyi', 'Kim cavabdehdir?'], ['5', 'Ofis, internet, giriş', 'Məkan nə vaxt istifadəyə hazırdır?'], ['5', 'Yaşayış və logistika', 'Kim kömək edir?'], ['6', 'Kadr, tərəfdaş və müştəri əlaqələri', 'Şirkətlə davamlı kim işləyir?']]
+      .forEach(function (s) { add('svc', { stage: s[0], t: s[1], q: s[2], st: 'na' }); });
+    ['Elektrik gücü və ehtiyat enerji', 'İnternet bağlantısı və alternativ rabitə xətləri', 'İnformasiya təhlükəsizliyi', 'Yanğın təhlükəsizliyi və giriş-çıxış', 'Ofis sahələrinin bölünməsi və genişlənmə imkanı', 'Görüş otaqları, tədbir və ümumi istifadə sahələri', 'Əlçatanlıq, parkinq və nəqliyyat', 'İlboyu işləmək üçün xidmətlər', 'Binaların təhvil və istifadəyə qəbul meyarları']
+      .forEach(function (t) { add('inf', { t: t, st: 'na' }); });
+    [['Sponsor (bizim tərəfdə)', 'Strateji gözləntilər, mandat', '3', '3'], ['Rəhbərlik', 'Əsas qərarlar', '3', '2'], ['Mövcud texnopark / rezidentlik komandası', 'Mövcud mexanizmlər və təcrübə', '2', '3'], ['Tərəfdaşın layihə komandası', 'Gözləntilər və faktiki hazırlıq', '3', '3'], ['Hüquq komandası', 'Hüquqi model, memorandumun qiymətləndirilməsi', '2', '2'], ['Maliyyə komandası', 'Maliyyə öhdəlikləri və model', '2', '2'], ['Nazirlik və digər dövlət qurumları', 'Rezidentlik, miqrasiya, vergi', '3', '1'], ['Universitetlər', 'Ekosistem, kadr', '1', '2'], ['İnvestorlar', 'Ekosistem, maliyyə', '2', '1']]
+      .forEach(function (s) { add('sh', { t: s[0], role: s[1], inf: s[2], int: s[3], freq: '30' }); });
+    [['Memorandumun tam mətni', 'doc', 'İlk iş: hər öhdəliyi ayrıca «Öhdəliklər» reyestrinə çıxarmaq'], ['Mövcud konsepsiya və təqdimatlar', 'doc', ''], ['Rəhbərlik üçün hazırlanmış qeydlər', 'doc', ''], ['Əvvəlki görüşlərin protokolları', 'doc', ''], ['Hədəflər və ilkin KPI-lar (varsa)', 'doc', ''], ['Master plan, bina planları, tikinti qrafiki, mərhələləndirmə, sahələr bölgüsü', 'doc', ''], ['Project Brief / Charter (2–4 səhifə)', 'out', 'Məqsəd, həcm, sponsorluq və səlahiyyətlər'], ['Current State Assessment (cədvəl + qısa nəticələr)', 'out', 'Hansı mövzuda nə məlumdur, nə çatışmır'], ['Stakeholder Map', 'out', 'Kim qərar verir, kim icra edir, kimə məlumat verilir'], ['Workstream Structure (1 səhifə)', 'out', 'İş axınları və məsul şəxslər'], ['RACI (əsas qərar və nəticələr üzrə)', 'out', 'Kim icra edir, kim cavabdehdir, kimlə məsləhətləşilir'], ['90 günlük fəaliyyət planı', 'out', 'İş, cavabdeh, tarix, nəticə'], ['Texnopark rezidentliyi ilə bağlı qüvvədə olan və qüvvəyə minəcək normalar', 'act', 'Güzəştlərin şərtləri hüquq/vergi komandası ilə təsdiqlənməlidir']]
+      .forEach(function (d) { add('doc', { t: d[0], dk: d[1], st: d[1] === 'act' ? 'need' : d[1] === 'out' ? 'need' : 'need', note: d[2] }); });
+    [['30', 'Sponsorla görüş; bir səhifəlik ilkin mandat (sponsor, məqsəd, rolum, əsas tərəflər, ilk gözləntilər)', 'Kimlərlə işləyəcəyim və ilkin sənədlərin siyahısı', 3], ['30', 'Memorandumu və mövcud materialları toplamaq', '', 5], ['30', 'Hər iki tərəfdə əsas məsul şəxsləri müəyyən etmək', '', 7], ['30', '2–3 həftəlik Current State Assessment planı və icrası', 'Cari vəziyyət, açıq suallar və ilkin RAID', 21], ['30', 'Birgə iş sessiyası; rəhbərliyə ilkin yol xəritəsi və qərar paketi', 'Növbəti 90 günün yol xəritəsi', 28], ['60', 'Steering Committee və işçi qrupun ritmini işə salmaq', 'Ayda bir SC, həftədə bir işçi qrup', 45], ['60', 'Hüquqi, maliyyə və birinci mərhələnin həcmi üzrə qərar paketlərini hazırlamaq', '', 55], ['60', 'Resident Journey və xidmət kataloqunun ilk versiyası', '', 60], ['90', 'Faza 1 keçid qərarına hazırlıq: meyarlar və sübutlar', 'Faza 1 keçid qərarı', 80], ['90', 'Baza planını (baseline) təsbit etmək və KPI-ları razılaşdırmaq', '', 90]]
+      .forEach(function (m) { add('my', { per: m[0], t: m[1], out: m[2], due: tdAdd(t0, m[3]), ok: false }); });
+    return R;
+  }
+  function pgCreate(o) {
+    var pid = 'p' + Date.now().toString(36);
+    var prog = { id: pid, k: 'prog', p: pid, t: o.t || T('Yeni proqram', 'New programme'), lab: o.lab || '', org: o.org || '', start: o.start || today(), goal: '', status: T('Layihə elan edilib. Hazırda təsdiqlənmiş həcm, tərəflərin öhdəlikləri, qərarvermə modeli, maliyyələşmə və mərhələli icra planı dəqiqləşdirilir.', 'The programme is announced. The confirmed scope, obligations, decision model, funding and phased plan are being clarified.'), phase: '1', sc: '30', wg: '7', rvAt: '', hist: [] };
+    pgAdd([prog].concat(pgTemplate(pid, o))); return prog;
+  }
+
+  /* ── the attention engine ── */
+  var PG_RULES = {
+    late: ['Vaxtı keçib', 'Overdue', 'r'], gate: ['Keçid qərarı yaxınlaşır, meyarlar tam deyil', 'Gate coming, criteria incomplete', 'r'], red: ['Qırmızı risk, tədbiri yoxdur', 'Red risk without an action', 'r'], tasks: ['Əlaqəli iş gecikir', 'Linked task overdue', 'r'],
+    soon: ['7 gün ərzində', 'Due within 7 days', 'a'], noown: ['Sahibi yoxdur', 'No owner', 'a'], nodate: ['Qərarın tarixi yoxdur', 'Decision without a need-by date', 'a'], rv: ['Baxış vaxtıdır', 'Review due', 'a'], slip: ['Baza planından sürüşüb', 'Slipped against the baseline', 'a'], depc: ['Asılılıq ziddiyyəti', 'Dependency conflict', 'a'],
+    stale: ['Əlaqə köhnəlib', 'Contact gone stale', 'a'], kpi: ['KPI məlumatı köhnəlib', 'KPI data stale', 'a'], nosrc: ['Mənbəsiz iddia', 'Claim without a source', 'a'], nonx: ['İş axını natamamdır', 'Workstream incomplete', 'a'], amber: ['Sarı / qırmızı vəziyyət', 'Amber / red status', 'a'], empty: ['Reyestr boşdur', 'Register is empty', 'a'], mandate: ['Mandat tam deyil', 'Mandate incomplete', 'a'], gov: ['İdarəetmə ritmi pozulub', 'Governance rhythm broken', 'a'], week: ['Həftəlik baxış edilməyib', 'Weekly review not done', 'a'],
+    na: ['Qiymətləndirilməyib / məlumat gözlənilir', 'Not assessed / waiting for data', 'g'], nomet: ['Heç əlaqə saxlanılmayıb', 'Never contacted', 'g'], undated: ['Tarixsiz plan elementləri', 'Plan items without dates', 'g'], unconf: ['Hələ təsdiqlənməyən iddialar', 'Claims not yet confirmed', 'g'], nokpi: ['KPI dəyəri yoxdur', 'KPI without a value', 'g']
+  };
+  var PG_MANDATE = [['m_sponsor', 'Sponsor kimdir?', 'Who is the sponsor?'], ['m_goal', 'Məndən gözlənilən nəticə', 'The result expected from me'], ['m_owner', 'Layihənin bütöv sahibi (biz, tərəfdaş, birgə)', 'Overall owner (us, partner, joint)'], ['m_role', 'Mənim rolum hansı hissələri əhatə edir', 'What my role covers'], ['m_out', 'Mənim rolum nəyi əhatə etmir', 'What my role does not cover'], ['m_decide', 'Özüm verə biləcəyim qərarlar', 'Decisions I can make myself'], ['m_esc', 'Eskalasiya etməli olduğum qərarlar', 'Decisions I must escalate'], ['m_cp', 'Qarşı tərəfdə əsas əlaqələndiricim', 'My main counterpart'], ['m_fixed', 'Artıq verilmiş və dəyişdirilməsi çətin sözlər, tarixlər, öhdəliklər', 'Promises, dates and commitments already made'], ['m_3m', 'İlk 3 ayda rəhbərliyin görmək istədiyi nəticə', 'What leadership wants to see in 3 months'], ['m_ok', 'Mandat təsdiqlənib (tarix)', 'Mandate agreed on (date)']];
+  function pgAttention(pid) {
+    var P = pgProgOf(pid); if (!P) return [];
+    var t = today(), wk = tdAdd(t, 7), out = [], R = pgOf(pid), byId = {}; R.forEach(function (r) { byId[r.id] = r; });
+    var push = function (rule, r, extra, sev) { out.push({ rule: rule, sev: sev || PG_RULES[rule][2], id: r ? r.id : '', k: r ? r.k : '', t: r ? r.t : '', x: extra || '' }); };
+    var agg = {};
+    var aggr = function (rule, k) { var key = rule + ':' + k; agg[key] = (agg[key] || 0) + 1; };
+    R.forEach(function (r) {
+      if (r.k === 'prog' || r.k === 'gc') return;
+      var closed = pgClosed(r), due = pgDue(r);
+      if (!closed && due) { if (due < t) push('late', r, pgDays(due, t) + T(' gün', ' days')); else if (due <= wk) push('soon', r, tdShort(due)); }
+      if (!closed && r.rv && r.rv <= t) push('rv', r, tdShort(r.rv));
+      var noOwn = !closed && !String(r.k === 'dec' ? (r.by || r.own || '') : (r.own || '')).trim();
+      if (noOwn && (r.k === 'ob' || r.k === 'dec' || (r.k === 'kpi' && r.st === 'agreed') || (r.k === 'raid' && pgScore(r) >= 15))) push('noown', r);
+      else if (noOwn && { raid: 1, ms: 1, dep: 1, svc: 1, q: 1, inf: 1 }[r.k]) aggr('noown', r.k);
+      if (r.k === 'ws') {
+        var miss = []; if (!String(r.own || '').trim()) miss.push(T('rəhbəri yoxdur', 'no lead')); if (!String(r.nx || '').trim()) miss.push(T('növbəti addım yoxdur', 'no next step')); if ((r.rag || 'na') === 'na') miss.push(T('qiymətləndirilməyib', 'not assessed'));
+        if (r.rag === 'a' || r.rag === 'r') push('amber', r, pgOptName('rag', r.rag) + (miss.length ? ' · ' + miss.join(', ') : ''), r.rag === 'r' ? 'r' : 'a'); else if (miss.length) push('nonx', r, miss.join(', '));
+      }
+      if ((r.k === 'ob' || r.k === 'dep' || r.k === 'svc' || r.k === 'inf' || r.k === 'ms') && (r.st || 'na') === 'na') aggr('na', r.k);
+      if (r.k === 'ob' && r.st === 'risk') push('amber', r, pgOptName('ob', 'risk'));
+      if (r.k === 'dep' && r.st === 'risk') push('amber', r, pgOptName('dep', 'risk'));
+      if (r.k === 'raid' && r.st !== 'closed') {
+        var sc = pgScore(r);
+        if (r.rt === 'R' && !sc) aggr('na', 'raid');
+        if (sc >= 15 && !String(r.act || '').trim()) push('red', r, T('bal ', 'score ') + sc);
+        else if (sc >= 15) push('amber', r, T('qırmızı risk, bal ', 'red risk, score ') + sc, 'a');
+        if (r.rt === 'I' && !r.due) push('nodate', r, T('problemin həll tarixi yoxdur', 'no date to resolve'), 'a');
+      }
+      if (r.k === 'dec' && r.st === 'pend' && !r.need) push('nodate', r);
+      if (r.k === 'ms') {
+        if (!r.s || !r.e) { if (r.st !== 'done') aggr('undated', 'ms'); }
+        else {
+          if (r.be && r.e > r.be && r.st !== 'done') push('slip', r, '+' + pgDays(r.be, r.e) + T(' gün', ' days'));
+          var d = r.dep && byId[r.dep]; if (d && d.e && r.s && d.e >= r.s && d.st !== 'done' && r.st !== 'done') push('depc', r, T('«', '“') + d.t.slice(0, 40) + T('» ', '” ') + tdShort(d.e) + T(' bitir, bu isə ', ' ends, this starts ') + tdShort(r.s));
+          if (r.s < t && r.st === 'plan' && r.e >= t) push('soon', r, T('başlamalı idi', 'should have started'), 'a');
+        }
+        if (r.gate && r.e && r.st !== 'done') {
+          var gcs = R.filter(function (g) { return g.k === 'gc' && g.ph === r.ph; }), okN = gcs.filter(function (g) { return g.ok; }).length, left = pgDays(t, r.e);
+          if (left <= 21 && okN < gcs.length) push('gate', r, left + T(' gün · meyarlar ', ' days · criteria ') + okN + ' / ' + gcs.length);
+        }
+      }
+      if (r.k === 'sh') { if (!r.last) aggr('nomet', 'sh'); else if (tdAdd(r.last, +r.freq || 30) < t) push('stale', r, T('son əlaqə ', 'last contact ') + tdShort(r.last)); }
+      if (r.k === 'kpi' && r.st !== 'drop') { if (r.val === '' || r.val == null) aggr('nokpi', 'kpi'); else if (r.st === 'agreed' && r.at && tdAdd(r.at, +r.freq || 30) < t) push('kpi', r, tdShort(r.at)); }
+      if (r.k === 'claim' && !closed) { if (!String(r.src || '').trim()) push('nosrc', r); aggr('unconf', 'claim'); }
+    });
+    pgLinked(pid).forEach(function (x) { if (tdLive(x) && tdLate(x)) out.push({ rule: 'tasks', sev: 'r', id: x.id, k: 'task', t: x.t, x: tdDueTxt(x) }); });
+    if (!pgOf(pid, 'ob').length) out.push({ rule: 'empty', sev: 'a', id: '', k: 'ob', t: T('Öhdəliklər reyestri boşdur — memorandumdakı hər öhdəliyi ayrıca sətrə çıxarın', 'The obligations register is empty — put each memorandum obligation on its own row'), x: '' });
+    if (!pgOf(pid, 'claim').length) out.push({ rule: 'empty', sev: 'a', id: '', k: 'claim', t: T('«Elan · variant · təsdiq» reyestri boşdur — açıq elanlardakı rəqəm və vədləri qeyd edin', 'The claims register is empty — record the figures and promises from public announcements'), x: '' });
+    var mN = PG_MANDATE.filter(function (m) { return String(P[m[0]] || '').trim(); }).length;
+    if (mN < PG_MANDATE.length) out.push({ rule: 'mandate', sev: 'a', id: pid, k: 'mandate', t: T('Mandat kartı: ', 'Mandate card: ') + mN + ' / ' + PG_MANDATE.length + T(' sahə doldurulub', ' fields filled'), x: '' });
+    var M = pgMeets(pid), lastSC = M.filter(function (m) { return m.kind === 'sc' && m.d <= t; }).pop(), nextSC = M.filter(function (m) { return m.kind === 'sc' && m.d > t; })[0], lastWG = M.filter(function (m) { return m.kind === 'wg' && m.d <= t; }).pop(), nextWG = M.filter(function (m) { return m.kind === 'wg' && m.d >= t; })[0];
+    if (!nextSC && (!lastSC || tdAdd(lastSC.d, +P.sc || 30) <= tdAdd(t, 7))) out.push({ rule: 'gov', sev: 'a', id: '', k: 'gov', t: T('Steering Committee: növbəti görüş planlaşdırılmayıb', 'Steering Committee: no next meeting planned'), x: lastSC ? T('sonuncu ', 'last ') + tdShort(lastSC.d) : T('hələ olmayıb', 'none yet') });
+    if (!nextWG && (!lastWG || tdAdd(lastWG.d, +P.wg || 7) <= t)) out.push({ rule: 'gov', sev: 'a', id: '', k: 'gov', t: T('İşçi qrup: bu həftə görüş yoxdur', 'Working group: no meeting this week'), x: lastWG ? T('sonuncu ', 'last ') + tdShort(lastWG.d) : T('hələ olmayıb', 'none yet') });
+    if (!P.rvAt || tdAdd(P.rvAt, 7) <= t) out.push({ rule: 'week', sev: 'a', id: pid, k: 'review', t: T('Həftəlik baxış', 'Weekly review'), x: P.rvAt ? T('sonuncu ', 'last ') + tdShort(P.rvAt) : T('hələ edilməyib', 'not done yet') });
+    Object.keys(agg).forEach(function (key) { var p = key.split(':'), reg = PG_REG[p[1]]; out.push({ rule: p[0], sev: PG_RULES[p[0]][2], id: '', k: p[1], t: (reg ? T(reg.n[0], reg.n[1]) : p[1]) + ': ' + agg[key], x: '', n: agg[key], agg: 1 }); });
+    var rank = { r: 0, a: 1, g: 2 };
+    return out.sort(function (a, b) { return rank[a.sev] - rank[b.sev]; });
+  }
+  function pgAttCount(pid) { var A = pgAttention(pid), o = { r: 0, a: 0, g: 0 }; A.forEach(function (x) { o[x.sev] += x.agg && x.sev === 'g' ? x.n : 1; }); return o; }
+  function pgAttTotal() { var n = 0; pgProgs().forEach(function (P) { n += pgAttCount(P.id).r; }); return n; }
+
+  /* ── small pieces ── */
+  function pgChip(set, v, cls) { var n = pgOptName(set, v); return n ? '<span class="pgst pgst--' + esc(String(v || 'na')) + (cls ? ' ' + cls : '') + '">' + esc(n) + '</span>' : ''; }
+  function pgRagDot(v) { return '<i class="pgdot pgdot--' + esc(v || 'na') + '"></i>'; }
+  function pgGoBtn(pid, tab, reg, rid, label, cls) { return '<button type="button" class="' + (cls || 'pglink') + '" data-pggo="' + pid + '" data-tab="' + (tab || '') + '" data-reg="' + (reg || '') + '" data-rid="' + (rid || '') + '">' + label + '</button>'; }
+
+  /* ── the list page (#proqram) ── */
+  function pgListView() {
+    var L = pgProgs();
+    var cards = L.map(function (P) {
+      var c = pgAttCount(P.id), ws = pgWsList(P.id), dec = pgOf(P.id, 'dec').filter(function (d) { return d.st === 'pend'; }).length;
+      return '<a class="bt pgcard" href="#pg-' + P.id + '"><span class="bt__lab">' + esc((P.org ? P.org + ' · ' : '') + pgOptName('ph', P.phase || '1')) + '</span><b class="pgcard__t">' + esc(P.t) + '</b>' +
+        '<span class="pgcard__ws">' + ws.map(function (w) { return pgRagDot(w.rag) ; }).join('') + '</span>' +
+        '<span class="pgcard__n"><span class="is-r">' + c.r + T(' kritik', ' critical') + '</span><span class="is-a">' + c.a + T(' diqqət', ' attention') + '</span><span>' + dec + T(' qərar gözləyir', ' decisions pending') + '</span></span></a>';
+    }).join('');
+    return '<div class="col col--wide pgpage">' + heroHead({ lab: T('Portfel · proqramlar', 'Portfolio · programmes'), title: T('Proqramlar', 'Programmes'), lede: esc(T('Böyük təşəbbüslər üçün idarəetmə paneli: iş axınları, qərarlar, RAID, Gantt, keçid qərarları, KPI-lar və heç nəyi gözdən qaçırmamaq üçün diqqət siyahısı.', 'A cockpit for large initiatives: workstreams, decisions, RAID, Gantt, gates, KPIs and an attention list so nothing slips.')),
+      numLab: T('Kritik siqnallar', 'Critical signals'), num: pgAttTotal(), bars: L.slice(0, 4).map(function (P) { var c = pgAttCount(P.id); return [P.lab || P.t, c.r + c.a, 0, c.r ? 'is-hot' : '']; }) }) + pfTabs('pg') +
+      (L.length ? '<div class="pggrid">' + cards + '</div>' : '') +
+      '<section class="sec lite pgnew"><h3 class="mth">' + ic('plus', 16) + T('Yeni proqram şablondan', 'A new programme from the template') + '</h3><p class="tdxs__p">' + T('Şablon: 8 iş axını, cari vəziyyət sualları (4.1–4.8), 5 faza və keçid meyarları, ilkin risklər, KPI-lar, Resident Journey, infrastruktur siyahısı, 30/60/90 planı və lazım olan sənədlər. Hamısı «qiymətləndirilməyib» statusu ilə başlayır.', 'The template: 8 workstreams, current-state questions (4.1–4.8), 5 phases with gate criteria, starter risks, KPIs, the resident journey, an infrastructure checklist, a 30/60/90 plan and the documents you need. Everything starts as “not assessed”.') + '</p>' +
+      '<form class="pgnewf" id="pg-new" autocomplete="off"><label class="tdf"><span>' + T('Ad', 'Name') + '</span><input type="text" name="t" required placeholder="' + T('məs. Texnopark layihəsi', 'e.g. Technology park') + '"></label><label class="tdf"><span>' + T('Qısa ad', 'Short name') + '</span><input type="text" name="lab" placeholder="TP"></label><label class="tdf"><span>' + T('Tərəflər', 'Parties') + '</span><input type="text" name="org" placeholder="' + T('məs. İRİA × tərəfdaş', 'e.g. us × partner') + '"></label><label class="tdf"><span>' + T('Başlanğıc', 'Start') + '</span><input type="date" name="start" value="' + today() + '"></label><button type="submit" class="btn btn--pri">' + ic('plus', 16) + T('Yarat', 'Create') + '</button></form></section></div>';
+  }
+
+  /* ── one programme (#pg-<id>) ── */
+  var PG_TABS = [['cockpit', 'layout-grid', 'Kokpit', 'Cockpit'], ['att', 'radar', 'Diqqət', 'Attention'], ['plan', 'milestone', 'Plan və Gantt', 'Plan and Gantt'], ['reg', 'table-2', 'Reyestrlər', 'Registers'], ['gov', 'landmark', 'İdarəetmə', 'Governance'], ['rep', 'file-text', 'Status və ixrac', 'Status and export']];
+  function pgView(pid) {
+    var P = pgProgOf(pid); if (!P) return '<div class="col"><div class="emptybox">' + T('Proqram tapılmadı.', 'Programme not found.') + ' <a href="#proqram">' + T('Proqramlar', 'Programmes') + '</a></div></div>';
+    var c = pgAttCount(pid), tab = pgUi.tab;
+    if (pgUi.rv) return '<div class="col col--wide pgpage">' + pgReview(P) + '</div>';
+    var head = '<a class="bk libback" href="#proqram">' + ic('chevron-left', 16) + T('Proqramlar', 'Programmes') + '</a>' + heroHead({ lab: (P.org ? P.org + ' · ' : '') + pgOptName('ph', P.phase || '1'), title: P.t, lede: esc(P.status || ''),
+      extra: '<div class="bt__acts"><button type="button" class="btn btn--pri" data-pgrv="' + pid + '">' + ic('check-check', 16) + T('Həftəlik baxışa başla', 'Start the weekly review') + '</button><button type="button" class="btn" data-pgtab="rep">' + ic('file-text', 16) + T('Status', 'Status') + '</button></div>',
+      numLab: T('Diqqət tələb edir', 'Needs attention'), num: c.r + c.a, bars: [[T('Kritik', 'Critical'), c.r, 0, c.r ? 'is-hot' : ''], [T('Diqqət', 'Attention'), c.a], [T('Qiymətləndirilməyib', 'Not assessed'), c.g], [T('Qərar gözləyir', 'Decisions pending'), pgOf(pid, 'dec').filter(function (d) { return d.st === 'pend'; }).length], [T('Açıq suallar', 'Open questions'), pgOf(pid, 'q').filter(function (q) { return q.st !== 'ans'; }).length]] });
+    var seg = '<div class="seg seg--pg" role="tablist">' + PG_TABS.map(function (x) { return '<button type="button" role="tab" aria-selected="' + (x[0] === tab) + '" data-pgtab="' + x[0] + '">' + ic(x[1], 15) + esc(T(x[2], x[3])) + (x[0] === 'att' && c.r + c.a ? '<span class="n">' + (c.r + c.a) + '</span>' : '') + '</button>'; }).join('') + '</div>';
+    var body = tab === 'att' ? pgAttView(P) : tab === 'plan' ? pgPlanView(P) : tab === 'reg' ? pgRegView(P) : tab === 'gov' ? pgGovView(P) : tab === 'rep' ? pgRepView(P) : pgCockpit(P);
+    return '<div class="col col--wide pgpage" data-pg="' + pid + '">' + head + seg + '<div class="pgbody">' + body + '</div>' + pgDatalist(pid) + '</div>';
+  }
+  function pgDatalist(pid) { return '<datalist id="pg-ppl">' + pgPeople(pid).map(function (p) { return '<option value="' + esc(p) + '">'; }).join('') + '</datalist>'; }
+
+  /* cockpit: bento tiles */
+  function pgCockpit(P) {
+    var pid = P.id, t = today(), A = pgAttention(pid), ws = pgWsList(pid), R = pgOf(pid);
+    var decs = R.filter(function (d) { return d.k === 'dec' && d.st === 'pend'; }).sort(function (a, b) { return (a.need || '9999') < (b.need || '9999') ? -1 : 1; });
+    var risks = R.filter(function (r) { return r.k === 'raid' && r.st !== 'closed' && (r.rt === 'R' || r.rt === 'I'); }).sort(function (a, b) { return pgScore(b) - pgScore(a); });
+    var ms = R.filter(function (m) { return m.k === 'ms' && m.st !== 'done' && m.e; }).sort(function (a, b) { return a.e < b.e ? -1 : 1; });
+    var gate = R.filter(function (m) { return m.k === 'ms' && m.gate && m.st !== 'done'; }).sort(function (a, b) { return (a.e || '9999') < (b.e || '9999') ? -1 : 1; })[0];
+    var gcs = gate ? R.filter(function (g) { return g.k === 'gc' && g.ph === gate.ph; }) : [], gOk = gcs.filter(function (g) { return g.ok; }).length;
+    var tile = function (cls, lab, inner, go) { return '<section class="bt pgt ' + cls + '"><div class="pgt__h"><span class="bt__lab">' + lab + '</span>' + (go || '') + '</div>' + inner + '</section>'; };
+    var wsT = tile('b12 pgt--ws', T('İş axınları', 'Workstreams'), '<div class="pgws">' + ws.map(function (w) {
+      return '<button type="button" class="pgws__c pgws__c--' + (w.rag || 'na') + '" data-pggo="' + pid + '" data-tab="reg" data-reg="ws" data-rid="' + w.id + '"><span class="pgws__no">' + (w.no || '') + '</span><b>' + esc(w.t) + '</b><span class="pgws__st">' + pgRagDot(w.rag) + esc(pgOptName('rag', w.rag || 'na')) + '</span><small>' + (w.own ? ic('circle-user', 12) + esc(w.own) : '<em>' + T('rəhbəri yoxdur', 'no lead') + '</em>') + '</small><small class="pgws__nx">' + (w.nx ? esc(w.nx) : '<em>' + T('növbəti addım yoxdur', 'no next step') + '</em>') + (w.due ? ' · ' + esc(tdShort(w.due)) : '') + '</small></button>';
+    }).join('') + '</div>');
+    var attT = tile('b7 bt--ink pgt--att', T('Bu həftə diqqət', 'Attention this week'), (A.filter(function (x) { return x.sev !== 'g'; }).slice(0, 7).map(pgAttRow.bind(null, pid)).join('') || '<p class="pgok">' + ic('circle-check', 16) + T('Kritik və diqqət tələb edən siqnal yoxdur.', 'No critical or attention signals.') + '</p>'), pgGoBtn(pid, 'att', '', '', T('Hamısı', 'All') + ic('chevron-right', 14), 'pglink pglink--w'));
+    var gateT = tile('b5 bt--g1 pgt--gate', T('Növbəti keçid qərarı', 'Next gate'), gate ? '<b class="pgbig">' + (gate.e ? (pgDays(t, gate.e) >= 0 ? pgDays(t, gate.e) + T(' gün', ' days') : T('keçib', 'passed')) : T('tarixsiz', 'no date')) + '</b><p>' + esc(gate.t) + '</p><div class="pgmeter"><i style="width:' + (gcs.length ? Math.round(gOk / gcs.length * 100) : 0) + '%"></i></div><small>' + T('Meyarlar: ', 'Criteria: ') + gOk + ' / ' + gcs.length + (gate.e ? ' · ' + esc(tdShort(gate.e)) : ' · ' + T('tarix hələ təyin olunmayıb', 'date not set yet')) + '</small>' : '<p>' + T('Keçid qərarı yoxdur.', 'No gate.') + '</p>', pgGoBtn(pid, 'plan', '', '', ic('chevron-right', 16), 'pglink pglink--w'));
+    var decT = tile('b7 pgt--dec', T('Qərar gözləyən məsələlər', 'Decisions pending') + ' · ' + decs.length, decs.slice(0, 5).map(function (d) {
+      var late = d.need && d.need < t; return '<button type="button" class="pgrow" data-pggo="' + pid + '" data-tab="reg" data-reg="dec" data-rid="' + d.id + '"><b>' + esc(d.t) + '</b><small>' + esc([d.by || T('kim qərar verir — ?', 'who decides — ?'), d.need ? (late ? T('gecikir · ', 'late · ') : '') + tdShort(d.need) : T('tarix yoxdur', 'no date'), d.sc ? 'SC' : ''].filter(Boolean).join(' · ')) + '</small>' + (late ? '<i class="pgflag pgflag--r"></i>' : !d.need ? '<i class="pgflag pgflag--a"></i>' : '') + '</button>';
+    }).join('') || '<p class="pgmut">' + T('Gözləyən qərar yoxdur.', 'Nothing pending.') + '</p>', pgGoBtn(pid, 'reg', 'dec', '', T('Log', 'Log') + ic('chevron-right', 14)));
+    var riskT = tile('b5 pgt--risk', T('Əsas risklər', 'Top risks'), pgMatrix(pid, true) + risks.slice(0, 3).map(function (r) { var s = pgScore(r); return '<button type="button" class="pgrow" data-pggo="' + pid + '" data-tab="reg" data-reg="raid" data-rid="' + r.id + '"><b>' + esc(r.t) + '</b><small>' + (s ? T('bal ', 'score ') + s : T('qiymətləndirilməyib', 'not assessed')) + (r.own ? ' · ' + esc(r.own) : '') + '</small><i class="pgflag pgflag--' + (s >= 15 ? 'r' : s >= 8 ? 'a' : s ? 'g' : 'n') + '"></i></button>'; }).join(''), pgGoBtn(pid, 'reg', 'raid', '', 'RAID' + ic('chevron-right', 14)));
+    var msT = tile('b7 pgt--ms', T('Yaxın plan elementləri', 'Coming plan items'), ms.slice(0, 5).map(function (m) { var late = m.e < t; return '<button type="button" class="pgrow" data-pggo="' + pid + '" data-tab="plan" data-reg="ms" data-rid="' + m.id + '"><b>' + (m.gate ? '◆ ' : '') + esc(m.t) + '</b><small>' + esc(tdShort(m.s || m.e) + ' – ' + tdShort(m.e)) + ' · ' + (+m.pct || 0) + '%' + (m.be && m.e > m.be ? ' · ' + T('sürüşüb +', 'slipped +') + pgDays(m.be, m.e) : '') + '</small>' + (late ? '<i class="pgflag pgflag--r"></i>' : '') + '</button>'; }).join('') || '<p class="pgmut">' + T('Tarixli plan elementi yoxdur.', 'No dated plan items.') + '</p>', pgGoBtn(pid, 'plan', '', '', 'Gantt' + ic('chevron-right', 14)));
+    var kpiT = tile('b5 bt--grad pgt--kpi', T('Qeydiyyat və real fəaliyyət', 'Registered vs really operating'), pgPair(pid), pgGoBtn(pid, 'reg', 'kpi', '', ic('chevron-right', 16), 'pglink pglink--w'));
+    var cl = R.filter(function (x) { return x.k === 'claim'; }), cN = function (l) { return cl.filter(function (x) { return x.lvl === l; }).length; };
+    var qs = R.filter(function (x) { return x.k === 'q'; }), qA = qs.filter(function (x) { return x.st === 'ans'; }).length, qP = qs.filter(function (x) { return x.st === 'part'; }).length;
+    var factT = tile('b7 pgt--facts', T('Nə məlumdur, nə təsdiqlənib', 'What is known and confirmed'), '<div class="pgfacts"><div><b>' + qA + '<small>/' + qs.length + '</small></b><span>' + T('cari vəziyyət sualı cavablanıb', 'current-state questions answered') + (qP ? ' · ' + qP + T(' qismən', ' partly') : '') + '</span><div class="pgmeter pgmeter--b"><i style="width:' + (qs.length ? Math.round((qA + qP / 2) / qs.length * 100) : 0) + '%"></i></div></div>' +
+      '<div><b>' + cN('tesdiq') + '<small>/' + cl.length + '</small></b><span>' + T('iddia sənədlə təsdiqlənib', 'claims confirmed by a document') + '</span><div class="pgstack">' + [['tesdiq', cN('tesdiq')], ['var', cN('var')], ['elan', cN('elan')], ['yox', cN('yox')]].map(function (x) { return x[1] ? '<i class="pgstack--' + x[0] + '" style="flex:' + x[1] + '" title="' + esc(pgOptName('lvl', x[0]) + ': ' + x[1]) + '"></i>' : ''; }).join('') + '</div></div>' +
+      '<div><b>' + R.filter(function (x) { return x.k === 'ob' && x.st === 'done'; }).length + '<small>/' + R.filter(function (x) { return x.k === 'ob'; }).length + '</small></b><span>' + T('öhdəlik icra olunub', 'obligations fulfilled') + '</span></div>' +
+      '<div><b>' + PG_MANDATE.filter(function (m) { return String(P[m[0]] || '').trim(); }).length + '<small>/' + PG_MANDATE.length + '</small></b><span>' + T('mandat sahəsi', 'mandate fields') + '</span></div></div>', pgGoBtn(pid, 'reg', 'q', '', T('Suallar', 'Questions') + ic('chevron-right', 14)));
+    var shs = R.filter(function (x) { return x.k === 'sh'; }), stale = shs.filter(function (s) { return s.last && tdAdd(s.last, +s.freq || 30) < t; }), never = shs.filter(function (s) { return !s.last; });
+    var shT = tile('b5 pgt--sh', T('Maraqlı tərəflər', 'Stakeholders'), '<div class="pgfacts pgfacts--2"><div><b>' + stale.length + '</b><span>' + T('əlaqə köhnəlib', 'contact gone stale') + '</span></div><div><b>' + never.length + '</b><span>' + T('heç əlaqə yoxdur', 'never contacted') + '</span></div></div>' + stale.concat(never).slice(0, 3).map(function (s) { return '<button type="button" class="pgrow" data-pggo="' + pid + '" data-tab="reg" data-reg="sh" data-rid="' + s.id + '"><b>' + esc(s.t) + '</b><small>' + (s.last ? T('son əlaqə ', 'last ') + esc(tdShort(s.last)) : T('əlaqə yoxdur', 'no contact')) + '</small></button>'; }).join(''), pgGoBtn(pid, 'reg', 'sh', '', ic('chevron-right', 16)));
+    var tk = pgLinked(pid).filter(tdLive).sort(function (a, b) { return (a.due || '9999') < (b.due || '9999') ? -1 : 1; });
+    var tkT = tile('b12 pgt--tk', T('Proqram üzrə işlərim', 'My programme tasks') + ' · ' + tk.length, tk.length ? '<div class="pgtk">' + tk.slice(0, 8).map(function (x) { return '<button type="button" class="pgrow" data-go-task="' + x.id + '"><b>' + esc(x.t) + '</b><small>' + esc([x.who && !tdMine(x) ? x.who : '', x.due ? tdDueTxt(x) : ''].filter(Boolean).join(' · ')) + '</small>' + (tdLate(x) ? '<i class="pgflag pgflag--r"></i>' : '') + '</button>'; }).join('') + '</div>' : '<p class="pgmut">' + T('Hər qeyddən «İş yarat» ilə tapşırıq yaradın — burada və «İşlər»də görünəcək.', 'Create a task from any record with “Create a task” — it shows here and in “Tasks”.') + '</p>');
+    return '<div class="bento pgbento">' + attT + gateT + wsT + decT + riskT + msT + kpiT + factT + shT + tkT + '</div>';
+  }
+  function pgPair(pid) {
+    var K = pgOf(pid, 'kpi'), reg = K.filter(function (k) { return k.pair === 'reg'; })[0], act = K.filter(function (k) { return k.pair === 'act'; })[0];
+    var v = function (k) { return k && k.val !== '' && k.val != null ? +k.val : null; }, a = v(reg), b = v(act);
+    return '<div class="pgpair"><div><b>' + (a == null ? '—' : a) + '</b><span>' + T('qeydiyyatdan keçib', 'registered') + '</span></div><div><b>' + (b == null ? '—' : b) + '</b><span>' + T('real fəaliyyət göstərir', 'really operating') + '</span></div></div>' +
+      '<small>' + (a && b != null ? T('Real fəaliyyət nisbəti: ', 'Operating share: ') + Math.round(b / a * 100) + '%' : T('Hər iki göstəricini yan-yana izləyin — sayın böyüməsi real təsir demək deyil.', 'Track both side by side — a growing count is not real impact.')) + (reg && reg.at ? ' · ' + esc(tdShort(reg.at)) : '') + '</small>';
+  }
+  function pgMatrix(pid, mini) {
+    var R = pgOf(pid, 'raid').filter(function (r) { return r.st !== 'closed' && pgScore(r); }), cnt = {};
+    R.forEach(function (r) { var k = r.prob + '-' + r.imp; cnt[k] = (cnt[k] || 0) + 1; });
+    var h = '<div class="pgmx' + (mini ? ' pgmx--mini' : '') + '" role="grid" aria-label="' + T('Ehtimal × təsir', 'Probability × impact') + '">';
+    for (var p = 5; p >= 1; p--) { for (var i = 1; i <= 5; i++) { var s = p * i, n = cnt[p + '-' + i] || 0, key = p + '-' + i; h += '<button type="button" class="pgmx__c pgmx--' + (s >= 15 ? 'r' : s >= 8 ? 'a' : 'g') + (pgUi.cell === key ? ' is-on' : '') + '" data-pgcell="' + key + '" data-pg="' + pid + '" title="' + esc(T('Ehtimal ', 'Probability ') + p + ' × ' + T('təsir ', 'impact ') + i + ' = ' + s) + '"' + (n ? '' : ' tabindex="-1"') + '>' + (n || '') + '</button>'; } }
+    return h + '</div>' + (mini ? '' : '<div class="pgmx__ax"><span>↑ ' + T('ehtimal', 'probability') + '</span><span>' + T('təsir', 'impact') + ' →</span></div>');
+  }
+  function pgAttRow(pid, x) {
+    var rl = PG_RULES[x.rule], reg = PG_REG[x.k];
+    var target = x.k === 'task' ? ' data-go-task="' + x.id + '"' : x.k === 'mandate' ? ' data-pggo="' + pid + '" data-tab="gov"' : x.k === 'gov' ? ' data-pggo="' + pid + '" data-tab="gov"' : x.k === 'review' ? ' data-pgrv="' + pid + '"' : ' data-pggo="' + pid + '" data-tab="' + (x.k === 'ms' || x.k === 'gc' ? 'plan' : 'reg') + '" data-reg="' + x.k + '" data-rid="' + (x.id || '') + '"' + (x.agg ? ' data-filt="' + x.rule + '"' : '');
+    return '<button type="button" class="pgatt pgatt--' + x.sev + '"' + target + '><i class="pgflag pgflag--' + x.sev + '"></i><span><b>' + esc(x.t) + '</b><small>' + esc(T(rl[0], rl[1]) + (reg && !x.agg && x.rule !== 'nonx' ? ' · ' + T(reg.one[0], reg.one[1]) : '') + (x.x ? ' · ' + x.x : '')) + '</small></span>' + ic('chevron-right', 14) + '</button>';
+  }
+
+  /* attention page */
+  function pgAttView(P) {
+    var A = pgAttention(P.id), groups = {};
+    A.forEach(function (x) { (groups[x.rule] = groups[x.rule] || []).push(x); });
+    var order = Object.keys(PG_RULES).filter(function (k) { return groups[k]; });
+    var c = pgAttCount(P.id), hist = (P.hist || []).slice(-8);
+    return '<div class="pgatthead"><p class="tdxs__p">' + T('Bütün reyestrlər hər açılışda yoxlanılır: vaxtı keçən, sahibsiz, qiymətləndirilməyən, baxış vaxtı çatan, tarixi olmayan qərarlar, sürüşən plan, asılılıq ziddiyyəti, yaxınlaşan keçid qərarı, köhnələn əlaqə və KPI, gecikən işlər. Boz qeydlər heç vaxt özbaşına yaşıl olmur.', 'Every register is checked on each open: overdue, no owner, not assessed, review due, decisions without a date, slipped plan, dependency conflicts, approaching gates, stale contacts and KPIs, late tasks. Grey never turns green by itself.') + '</p>' +
+      '<button type="button" class="btn btn--pri" data-pgrv="' + P.id + '">' + ic('check-check', 16) + T('Həftəlik baxış: bir-bir keç', 'Weekly review: step through') + ' (' + (c.r + c.a) + ')</button>' +
+      (hist.length ? '<div class="pghist" title="' + esc(T('Son baxışlarda kritik / diqqət sayı', 'Critical / attention at the last reviews')) + '">' + hist.map(function (h) { var mx = Math.max.apply(null, hist.map(function (q) { return q.r + q.a; }).concat([1])); return '<span><i class="is-r" style="height:' + Math.round(h.r / mx * 40) + 'px"></i><i class="is-a" style="height:' + Math.round(h.a / mx * 40) + 'px"></i><small>' + esc(tdShort(h.d)) + '</small></span>'; }).join('') + '</div>' : '') + '</div>' +
+      order.map(function (k) { var L = groups[k], rl = PG_RULES[k], open = pgUi.grp[k] != null ? pgUi.grp[k] : rl[2] !== 'g'; return '<section class="sec lite pgag pgag--' + rl[2] + '"><button type="button" class="tdg__h tdg__tog" data-pggrp="' + k + '" aria-expanded="' + open + '"><i class="pgflag pgflag--' + rl[2] + '"></i>' + esc(T(rl[0], rl[1])) + '<span class="tdg__n">' + L.reduce(function (n, x) { return n + (x.n || 1); }, 0) + '</span>' + ic('chevron-down', 16, 'chev') + '</button>' + (open ? '<div class="pgag__l">' + L.map(pgAttRow.bind(null, P.id)).join('') + '</div>' : '') + '</section>'; }).join('');
+  }
+
+  /* weekly review: one signal at a time with its record open */
+  function pgReview(P) {
+    var L = pgUi.rv.list, i = pgUi.rv.i;
+    if (i >= L.length) return '<section class="bt pgrvdone"><span class="bt__lab">' + T('Həftəlik baxış', 'Weekly review') + '</span><b class="pgbig">' + T('Hazırdır', 'Done') + '</b><p>' + L.length + T(' siqnala baxdınız. Baxış tarixi qeyd olundu; növbəti baxış 7 gündən sonra.', ' signals reviewed. The review date is saved; the next one is due in 7 days.') + '</p><div class="bt__acts"><button type="button" class="btn btn--pri" data-pgrvend="' + P.id + '">' + ic('check', 16) + T('Bitir', 'Finish') + '</button><button type="button" class="btn" data-pgtab="rep" data-pgrvend="' + P.id + '">' + ic('file-text', 16) + T('Statusu hazırla', 'Prepare the status') + '</button></div></section>';
+    var x = L[i], rl = PG_RULES[x.rule], r = x.id ? pgGet(x.id) : null, task = x.k === 'task' ? tdGet(x.id) : null;
+    var body = r && r.k !== 'prog' ? pgForm(r) : task ? '<p><button type="button" class="btn" data-go-task="' + task.id + '">' + ic('list-checks', 15) + esc(task.t) + '</button></p>' : x.k === 'mandate' ? pgMandate(P) : x.agg ? '<p>' + pgGoBtn(P.id, x.k === 'ms' ? 'plan' : 'reg', x.k, '', ic('table-2', 15) + T('Siyahını aç', 'Open the list'), 'btn') + '</p>' : x.k === 'ob' || x.k === 'claim' ? '<p><button type="button" class="btn" data-pgadd="' + x.k + '" data-pg="' + P.id + '">' + ic('plus', 15) + T('Əlavə et', 'Add') + '</button></p>' : x.k === 'gov' ? pgGovBtns(P) : '';
+    return '<section class="sec lite pgrv"><div class="pgrv__top"><span class="bt__lab">' + T('Həftəlik baxış', 'Weekly review') + ' · ' + (i + 1) + ' / ' + L.length + '</span><div class="pgmeter pgmeter--b"><i style="width:' + Math.round(i / L.length * 100) + '%"></i></div><button type="button" class="btn btn--ghost" data-pgrvx>' + ic('x', 15) + T('Dayandır', 'Stop') + '</button></div>' +
+      '<h2 class="pgrv__h"><i class="pgflag pgflag--' + x.sev + '"></i>' + esc(T(rl[0], rl[1])) + (x.x ? ' · ' + esc(x.x) : '') + '</h2><p class="pgrv__t">' + esc(x.t) + '</p>' + body +
+      '<div class="pgrv__a"><button type="button" class="btn" data-pgrvstep="-1"' + (i ? '' : ' disabled') + '>' + ic('arrow-left', 15) + T('Geri', 'Back') + '</button>' + (r && r.k !== 'prog' ? '<button type="button" class="btn" data-pgtask="' + r.id + '">' + ic('list-todo', 15) + T('İş yarat', 'Create a task') + '</button>' : '') + '<button type="button" class="btn btn--pri" data-pgrvstep="1">' + T('Baxdım, növbəti', 'Reviewed, next') + ic('arrow-right', 15) + '</button></div></section>';
+  }
+
+  /* plan: Gantt + gates + my 30/60/90 */
+  function pgPlanView(P) {
+    var pid = P.id, R = pgOf(pid), M = R.filter(function (m) { return m.k === 'ms'; }), t = today();
+    var dated = M.filter(function (m) { return m.s && m.e; }), undated = M.filter(function (m) { return !m.s || !m.e; });
+    var lo = dated.concat([{ s: tdAdd(t, -14) }]).reduce(function (a, m) { return m.s < a ? m.s : a; }, t), hi = dated.concat([{ e: tdAdd(t, 150) }]).reduce(function (a, m) { var e = m.e > (m.be || '') ? m.e : m.be; return e > a ? e : a; }, t);
+    lo = lo.slice(0, 7) + '-01'; var hd = new Date(hi + 'T00:00:00'); hi = new Date(hd.getFullYear(), hd.getMonth() + 1, 0); hi = hi.getFullYear() + '-' + ('0' + (hi.getMonth() + 1)).slice(-2) + '-' + ('0' + hi.getDate()).slice(-2);
+    var span = pgDays(lo, hi) + 1, pos = function (d) { return Math.max(0, Math.min(100, pgDays(lo, d) / span * 100)); };
+    var months = '', d = new Date(lo + 'T00:00:00'), MN = T('yan fev mar apr may iyn iyl avq sen okt noy dek', 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec').split(' ');
+    while (true) { var iso = d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-01'; if (iso > hi) break; var nx = new Date(d.getFullYear(), d.getMonth() + 1, 1), w = (nx - d) / 864e5 / span * 100; months += '<span style="left:' + pos(iso) + '%;width:' + w + '%">' + MN[d.getMonth()] + (d.getMonth() === 0 || iso === lo ? ' ' + d.getFullYear() : '') + '</span>'; d = nx; }
+    var rows = '', nowI = t >= lo && t <= hi ? '<i class="gnt__today" style="left:' + pos(t) + '%"></i>' : '';
+    PG_OPT.ph.forEach(function (ph) {
+      var L = dated.filter(function (m) { return (m.ph || '1') === ph[0]; }).sort(function (a, b) { return a.s < b.s ? -1 : 1; });
+      var gcs = R.filter(function (g) { return g.k === 'gc' && g.ph === ph[0]; }), ok = gcs.filter(function (g) { return g.ok; }).length;
+      rows += '<div class="gnt__ph"><b>' + esc(T(ph[1], ph[2])) + '</b><small>' + T('meyarlar ', 'criteria ') + ok + ' / ' + gcs.length + '</small></div>';
+      L.forEach(function (m) {
+        var late = m.e < t && m.st !== 'done', slip = m.be && m.e > m.be, cls = 'gnt__bar gnt--' + (m.st || 'na') + (late ? ' is-late' : '') + (slip ? ' is-slip' : '') + (m.gate ? ' is-gate' : '');
+        rows += '<div class="gnt__r' + (pgUi.edit === m.id ? ' is-ed' : '') + '"><button type="button" class="gnt__n" data-pged="' + m.id + '" title="' + esc(m.t) + '">' + (m.gate ? '◆ ' : '') + esc(m.t) + '<small>' + esc([pgWsName(pid, m.ws), m.own].filter(Boolean).join(' · ')) + '</small></button><div class="gnt__tr">' +
+          (m.bs && m.be ? '<i class="gnt__base" style="left:' + pos(m.bs) + '%;width:' + Math.max(0.6, pos(m.be) - pos(m.bs) + 100 / span) + '%" title="' + esc(T('Baza: ', 'Baseline: ') + tdShort(m.bs) + ' – ' + tdShort(m.be)) + '"></i>' : '') +
+          (m.gate ? '<button type="button" class="gnt__gate' + (late ? ' is-late' : '') + '" data-pged="' + m.id + '" style="left:' + pos(m.e) + '%" title="' + esc(m.t + ' · ' + tdShort(m.e)) + '"></button>' :
+            '<button type="button" class="' + cls + '" data-pged="' + m.id + '" style="left:' + pos(m.s) + '%;width:' + Math.max(0.8, pos(m.e) - pos(m.s) + 100 / span) + '%" title="' + esc(m.t + ' · ' + tdShort(m.s) + ' – ' + tdShort(m.e) + ' · ' + (+m.pct || 0) + '%') + '"><i style="width:' + Math.min(100, +m.pct || 0) + '%"></i></button>') + nowI + '</div></div>' +
+          (pgUi.edit === m.id ? '<div class="gnt__ed">' + pgForm(m) + '</div>' : '');
+      });
+    });
+    var today_ = '';
+    var gantt = '<section class="sec lite pggnt"><div class="pgsec__h"><h3 class="mth">' + ic('milestone', 16) + 'Gantt</h3><div class="pgsec__a"><button type="button" class="btn" data-pgadd="ms" data-pg="' + pid + '">' + ic('plus', 15) + T('Element', 'Item') + '</button><button type="button" class="btn" data-pgbase="' + pid + '" title="' + esc(T('Hər tarixli elementin indiki tarixlərini baza kimi saxlayır (bazası olmayanlar üçün). Sonra sürüşmələr görünəcək.', 'Saves the current dates as the baseline (for items without one). Slips then show.')) + '">' + ic('flag', 15) + T('Bazanı təsbit et', 'Set the baseline') + '</button></div></div>' +
+      '<div class="gnt__leg"><span><i class="gnt--plan"></i>' + T('planlı', 'planned') + '</span><span><i class="gnt--go"></i>' + T('icrada', 'in progress') + '</span><span><i class="gnt--done"></i>' + T('bitib', 'done') + '</span><span><i class="gnt--na"></i>' + T('qiymətləndirilməyib', 'not assessed') + '</span><span><i class="gnt__base"></i>' + T('baza', 'baseline') + '</span><span>◆ ' + T('keçid qərarı', 'gate') + '</span></div>' +
+      '<div class="gnt__scroll"><div class="gnt"><div class="gnt__m"><span class="gnt__mh"></span><div class="gnt__mt">' + months + nowI.replace('gnt__today', 'gnt__today gnt__today--h') + '</div></div>' + rows + today_ + '</div></div>' +
+      (undated.length ? '<div class="gnt__und"><h4>' + ic('calendar-clock', 15) + T('Tarixi hələ təyin olunmayıb', 'No dates yet') + ' · ' + undated.length + '</h4><p class="tdxs__p">' + T('Mərhələ tarixləri cari vəziyyət və asılılıqlar dəqiqləşəndən sonra qoyulur. Tarix verəndə Gantt-da görünəcək.', 'Phase dates come after the current state and dependencies are clear. Give a date and it shows on the Gantt.') + '</p>' + undated.map(function (m) { return pgRowHTML(m); }).join('') + '</div>' : '') + '</section>';
+    var gates = '<section class="sec lite"><div class="pgsec__h"><h3 class="mth">' + ic('square-check-big', 16) + T('Fazalar və keçid meyarları', 'Phases and gate criteria') + '</h3><label class="pgphase">' + T('İndiki faza', 'Current phase') + ' <select data-pgpf="phase" data-id="' + pid + '">' + PG_OPT.ph.map(function (o) { return '<option value="' + o[0] + '"' + ((P.phase || '1') === o[0] ? ' selected' : '') + '>' + esc(T(o[1], o[2])) + '</option>'; }).join('') + '</select></label></div><div class="pgphs">' +
+      PG_OPT.ph.map(function (ph) {
+        var gcs = R.filter(function (g) { return g.k === 'gc' && g.ph === ph[0]; }), ok = gcs.filter(function (g) { return g.ok; }).length, gm = M.filter(function (m) { return m.gate && m.ph === ph[0]; })[0];
+        return '<div class="pgph' + ((P.phase || '1') === ph[0] ? ' is-now' : '') + '"><div class="pgph__h"><b>' + esc(T(ph[1], ph[2])) + '</b><span>' + ok + ' / ' + gcs.length + '</span></div><div class="pgmeter pgmeter--b"><i style="width:' + (gcs.length ? Math.round(ok / gcs.length * 100) : 0) + '%"></i></div>' +
+          (gm ? '<button type="button" class="pgph__g" data-pged="' + gm.id + '">◆ ' + esc(gm.t) + '<small>' + (gm.e ? esc(tdShort(gm.e)) : T('tarix yoxdur', 'no date')) + '</small></button>' : '') +
+          '<ul class="pggc">' + gcs.map(function (g) { return '<li class="' + (g.ok ? 'is-ok' : '') + '"><label class="td__chk"><input type="checkbox" data-pgchk="' + g.id + '"' + (g.ok ? ' checked' : '') + ' aria-label="' + esc(g.t) + '"><span>' + ic('check', 13) + '</span></label><button type="button" class="pggc__t" data-pged="' + g.id + '">' + esc(g.t) + (g.ev ? '<small>' + ic('file-text', 11) + esc(g.ev) + '</small>' : '') + '</button></li>' + (pgUi.edit === g.id ? '<li class="pggc__ed">' + pgForm(g) + '</li>' : ''); }).join('') + '</ul>' +
+          '<button type="button" class="tdqd__b" data-pgadd="gc" data-pg="' + pid + '" data-ph="' + ph[0] + '">+ ' + T('meyar', 'criterion') + '</button></div>';
+      }).join('') + '</div></section>';
+    return gantt + gates + pgRegSection(P, 'my');
+  }
+
+  /* registers */
+  function pgRegView(P) {
+    var cur = PG_REGS.indexOf(pgUi.reg) >= 0 ? pgUi.reg : 'ws';
+    var pills = '<div class="pgregs" role="tablist">' + PG_REGS.map(function (k) { var L = pgOf(P.id, k), open = L.filter(function (r) { return !pgClosed(r); }).length; return '<button type="button" class="pgpill" role="tab" aria-selected="' + (k === cur) + '" data-pgreg="' + k + '">' + ic(PG_REG[k].icon, 14) + esc(T(PG_REG[k].n[0], PG_REG[k].n[1])) + '<span class="n">' + (k === 'ws' || k === 'sh' || k === 'kpi' ? L.length : open) + '</span></button>'; }).join('') + '</div>';
+    return pills + pgRegSection(P, cur);
+  }
+  function pgRegSection(P, k) {
+    var pid = P.id, reg = PG_REG[k], all = pgOf(pid, k), t = today();
+    var L = all.filter(function (r) { return pgUi.all || !pgClosed(r) || r.id === pgUi.edit; });
+    if (pgUi.ws) L = L.filter(function (r) { return r.ws === pgUi.ws || r.from === pgUi.ws || r.id === pgUi.ws; });
+    if (pgUi.cell && k === 'raid') L = L.filter(function (r) { return r.prob + '-' + r.imp === pgUi.cell; });
+    if (pgUi.filt) { var f = pgUi.filt; L = L.filter(function (r) { return f === 'na' ? pgStat(r) === 'na' : f === 'noown' ? !r.own : f === 'nomet' ? !r.last : f === 'nokpi' ? (r.val === '' || r.val == null) : f === 'unconf' ? !pgClosed(r) : f === 'undated' ? !(r.s && r.e) : true; }); }
+    var sorter = { ws: function (a, b) { return (a.no || 0) - (b.no || 0); }, q: function (a, b) { return a.sec === b.sec ? (a.no || 0) - (b.no || 0) : a.sec < b.sec ? -1 : 1; }, raid: function (a, b) { return pgScore(b) - pgScore(a); }, dec: function (a, b) { var A = (a.st === 'pend' ? '0' : '1') + (a.need || '9999'), B = (b.st === 'pend' ? '0' : '1') + (b.need || '9999'); return A < B ? -1 : 1; } }[k] || function (a, b) { var A = pgDue(a) || '9999', B = pgDue(b) || '9999'; return A < B ? -1 : A > B ? 1 : 0; };
+    L.sort(sorter);
+    var groups = [], gk = reg.grp;
+    var gopt = { grp: 'kg', rt: 'rt', dk: 'dk', ph: 'ph', stage: 'stage', per: 'per' }[gk];
+    if (gk) { var seen = {}; (gopt ? PG_OPT[gopt].map(function (o) { return o[0]; }) : []).concat(L.map(function (r) { return r[gk] || ''; })).forEach(function (g) { if (seen[g]) return; seen[g] = 1; var rs = L.filter(function (r) { return (r[gk] || '') === g; }); if (rs.length) groups.push([g, rs]); }); }
+    else groups.push(['', L]);
+    var gname = function (g) { return gk === 'sec' ? g : (gopt && pgOptName(gopt, g)) || g || T('Digər', 'Other'); };
+    var wsF = (k !== 'ws' && k !== 'my' && k !== 'sh' && k !== 'doc') ? '<select class="pgwsf" data-pgwsf aria-label="' + T('İş axını üzrə süz', 'Filter by workstream') + '"><option value="">' + T('Bütün iş axınları', 'All workstreams') + '</option>' + pgWsList(pid).map(function (w) { return '<option value="' + w.id + '"' + (pgUi.ws === w.id ? ' selected' : '') + '>' + esc(w.no + '. ' + w.t) + '</option>'; }).join('') + '</select>' : '';
+    var closedN = all.filter(pgClosed).length;
+    var bar = '<div class="pgsec__h"><h3 class="mth">' + ic(reg.icon, 16) + esc(T(reg.n[0], reg.n[1])) + '<span class="tdg__n">' + all.length + '</span></h3><div class="pgsec__a">' + wsF +
+      (closedN && k !== 'ws' ? '<button type="button" class="pgpill" aria-pressed="' + !!pgUi.all + '" data-pgall>' + T('Bağlananlar da', 'Include closed') + ' (' + closedN + ')</button>' : '') +
+      (pgUi.filt || pgUi.cell ? '<button type="button" class="pgpill is-on" data-pgfiltx>' + ic('x', 12) + T('Süzgəci sıfırla', 'Clear the filter') + '</button>' : '') +
+      '<button type="button" class="btn btn--pri" data-pgadd="' + k + '" data-pg="' + pid + '">' + ic('plus', 15) + esc(T(reg.one[0], reg.one[1])) + '</button></div></div>';
+    var extra = k === 'raid' ? '<div class="pgraidtop">' + pgMatrix(pid) + '<p class="tdxs__p">' + T('Bal = ehtimal × təsir. 15 və yuxarı qırmızıdır: tədbiri və sahibi olmalıdır. Ehtimal və təsir yazılmayan risk «qiymətləndirilməyib» sayılır. Xanaya basın — süzülsün.', 'Score = probability × impact. 15+ is red: it needs an action and an owner. A risk without both numbers counts as “not assessed”. Click a cell to filter.') + '</p></div>'
+      : k === 'kpi' ? '<div class="pgkpitop">' + pgPair(pid) + '<p class="tdxs__p">' + T('KPI-lar rəhbərliklə müzakirə üçün təklifdir; razılaşdırılandan sonra «Razılaşdırılıb» edin. Hər birinin sahibi, mənbəyi və ölçülmə qaydası olmalıdır. Dəyəri yeniləyəndə tarix də yazılır və tarixçə saxlanılır.', 'KPIs are proposals to discuss with leadership; mark them “Agreed” once agreed. Each needs an owner, a source and a method. Updating a value stamps the date and keeps the history.') + '</p></div>'
+      : k === 'sh' ? pgShMap(pid)
+      : k === 'dec' ? pgDecFromMeetings(pid)
+      : k === 'claim' ? '<p class="tdxs__p pgnote">' + T('Açıq elanlarda deyilən hər rəqəm və vəd burada: «elan», «nəzərdən keçirilən variant» və ya «sənədlə təsdiqlənib». Təsdiqlənməyən iddia statusda fakt kimi işlədilmir.', 'Every figure and promise from public announcements goes here: “announced”, “option under review” or “confirmed by a document”. An unconfirmed claim is never used as a fact in a status.') + '</p>'
+      : k === 'q' ? '<p class="tdxs__p pgnote">' + T('Hər sual eyni məntiqlə: nə qərar verilib, nə sənədlə təsdiqlənib, kim cavabdehdir, nə çatışmır, növbəti qərar nədir — və mənbə.', 'Each question the same way: what was decided, which document confirms it, who is responsible, what is missing, the next decision — and the source.') + '</p>'
+      : k === 'svc' ? pgJourney(pid) : k === 'doc' ? pgActsLinks() : '';
+    var body = groups.map(function (g) { return (g[0] && gk ? '<h4 class="pggh">' + esc(gname(g[0])) + '<span>' + g[1].filter(function (r) { return pgClosed(r); }).length + ' / ' + g[1].length + '</span></h4>' : '') + '<div class="pgrows">' + g[1].map(pgRowHTML).join('') + '</div>'; }).join('');
+    return '<section class="sec lite pgreg pgreg--' + k + '">' + bar + extra + (body || '<div class="emptybox">' + T('Bu süzgəcə uyğun qeyd yoxdur.', 'Nothing matches.') + '</div>') + '</section>';
+  }
+  function pgRowHTML(r) {
+    var reg = PG_REG[r.k], t = today(), due = pgDue(r), closed = pgClosed(r), late = due && due < t && !closed, st = '';
+    if (r.k === 'ws') st = pgChip('rag', r.rag || 'na');
+    else if (r.k === 'claim') st = pgChip('lvl', r.lvl || 'elan');
+    else if (r.k === 'raid') { var s = pgScore(r); st = '<span class="pgst pgst--rt">' + esc(pgOptName('rt', r.rt || 'R')) + '</span>' + (r.rt === 'R' || r.rt === 'I' ? (s ? '<span class="pgscore pgscore--' + (s >= 15 ? 'r' : s >= 8 ? 'a' : 'g') + '">' + s + '</span>' : pgChip('rag', 'na')) : '') + (r.st === 'closed' ? pgChip('rst', 'closed') : ''); }
+    else if (r.k === 'gc' || r.k === 'my') st = r.ok ? '<span class="pgst pgst--g">' + T('edildi', 'done') + '</span>' : '';
+    else if (r.k === 'kpi') st = pgChip('kst', r.st || 'prop') + (r.val !== '' && r.val != null ? '<span class="pgkv">' + esc(r.val + (r.unit ? ' ' + r.unit : '')) + (r.tgt ? ' / ' + esc(r.tgt) : '') + '</span>' : pgChip('rag', 'na'));
+    else if (r.k === 'sh') st = r.last ? '<span class="pgst pgst--' + (tdAdd(r.last, +r.freq || 30) < t ? 'a' : 'g') + '">' + esc(tdShort(r.last)) + '</span>' : pgChip('rag', 'na');
+    else if (reg.st) st = pgChip(reg.st, r.st || (PG_OPT[reg.st][0] || [])[0]);
+    var meta = [];
+    if (r.k === 'dec') meta.push(r.by ? ic('gavel', 12) + esc(r.by) : '<em>' + T('kim qərar verir?', 'who decides?') + '</em>'); else if (r.own) meta.push(ic('circle-user', 12) + esc(r.own)); else if (r.k !== 'my' && r.k !== 'claim' && r.k !== 'doc') meta.push('<em>' + T('sahibi yoxdur', 'no owner') + '</em>');
+    if (due) meta.push((late ? '<b class="is-late">' + T('gecikir · ', 'late · ') : '') + esc(tdShort(due)) + (late ? '</b>' : ''));
+    if (r.k === 'ms' && r.s) meta.push(esc(tdShort(r.s)) + ' → ' + (+r.pct || 0) + '%');
+    if (r.k === 'sh' && r.org) meta.push(esc(r.org));
+    if (r.k === 'dep' && r.from) meta.push(esc(pgWsName(r.p, r.from)) + ' → ' + esc(pgWsName(r.p, r.ws)));
+    else if (r.ws && r.k !== 'ws') meta.push(esc(pgWsName(r.p, r.ws)));
+    if (r.k === 'q' && r.ans) meta.push(esc(String(r.ans).slice(0, 70)));
+    var lk = pgLinked(r.p, r.id).filter(tdLive).length; if (lk) meta.push(ic('list-checks', 12) + lk);
+    var ed = pgUi.edit === r.id;
+    return '<div class="pgr' + (closed ? ' is-closed' : '') + (late ? ' is-late' : '') + (ed ? ' is-ed' : '') + '" id="pgr-' + r.id + '"><button type="button" class="pgr__b" data-pged="' + r.id + '" aria-expanded="' + ed + '">' + (r.k === 'ws' ? '<span class="pgws__no">' + (r.no || '') + '</span>' : '') + '<span class="pgr__t"><b>' + esc(r.t || T('(adsız)', '(untitled)')) + '</b><small>' + meta.join(' · ') + '</small></span><span class="pgr__s">' + st + '</span>' + ic('chevron-down', 16, 'chev') + '</button>' + (ed ? pgForm(r) : '') + '</div>';
+  }
+  function pgForm(r) {
+    var reg = PG_REG[r.k]; if (!reg) return '';
+    var pid = r.p, W = pgWsList(pid);
+    var fld = function (f) {
+      var k = f[0], v = r[k] == null ? '' : r[k], lab = T(f[1], f[2]), a = ' data-pgf="' + k + '" data-id="' + r.id + '"', inner;
+      switch (f[3]) {
+        case 'long': inner = '<textarea rows="2"' + a + '>' + esc(v) + '</textarea>'; break;
+        case 'date': inner = '<input type="date"' + a + ' value="' + esc(v) + '">'; break;
+        case 'num': inner = '<input type="number" inputmode="decimal"' + a + ' value="' + esc(v) + '">'; break;
+        case 'url': inner = '<input type="url"' + a + ' value="' + esc(v) + '" placeholder="https://…">' + (v ? '<a class="pglink" href="' + esc(v) + '" target="_blank" rel="noopener">' + ic('external-link', 13) + T('aç', 'open') + '</a>' : ''); break;
+        case 'chk': return '<label class="tdf pgchk"><input type="checkbox"' + a + (v ? ' checked' : '') + '><span>' + esc(lab) + '</span></label>';
+        case 'person': inner = '<input type="text" list="pg-ppl"' + a + ' value="' + esc(v) + '" placeholder="' + T('ad / qurum', 'name / unit') + '">'; break;
+        case 'sel': inner = '<select' + a + '>' + PG_OPT[f[4]].map(function (o) { return '<option value="' + o[0] + '"' + (String(v) === o[0] ? ' selected' : '') + '>' + esc(T(o[1], o[2])) + '</option>'; }).join('') + '</select>'; break;
+        case 'ws': inner = '<select' + a + '><option value="">—</option>' + W.map(function (w) { return '<option value="' + w.id + '"' + (v === w.id ? ' selected' : '') + '>' + esc(w.no + '. ' + w.t) + '</option>'; }).join('') + '</select>'; break;
+        case 'msdep': inner = '<select' + a + '><option value="">—</option>' + pgOf(pid, 'ms').filter(function (m) { return m.id !== r.id; }).map(function (m) { return '<option value="' + m.id + '"' + (v === m.id ? ' selected' : '') + '>' + esc(m.t.slice(0, 60)) + '</option>'; }).join('') + '</select>'; break;
+        default: inner = '<input type="text"' + a + ' value="' + esc(v) + '">';
+      }
+      return '<label class="tdf' + (f[3] === 'long' || k === 't' ? ' tdf--wide' : '') + '"><span>' + esc(lab) + '</span>' + inner + '</label>';
+    };
+    var tk = pgLinked(pid, r.id);
+    var hist = r.k === 'kpi' && (r.hist || []).length ? '<div class="tdf tdf--wide"><span>' + T('Tarixçə', 'History') + '</span><div class="pgkh">' + r.hist.slice(-8).map(function (h) { return '<span>' + esc(tdShort(h.d)) + ': <b>' + esc(h.v) + '</b></span>'; }).join('') + '</div></div>' : '';
+    var meetsOf = r.k === 'sh' ? pgMeets(pid).filter(function (m) { return (m.ppl || []).some(function (p) { return fold(r.t).indexOf(fold(p)) >= 0 || fold(p).indexOf(fold(r.t)) >= 0; }); }) : [];
+    return '<div class="pgform">' + reg.f.map(fld).join('') + hist +
+      (meetsOf.length ? '<div class="tdf tdf--wide"><span>' + T('Görüşlər', 'Meetings') + '</span><div class="pgkh">' + meetsOf.slice(-4).map(function (m) { return '<a href="#g-' + m.id + '">' + esc(tdShort(m.d) + ' · ' + m.t) + '</a>'; }).join('') + '</div></div>' : '') +
+      (tk.length ? '<div class="tdf tdf--wide"><span>' + T('Əlaqəli işlər', 'Linked tasks') + '</span><ul class="chtd">' + tk.map(function (x) { return '<li class="' + (tdLive(x) ? '' : 'is-done') + '"><button type="button" class="chtd__t" data-go-task="' + x.id + '">' + esc(x.t) + '</button><span class="chtd__m">' + esc([x.who && !tdMine(x) ? x.who : '', x.due ? tdDueTxt(x) : ''].filter(Boolean).join(' · ')) + '</span></li>'; }).join('') + '</ul></div>' : '') +
+      '<div class="pgform__a"><button type="button" class="btn btn--pri" data-pgdone="' + r.id + '">' + ic('check', 15) + T('Hazırdır', 'Done') + '</button><button type="button" class="btn" data-pgtask="' + r.id + '">' + ic('list-todo', 15) + T('İş yarat', 'Create a task') + '</button>' + (r.k === 'sh' ? '<button type="button" class="btn" data-pgmet="' + r.id + '">' + ic('user-check', 15) + T('Bu gün əlaqə saxladım', 'Contacted today') + '</button>' : '') + (r.k === 'dec' && r.st === 'pend' ? '<button type="button" class="btn" data-pgdecide="' + r.id + '">' + ic('gavel', 15) + T('Qərar verildi', 'Decided') + '</button>' : '') + '<button type="button" class="btn btn--ghost" data-pgdel="' + r.id + '">' + ic('trash-2', 15) + T('Sil', 'Delete') + '</button></div></div>';
+  }
+  function pgShMap(pid) {
+    var S = pgOf(pid, 'sh'), cell = function (i, n) { return S.filter(function (s) { return (+s.inf || 0) === i && (+s.int || 0) === n; }); };
+    var lab = [['', ''], [T('aşağı', 'low'), 'low'], [T('orta', 'medium'), 'med'], [T('yüksək', 'high'), 'high']], strat = { '3-3': T('Yaxından idarə et', 'Manage closely'), '3-2': T('Razı saxla', 'Keep satisfied'), '3-1': T('Razı saxla', 'Keep satisfied'), '2-3': T('Məlumatlı saxla', 'Keep informed'), '1-3': T('Məlumatlı saxla', 'Keep informed') };
+    var h = '<div class="pgshm"><div class="pgshm__g">';
+    for (var i = 3; i >= 1; i--) for (var n = 1; n <= 3; n++) { var L = cell(i, n); h += '<div class="pgshm__c pgshm--' + (i >= 2 && n >= 2 ? 'hi' : i >= 2 || n >= 2 ? 'mid' : 'lo') + '"><small>' + esc(strat[i + '-' + n] || (i + n <= 3 ? T('İzlə', 'Monitor') : T('Məlumatlı saxla', 'Keep informed'))) + '</small>' + L.map(function (s) { var stale = !s.last || tdAdd(s.last, +s.freq || 30) < today(); return '<button type="button" class="pgshm__p' + (stale ? ' is-stale' : '') + '" data-pged="' + s.id + '">' + esc(s.t) + '</button>'; }).join('') + '</div>'; }
+    var un = S.filter(function (s) { return !s.inf || !s.int; });
+    return h + '</div><div class="pgmx__ax"><span>↑ ' + T('təsir', 'influence') + '</span><span>' + T('maraq', 'interest') + ' →</span></div>' + (un.length ? '<p class="tdxs__p">' + T('Xəritədə olmayanlar (təsir və ya maraq yazılmayıb): ', 'Not on the map (no influence or interest): ') + un.map(function (s) { return esc(s.t); }).join(', ') + '</p>' : '') + '<p class="tdxs__p">' + T('Narıncı haşiyə — əlaqə tezliyi keçib və ya heç əlaqə olmayıb.', 'Orange border — contact is overdue or never happened.') + '</p></div>';
+  }
+  function pgJourney(pid) {
+    var S = pgOf(pid, 'svc');
+    return '<div class="pgjr">' + PG_OPT.stage.map(function (s) { var L = S.filter(function (x) { return x.stage === s[0]; }), live = L.filter(function (x) { return x.st === 'live' || x.st === 'agr'; }).length, own = L.filter(function (x) { return x.own; }).length; return '<div class="pgjr__s"><b>' + s[0] + '. ' + esc(T(s[1], s[2])) + '</b><small>' + own + ' / ' + L.length + T(' sahibli', ' with owner') + ' · ' + live + T(' razılaşdırılıb', ' agreed') + '</small><div class="pgmeter pgmeter--b"><i style="width:' + (L.length ? Math.round(own / L.length * 100) : 0) + '%"></i></div></div>'; }).join('') + '</div>';
+  }
+  function pgActsLinks() {
+    return '<div class="pglinks"><a class="btn" href="#acts">' + ic('scale', 15) + T('Aktlar və normativ baza', 'Acts and the legal base') + '</a><a class="btn" href="#glossary">' + ic('book-a', 15) + T('Lüğət', 'Glossary') + '</a><button type="button" class="btn" data-pgsearch="texnopark">' + ic('search', 15) + T('Kitabxanada «texnopark»', '“technology park” in the library') + '</button><button type="button" class="btn" data-pgsearch="rezident">' + ic('search', 15) + T('«rezident»', '“resident”') + '</button></div>';
+  }
+  function pgDecFromMeetings(pid) {
+    var have = {}; pgOf(pid, 'dec').forEach(function (d) { if (d.mt) have[d.mt] = 1; });
+    var L = []; pgMeets(pid).forEach(function (m) { (m.dec || []).forEach(function (d, i) { var key = m.id + ':' + i; if (!have[key] && d.t) L.push({ m: m, d: d, key: key }); }); });
+    return '<div class="pgboard">' + ['pend', 'made'].map(function (st) { var D = pgOf(pid, 'dec').filter(function (d) { return st === 'pend' ? d.st === 'pend' : d.st === 'made'; }); return '<div><b>' + D.length + '</b><span>' + esc(pgOptName('dec', st)) + '</span></div>'; }).join('') + '<div><b>' + pgOf(pid, 'dec').filter(function (d) { return d.st === 'pend' && d.need && d.need < today(); }).length + '</b><span>' + T('gecikən', 'late') + '</span></div><div><b>' + pgOf(pid, 'dec').filter(function (d) { return d.st === 'pend' && !d.need; }).length + '</b><span>' + T('tarixsiz', 'no date') + '</span></div></div>' +
+      (L.length ? '<div class="pgfrommt"><h4>' + ic('users', 15) + T('Proqram görüşlərində qəbul edilən, loga düşməyən qərarlar', 'Decisions from programme meetings not in the log yet') + '</h4>' + L.map(function (x) { return '<div class="pgrow"><b>' + esc(x.d.t) + '</b><small>' + esc(tdShort(x.m.d) + ' · ' + x.m.t) + '</small><button type="button" class="tdqd__b" data-pgmtdec="' + x.key + '" data-pg="' + pid + '">+ ' + T('loga', 'to the log') + '</button></div>'; }).join('') + '</div>' : '');
+  }
+
+  /* governance: mandate, rhythm, meetings, SC pack */
+  function pgMandate(P) {
+    return '<div class="pgform pgmand">' + PG_MANDATE.map(function (m) { return '<label class="tdf' + (m[0] === 'm_ok' ? '' : ' tdf--wide') + '"><span>' + esc(T(m[1], m[2])) + '</span>' + (m[0] === 'm_ok' ? '<input type="date" data-pgpf="' + m[0] + '" data-id="' + P.id + '" value="' + esc(P[m[0]] || '') + '">' : '<textarea rows="2" data-pgpf="' + m[0] + '" data-id="' + P.id + '">' + esc(P[m[0]] || '') + '</textarea>') + '</label>'; }).join('') + '</div>';
+  }
+  function pgGovBtns(P) { return '<div class="tdxs__a"><button type="button" class="btn btn--pri" data-pgmeet="sc" data-pg="' + P.id + '">' + ic('landmark', 15) + T('Steering Committee görüşü yarat', 'Create a Steering Committee meeting') + '</button><button type="button" class="btn" data-pgmeet="wg" data-pg="' + P.id + '">' + ic('users', 15) + T('İşçi qrup görüşü yarat (həftəlik)', 'Create a working-group meeting (weekly)') + '</button></div>'; }
+  function pgGovView(P) {
+    var pid = P.id, M = pgMeets(pid), t = today();
+    var mrow = function (m) { return '<a class="mtrow' + (m.st === 'done' ? ' is-done' : '') + '" href="#g-' + m.id + '"><span class="mtrow__when">' + esc(mtWhen(m)) + '</span><span class="mtrow__b"><b>' + esc(m.t) + '</b><small>' + esc([m.kind === 'sc' ? 'Steering Committee' : m.kind === 'wg' ? T('İşçi qrup', 'Working group') : '', (m.dec || []).length ? m.dec.length + T(' qərar', ' decisions') : ''].filter(Boolean).join(' · ')) + '</small></span>' + ic('chevron-right', 16) + '</a>'; };
+    var up = M.filter(function (m) { return m.d >= t; }), past = M.filter(function (m) { return m.d < t; }).reverse().slice(0, 6);
+    var fld = function (k, az, en, ph) { return '<label class="tdf tdf--wide"><span>' + esc(T(az, en)) + '</span><textarea rows="2" data-pgpf="' + k + '" data-id="' + pid + '" placeholder="' + esc(ph || '') + '">' + esc(P[k] || '') + '</textarea></label>'; };
+    return '<section class="sec lite"><div class="pgsec__h"><h3 class="mth">' + ic('key-round', 16) + T('Mandat kartı', 'Mandate card') + '</h3><span class="tdg__n">' + PG_MANDATE.filter(function (m) { return String(P[m[0]] || '').trim(); }).length + ' / ' + PG_MANDATE.length + '</span></div><p class="tdxs__p">' + T('Sponsorla ilk görüşün nəticəsi: bir səhifəlik ilkin mandat. Sərhədlər yazılı olmasa, səlahiyyətiniz olmayan işlərin nəticəsi də sizdən soruşula bilər.', 'The result of the first sponsor meeting: a one-page mandate. Without written boundaries you may be held to results you have no authority over.') + '</p>' + pgMandate(P) + '</section>' +
+      '<section class="sec lite"><div class="pgsec__h"><h3 class="mth">' + ic('target', 16) + T('Proqramın özü', 'The programme') + '</h3></div><div class="pgform">' +
+        '<label class="tdf tdf--wide"><span>' + T('Ad', 'Name') + '</span><input type="text" data-pgpf="t" data-id="' + pid + '" value="' + esc(P.t) + '"></label><label class="tdf"><span>' + T('Qısa ad', 'Short name') + '</span><input type="text" data-pgpf="lab" data-id="' + pid + '" value="' + esc(P.lab || '') + '"></label><label class="tdf"><span>' + T('Tərəflər', 'Parties') + '</span><input type="text" data-pgpf="org" data-id="' + pid + '" value="' + esc(P.org || '') + '"></label>' +
+        fld('goal', 'Razılaşdırılmış məqsəd', 'Agreed goal') + fld('status', 'Bir cümləlik vəziyyət (başlıqda görünür)', 'One-sentence status (shown in the header)') + fld('scope', 'Birinci mərhələnin sərhədləri', 'Boundaries of the first phase') + '</div></section>' +
+      '<section class="sec lite"><div class="pgsec__h"><h3 class="mth">' + ic('repeat-2', 16) + T('İdarəetmə ritmi', 'Governance rhythm') + '</h3></div><p class="tdxs__p">' + T('Steering Committee: əsas qərarlar, prioritetlər, resurslar, həll olunmayan məsələlər. İşçi qrup: gündəlik koordinasiya, iş planı, risklər və asılılıqlar. Görüş yaradanda gündəlik avtomatik dolur: qərar gözləyənlər, qırmızı risklər, yaxın keçid qərarı, sarı/qırmızı iş axınları.', 'Steering Committee: key decisions, priorities, resources, unresolved issues. Working group: day-to-day coordination, plan, risks and dependencies. A new meeting comes with an agenda: pending decisions, red risks, the next gate, amber/red workstreams.') + '</p>' +
+        '<div class="pgform"><label class="tdf"><span>' + T('SC, hər … gün', 'SC every … days') + '</span><input type="number" data-pgpf="sc" data-id="' + pid + '" value="' + esc(P.sc || '30') + '"></label><label class="tdf"><span>' + T('İşçi qrup, hər … gün', 'Working group every … days') + '</span><input type="number" data-pgpf="wg" data-id="' + pid + '" value="' + esc(P.wg || '7') + '"></label></div>' + pgGovBtns(P) +
+        (up.length ? '<h4 class="pggh">' + T('Qarşıdakı', 'Coming') + '</h4><div class="mtlist">' + up.map(mrow).join('') + '</div>' : '') + (past.length ? '<h4 class="pggh">' + T('Keçmiş', 'Past') + '</h4><div class="mtlist">' + past.map(mrow).join('') + '</div>' : '') +
+        '<p class="tdxs__p">' + T('İstənilən görüşü proqrama bağlamaq üçün görüşün səhifəsində «Proqram» sahəsini seçin. Görüşdəki qərarlar «Qərarlar» reyestrində loga əlavə üçün görünür.', 'To link any meeting, pick the “Programme” field on its page. Its decisions show in the “Decisions” register, ready to add to the log.') + '</p></section>' +
+      '<section class="sec lite"><div class="pgsec__h"><h3 class="mth">' + ic('landmark', 16) + T('Steering Committee paketi (layihə)', 'Steering Committee pack (draft)') + '</h3><div class="pgsec__a"><button type="button" class="btn" data-pgcopy="sc" data-pg="' + pid + '">' + ic('copy', 15) + T('Kopyala', 'Copy') + '</button><button type="button" class="btn" data-pgword="sc" data-pg="' + pid + '">' + ic('file-down', 15) + 'Word</button><button type="button" class="btn" data-pgai="pgsc" data-pg="' + pid + '">' + ic('sparkles', 15) + T('Asistent: təkmilləşdir', 'Assistant: improve') + '</button></div></div><pre class="pgpre">' + esc(pgScPack(P)) + '</pre></section>';
+  }
+  function pgAgenda(P, kind) {
+    var pid = P.id, R = pgOf(pid), t = today(), L = [];
+    var decs = R.filter(function (d) { return d.k === 'dec' && d.st === 'pend' && (kind !== 'sc' || d.sc || (d.need && d.need <= tdAdd(t, 45))); });
+    var reds = R.filter(function (r) { return r.k === 'raid' && r.st !== 'closed' && pgScore(r) >= 15; });
+    var wsA = R.filter(function (w) { return w.k === 'ws' && (w.rag === 'a' || w.rag === 'r'); });
+    var gate = R.filter(function (m) { return m.k === 'ms' && m.gate && m.st !== 'done' && m.e; }).sort(function (a, b) { return a.e < b.e ? -1 : 1; })[0];
+    L.push(kind === 'sc' ? T('Əvvəlki qərarların icrası', 'Follow-up of earlier decisions') : T('Keçən həftənin tapşırıqları', 'Last week’s action items'));
+    if (kind !== 'sc') pgWsList(pid).forEach(function (w) { L.push(w.no + '. ' + w.t + ' — ' + pgOptName('rag', w.rag || 'na') + (w.nx ? ': ' + w.nx : '')); });
+    else wsA.forEach(function (w) { L.push(T('İş axını: ', 'Workstream: ') + w.t + ' (' + pgOptName('rag', w.rag) + ')'); });
+    decs.forEach(function (d) { L.push(T('Qərar: ', 'Decision: ') + d.t + (d.need ? ' (' + tdShort(d.need) + ')' : '')); });
+    reds.forEach(function (r) { L.push(T('Risk: ', 'Risk: ') + r.t + ' (' + T('bal ', 'score ') + pgScore(r) + ')'); });
+    if (gate) L.push(T('Keçid qərarına hazırlıq: ', 'Gate readiness: ') + gate.t + ' (' + tdShort(gate.e) + ')');
+    L.push(kind === 'sc' ? T('Resurslar və eskalasiyalar', 'Resources and escalations') : T('Asılılıqlar və növbəti həftə', 'Dependencies and next week'));
+    return L.join('\n');
+  }
+  function pgScPack(P) {
+    var pid = P.id, R = pgOf(pid), t = today(), L = [];
+    L.push('STEERING COMMITTEE — ' + P.t, T('Tarix: ', 'Date: ') + tdShort(t), '', T('1. GÜNDƏLİK', '1. AGENDA'));
+    pgAgenda(P, 'sc').split('\n').forEach(function (x, i) { L.push('  ' + (i + 1) + '. ' + x); });
+    L.push('', T('2. QƏRAR ÜÇÜN', '2. FOR DECISION'));
+    R.filter(function (d) { return d.k === 'dec' && d.st === 'pend'; }).forEach(function (d) { L.push('  • ' + d.t, '    ' + T('Kim qərar verir: ', 'Decides: ') + (d.by || '—') + ' · ' + T('lazımdır: ', 'needed by: ') + (d.need ? tdShort(d.need) : '—'), d.opt ? '    ' + T('Variantlar / tövsiyə: ', 'Options / recommendation: ') + d.opt : ''); });
+    L.push('', T('3. İŞ AXINLARI', '3. WORKSTREAMS'));
+    pgWsList(pid).forEach(function (w) { L.push('  ' + w.no + '. ' + w.t + ' — ' + pgOptName('rag', w.rag || 'na') + (w.own ? ' · ' + w.own : '') + (w.nx ? ' · ' + T('növbəti: ', 'next: ') + w.nx : '')); });
+    L.push('', T('4. ƏSAS RİSKLƏR', '4. KEY RISKS'));
+    R.filter(function (r) { return r.k === 'raid' && r.st !== 'closed' && (r.rt === 'R' || r.rt === 'I'); }).sort(function (a, b) { return pgScore(b) - pgScore(a); }).slice(0, 6).forEach(function (r) { L.push('  • ' + r.t + ' — ' + (pgScore(r) ? T('bal ', 'score ') + pgScore(r) : T('qiymətləndirilməyib', 'not assessed')) + (r.act ? ' · ' + T('tədbir: ', 'action: ') + r.act : '') + (r.own ? ' · ' + r.own : '')); });
+    var gate = R.filter(function (m) { return m.k === 'ms' && m.gate && m.st !== 'done'; }).sort(function (a, b) { return (a.e || '9999') < (b.e || '9999') ? -1 : 1; })[0];
+    if (gate) { var g = R.filter(function (x) { return x.k === 'gc' && x.ph === gate.ph; }); L.push('', T('5. KEÇİD QƏRARINA HAZIRLIQ', '5. GATE READINESS'), '  ' + gate.t + (gate.e ? ' (' + tdShort(gate.e) + ')' : ''), '  ' + T('Meyarlar: ', 'Criteria: ') + g.filter(function (x) { return x.ok; }).length + ' / ' + g.length); g.forEach(function (x) { L.push('   [' + (x.ok ? 'x' : ' ') + '] ' + x.t); }); }
+    return L.filter(function (x) { return x !== ''; }).join('\n').replace(/\n(\d\. |[1-5]\. [A-ZƏÜÖĞŞÇİ])/g, '\n\n$1');
+  }
+
+  /* status (6 sections) and export */
+  function pgStatus(P) {
+    var pid = P.id, R = pgOf(pid), t = today(), L = [];
+    L.push(P.t + ' — ' + T('status', 'status') + ' · ' + tdShort(t), '');
+    L.push(T('1. Məqsəd', '1. Goal'), '   ' + (P.goal || T('Razılaşdırılmış məqsəd hələ yazılmayıb.', 'The agreed goal is not written yet.')), '');
+    L.push(T('2. Cari vəziyyət', '2. Current state'), '   ' + (P.status || ''));
+    pgWsList(pid).forEach(function (w) { var qs = R.filter(function (q) { return q.k === 'q' && q.ws === w.id; }), qa = qs.filter(function (q) { return q.st === 'ans'; }).length; L.push('   • ' + w.t + ': ' + pgOptName('rag', w.rag || 'na') + (qs.length ? ' · ' + T('suallar ', 'questions ') + qa + '/' + qs.length : '') + (w.nx ? ' · ' + w.nx : '')); });
+    var conf = R.filter(function (c) { return c.k === 'claim' && c.lvl === 'tesdiq'; }); if (conf.length) { L.push('   ' + T('Sənədlə təsdiqlənən:', 'Confirmed by document:')); conf.forEach(function (c) { L.push('     – ' + c.t + (c.conf ? ' (' + c.conf + ')' : '')); }); }
+    var unc = R.filter(function (c) { return c.k === 'claim' && (c.lvl === 'elan' || c.lvl === 'var'); }); if (unc.length) L.push('   ' + T('Elan / variant səviyyəsində (təsdiqlənməyib): ', 'Announced / option only (not confirmed): ') + unc.length);
+    L.push('', T('3. Əsas açıq suallar', '3. Key open questions'));
+    var gaps = R.filter(function (q) { return q.k === 'q' && q.st !== 'ans' && (q.gap || q.nxd); }); (gaps.length ? gaps : R.filter(function (q) { return q.k === 'q' && q.st !== 'ans'; }).slice(0, 6)).slice(0, 8).forEach(function (q) { L.push('   • ' + q.t + (q.gap ? ' — ' + q.gap : '')); });
+    L.push('', T('4. Əsas risklər və asılılıqlar', '4. Key risks and dependencies'));
+    R.filter(function (r) { return r.k === 'raid' && r.st !== 'closed'; }).sort(function (a, b) { return pgScore(b) - pgScore(a); }).slice(0, 5).forEach(function (r) { L.push('   • ' + r.t + ' — ' + T('təsir: ', 'impact: ') + (r.eff || '—') + ' · ' + T('sahibi: ', 'owner: ') + (r.own || '—') + ' · ' + T('növbəti addım: ', 'next step: ') + (r.act || '—')); });
+    R.filter(function (d) { return d.k === 'dep' && d.st !== 'done'; }).slice(0, 4).forEach(function (d) { L.push('   • ' + T('Asılılıq: ', 'Dependency: ') + d.t + ' (' + pgWsName(pid, d.from) + ' → ' + pgWsName(pid, d.ws) + (d.need ? ', ' + tdShort(d.need) : '') + ')'); });
+    L.push('', T('5. Qərar tələb edən məsələlər', '5. Decisions needed'));
+    R.filter(function (d) { return d.k === 'dec' && d.st === 'pend'; }).sort(function (a, b) { return (a.need || '9999') < (b.need || '9999') ? -1 : 1; }).forEach(function (d) { L.push('   • ' + d.t + ' — ' + T('kim: ', 'who: ') + (d.by || '—') + ' · ' + T('nə vaxta: ', 'by: ') + (d.need ? tdShort(d.need) : '—')); });
+    L.push('', T('6. Növbəti 30–90 gün', '6. Next 30–90 days'));
+    R.filter(function (m) { return m.k === 'ms' && m.st !== 'done' && m.e && m.e <= tdAdd(t, 90); }).sort(function (a, b) { return a.e < b.e ? -1 : 1; }).forEach(function (m) { L.push('   • ' + (m.gate ? '◆ ' : '') + m.t + ' — ' + tdShort(m.e)); });
+    R.filter(function (m) { return m.k === 'my' && !m.ok && m.due && m.due <= tdAdd(t, 90); }).slice(0, 5).forEach(function (m) { L.push('   • ' + m.t + ' — ' + tdShort(m.due)); });
+    return L.join('\n');
+  }
+  function pgRepView(P) {
+    var pid = P.id;
+    return '<section class="sec lite"><div class="pgsec__h"><h3 class="mth">' + ic('file-text', 16) + T('Rəhbərlik üçün bir səhifəlik status', 'One-page status for leadership') + '</h3><div class="pgsec__a"><button type="button" class="btn btn--pri" data-pgcopy="st" data-pg="' + pid + '">' + ic('copy', 15) + T('Kopyala', 'Copy') + '</button><button type="button" class="btn" data-pgword="st" data-pg="' + pid + '">' + ic('file-down', 15) + 'Word</button><button type="button" class="btn" data-pgai="pgstatus" data-pg="' + pid + '">' + ic('sparkles', 15) + T('Asistent: redaktə et', 'Assistant: edit') + '</button></div></div><p class="tdxs__p">' + T('Reyestrlərdən avtomatik yığılır. «Qiymətləndirilməyib» olan heç nə yaşıl göstərilmir; elan səviyyəli iddialar fakt kimi yazılmır.', 'Built from the registers. Nothing “not assessed” is shown green; announced-only claims are not written as facts.') + '</p><pre class="pgpre">' + esc(pgStatus(P)) + '</pre></section>' +
+      '<section class="sec lite"><div class="pgsec__h"><h3 class="mth">' + ic('file-spreadsheet', 16) + T('İxrac', 'Export') + '</h3></div><p class="tdxs__p">' + T('Excel: hər reyestr ayrı vərəqdə (iş axınları, suallar, iddialar, öhdəliklər, qərarlar, RAID, asılılıqlar, plan, meyarlar, KPI, tərəflər, xidmətlər, infrastruktur, sənədlər, 30/60/90, diqqət). Word: status və SC paketi.', 'Excel: each register on its own sheet. Word: the status and the SC pack.') + '</p><div class="tdxs__a"><button type="button" class="btn btn--pri" data-pgxls="' + pid + '">' + ic('file-spreadsheet', 15) + T('Excel faylı', 'Excel file') + '</button><button type="button" class="btn" data-pgword="st" data-pg="' + pid + '">' + ic('file-down', 15) + T('Status (Word)', 'Status (Word)') + '</button><button type="button" class="btn" data-pgword="sc" data-pg="' + pid + '">' + ic('file-down', 15) + T('SC paketi (Word)', 'SC pack (Word)') + '</button></div></section>' +
+      '<section class="sec lite"><div class="pgsec__h"><h3 class="mth">' + ic('sparkles', 16) + T('Asistent', 'Assistant') + '</h3></div><p class="tdxs__p">' + T('Asistent yalnız təklif edir; hər təklifi düzəldib təsdiqləyirsiniz. Sənəddən oxuma yalnız sənədi özünüz əlavə edəndə olur.', 'The assistant only proposes; you edit and approve each proposal. It reads a document only when you attach one.') + '</p><div class="tdxs__a">' +
+        '<button type="button" class="btn" data-pgai="pgdoc" data-pg="' + pid + '">' + ic('upload', 15) + T('Sənəddən reyestrə (memorandum, protokol…)', 'From a document to the registers (memorandum, minutes…)') + '</button><button type="button" class="btn" data-pgai="pgwatch" data-pg="' + pid + '">' + ic('radar', 15) + T('Həftəlik diqqət şərhi', 'Weekly attention note') + '</button><button type="button" class="btn" data-pgai="pgsc" data-pg="' + pid + '">' + ic('landmark', 15) + T('SC paketinin layihəsi', 'Draft the SC pack') + '</button></div></section>' +
+      '<section class="sec lite"><div class="pgsec__h"><h3 class="mth">' + ic('scale', 16) + T('Hüquqi baza və lüğət', 'Legal base and glossary') + '</h3></div>' + pgActsLinks() + '</section>';
+  }
+  function pgDownload(name, mime, text) { var b = new Blob(['﻿' + text], { type: mime }), a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = name; document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500); }
+  function pgFileName(P, ext) { return (P.lab || P.t).replace(/[^\wəöüğşçıİƏÖÜĞŞÇ\- ]+/g, '').replace(/\s+/g, '-') + '-' + today() + '.' + ext; }
+  function pgWord(P, kind) {
+    var txt = kind === 'sc' ? pgScPack(P) : pgStatus(P), title = (kind === 'sc' ? 'Steering Committee — ' : '') + P.t;
+    var body = txt.split('\n').map(function (l) { var s = esc(l.trim()); if (!s) return ''; if (/^\d\. |^[A-ZƏÜÖĞŞÇİ0-9 .—]+$/.test(l.trim()) && l.trim().length < 60) return '<h2>' + s + '</h2>'; if (/^(•|–|\[)/.test(l.trim())) return '<p class="li">' + s + '</p>'; return '<p>' + s + '</p>'; }).join('');
+    pgDownload(pgFileName(P, 'doc').replace('.doc', kind === 'sc' ? '-SC.doc' : '-status.doc'), 'application/msword', '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><title>' + esc(title) + '</title><style>body{font-family:Calibri,Arial,sans-serif;font-size:11pt}h1{font-size:16pt;color:#0c1230}h2{font-size:12pt;color:#2a5cff;margin:14pt 0 4pt}p{margin:2pt 0}p.li{margin-left:14pt}</style></head><body><h1>' + esc(title) + '</h1>' + body + '</body></html>');
+  }
+  function pgXls(P) {
+    var pid = P.id, x = function (s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); };
+    var sheet = function (name, head, rows) { return '<Worksheet ss:Name="' + x(name.slice(0, 30)) + '"><Table>' + '<Row>' + head.map(function (h) { return '<Cell ss:StyleID="h"><Data ss:Type="String">' + x(h) + '</Data></Cell>'; }).join('') + '</Row>' + rows.map(function (r) { return '<Row>' + r.map(function (c) { var n = typeof c === 'number'; return '<Cell><Data ss:Type="' + (n ? 'Number' : 'String') + '">' + x(c) + '</Data></Cell>'; }).join('') + '</Row>'; }).join('') + '</Table></Worksheet>'; };
+    var val = function (r, f) { var v = r[f[0]]; if (f[3] === 'sel') return pgOptName(f[4], v); if (f[3] === 'ws') return pgWsName(pid, v); if (f[3] === 'chk') return v ? T('bəli', 'yes') : ''; if (f[3] === 'msdep') return v ? (pgGet(v) || {}).t || '' : ''; if (f[3] === 'num' && v !== '' && v != null && !isNaN(+v)) return +v; return v == null ? '' : v; };
+    var out = '';
+    ['ws', 'q', 'claim', 'ob', 'dec', 'raid', 'dep', 'ms', 'gc', 'kpi', 'sh', 'svc', 'inf', 'doc', 'my'].forEach(function (k) {
+      var reg = PG_REG[k], L = pgOf(pid, k); var head = reg.f.map(function (f) { return T(f[1], f[2]); }); if (k === 'raid') head.push(T('Bal', 'Score'));
+      out += sheet(T(reg.n[0], reg.n[1]), head, L.map(function (r) { var row = reg.f.map(function (f) { return val(r, f); }); if (k === 'raid') row.push(pgScore(r) || ''); return row; }));
+    });
+    out += sheet(T('Diqqət', 'Attention'), [T('Ciddilik', 'Severity'), T('Qayda', 'Rule'), T('Qeyd', 'Record'), T('Əlavə', 'Detail')], pgAttention(pid).map(function (a) { return [a.sev === 'r' ? T('kritik', 'critical') : a.sev === 'a' ? T('diqqət', 'attention') : T('məlumat', 'info'), T(PG_RULES[a.rule][0], PG_RULES[a.rule][1]), a.t, a.x]; }));
+    out += sheet(T('Mandat', 'Mandate'), [T('Sahə', 'Field'), T('Dəyər', 'Value')], PG_MANDATE.map(function (m) { return [T(m[1], m[2]), P[m[0]] || '']; }));
+    pgDownload(pgFileName(P, 'xls'), 'application/vnd.ms-excel', '<?xml version="1.0" encoding="UTF-8"?><?mso-application progid="Excel.Sheet"?><Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet" xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet"><Styles><Style ss:ID="h"><Font ss:Bold="1"/><Interior ss:Color="#E8ECFF" ss:Pattern="Solid"/></Style></Styles>' + out + '</Workbook>');
+  }
+
+  /* the home tile and the meeting link */
+  function pgHomeTile() {
+    var L = pgProgs(); if (!L.length) return '';
+    return L.slice(0, 2).map(function (P) {
+      var c = pgAttCount(P.id), dec = pgOf(P.id, 'dec').filter(function (d) { return d.st === 'pend'; }).length, top = pgAttention(P.id).filter(function (x) { return x.sev !== 'g'; })[0];
+      return '<a class="bt bt--ink pghome" href="#pg-' + P.id + '"><span class="bt__lab">' + esc(P.lab || T('Proqram', 'Programme')) + '</span><b class="pghome__t">' + esc(P.t) + '</b><span class="pgcard__n"><span class="is-r">' + c.r + T(' kritik', ' critical') + '</span><span class="is-a">' + c.a + T(' diqqət', ' attention') + '</span><span>' + dec + T(' qərar', ' decisions') + '</span></span>' + (top ? '<small class="pghome__top">' + esc(top.t) + '</small>' : '') + '</a>';
+    }).join('');
+  }
+  function pgMeetSelect(m) {
+    var L = pgProgs(); if (!L.length) return '';
+    return '<label class="tdf"><span>' + T('Proqram', 'Programme') + '</span><select data-mtf="pg" data-id="' + m.id + '"><option value="">—</option>' + L.map(function (P) { return '<option value="' + P.id + '"' + (m.pg === P.id ? ' selected' : '') + '>' + esc(P.t) + '</option>'; }).join('') + '</select></label>' +
+      (m.pg ? '<label class="tdf"><span>' + T('Görüşün növü', 'Meeting type') + '</span><select data-mtf="kind" data-id="' + m.id + '"><option value="">—</option><option value="sc"' + (m.kind === 'sc' ? ' selected' : '') + '>Steering Committee</option><option value="wg"' + (m.kind === 'wg' ? ' selected' : '') + '>' + T('İşçi qrup', 'Working group') + '</option><option value="x"' + (m.kind === 'x' ? ' selected' : '') + '>' + T('Digər', 'Other') + '</option></select></label>' : '');
+  }
+  function pgSearchHits(words) {
+    var P = {}; pgProgs().forEach(function (p) { P[p.id] = p; });
+    return pgAll().filter(function (r) { if (r.k === 'prog' || !P[r.p]) return false; var f = fold([r.t, r.own, r.nx, r.note, r.ans, r.gap, r.act, r.opt, r.out].join(' ')); return words.every(function (w) { return f.indexOf(w) >= 0; }); }).slice(0, 10)
+      .map(function (r) { var reg = PG_REG[r.k] || { one: ['', ''] }; return '<button type="button" class="hit hit--td" data-pggo="' + r.p + '" data-tab="' + (r.k === 'ms' || r.k === 'gc' || r.k === 'my' ? 'plan' : 'reg') + '" data-reg="' + r.k + '" data-rid="' + r.id + '"><span class="hit__where">' + esc((P[r.p].lab || P[r.p].t) + ' · ' + T(reg.one[0], reg.one[1])) + '</span><span class="hit__title">' + esc(r.t) + '</span></button>'; });
+  }
+
+  /* ── events ── */
+  var pgTimers = {};
+  function pgOpen(pid, tab, reg, rid, filt) {
+    pgUi.rv = null; pgUi.tab = tab || pgUi.tab || 'cockpit'; if (reg && PG_REGS.indexOf(reg) >= 0) pgUi.reg = reg; pgUi.edit = rid || ''; pgUi.ws = ''; pgUi.cell = ''; pgUi.filt = filt || ''; pgUi.all = rid ? true : false;
+    go('pg-' + pid, function () { var el = rid && document.getElementById('pgr-' + rid) || rid && document.querySelector('[data-pged="' + rid + '"]'); if (el) el.scrollIntoView({ block: 'center' }); });
+  }
+  function pgSetField(id, k, v) {
+    var r = pgGet(id); if (!r) return;
+    var p = {}; p[k] = v;
+    if (r.k === 'kpi' && k === 'val') { p.at = today(); p.hist = (r.hist || []).filter(function (h) { return h.d !== today(); }).concat([{ d: today(), v: v }]); }
+    if (r.k === 'dec' && k === 'st' && v === 'made' && !r.made) p.made = today();
+    if (r.k === 'ms' && k === 'pct' && +v >= 100 && r.st !== 'done') p.st = 'done';
+    if (r.k === 'ms' && k === 'st' && v === 'done') p.pct = 100;
+    if (r.k === 'ms' && k === 'pct' && +v > 0 && (!r.st || r.st === 'na' || r.st === 'plan')) p.st = 'go';
+    pgPatch(id, p);
+  }
+  document.addEventListener('input', function (ev) {
+    var el = ev.target; if (!(el instanceof Element)) return;
+    var id = el.getAttribute('data-id'); if (!id) return;
+    var k = el.getAttribute('data-pgf') || el.getAttribute('data-pgpf'); if (!k || el.type === 'checkbox' || el.tagName === 'SELECT' || el.type === 'date') return;
+    clearTimeout(pgTimers[id + k]); var v = el.value; pgTimers[id + k] = setTimeout(function () { if (el.getAttribute('data-pgf')) pgSetField(id, k, v); else pgPatch(id, (function () { var o = {}; o[k] = v; return o; })()); }, 450);
+  });
+  document.addEventListener('change', function (ev) {
+    var el = ev.target; if (!(el instanceof Element)) return;
+    if (el.matches('[data-pgwsf]')) { pgUi.ws = el.value; paint({ keepScroll: true }); return; }
+    if (el.matches('[data-pgchk]')) { pgPatch(el.getAttribute('data-pgchk'), { ok: el.checked }); paint({ keepScroll: true }); return; }
+    var id = el.getAttribute('data-id'), k = el.getAttribute('data-pgf'), kp = el.getAttribute('data-pgpf'); if (!id || (!k && !kp)) return;
+    clearTimeout(pgTimers[id + (k || kp)]);
+    var v = el.type === 'checkbox' ? el.checked : el.value;
+    if (k) pgSetField(id, k, v); else { var o = {}; o[kp] = v; pgPatch(id, o); }
+    if (el.tagName === 'SELECT' || el.type === 'date' || el.type === 'checkbox' || el.type === 'number') paint({ keepScroll: true });
+  });
+  document.addEventListener('submit', function (ev) {
+    var f = ev.target; if (!f || f.id !== 'pg-new') return; ev.preventDefault();
+    var fd = {}; ['t', 'lab', 'org', 'start'].forEach(function (k) { var i = f.querySelector('[name="' + k + '"]'); fd[k] = i ? i.value.trim() : ''; }); if (!fd.t) return;
+    var P = pgCreate(fd); pgUi.tab = 'cockpit'; toast(T('Proqram yaradıldı — şablon hazırdır.', 'Programme created from the template.')); go('pg-' + P.id);
+  });
+  document.addEventListener('click', function (ev) {
+    var t = ev.target; if (!(t instanceof Element)) return;
+    var b, r, pid;
+    if ((b = t.closest('[data-gopg]'))) { ev.preventDefault(); ev.stopPropagation(); var PL = pgProgs().filter(function (q) { return pgAttCount(q.id).r; }); if (PL.length === 1) pgOpen(PL[0].id, 'att'); else go('proqram'); return; }
+    if ((b = t.closest('[data-pggo]'))) { ev.preventDefault(); ev.stopImmediatePropagation(); document.body.classList.remove('searching'); var si = document.getElementById('q'); if (si) si.value = ''; pgOpen(b.dataset.pggo, b.dataset.tab, b.dataset.reg, b.dataset.rid, b.dataset.filt); return; }
+    if ((b = t.closest('[data-pgtab]'))) { pgUi.tab = b.dataset.pgtab; pgUi.edit = ''; pgUi.ws = ''; pgUi.filt = ''; pgUi.cell = ''; if (b.hasAttribute('data-pgrvend')) pgEndReview(b.dataset.pgrvend); paint({ keepScroll: true }); return; }
+    if ((b = t.closest('[data-pgreg]'))) { pgUi.reg = b.dataset.pgreg; pgUi.edit = ''; pgUi.ws = ''; pgUi.filt = ''; pgUi.cell = ''; pgUi.all = false; paint({ keepScroll: true }); return; }
+    if ((b = t.closest('[data-pged]'))) { var id = b.dataset.pged, rr = pgGet(id); if (rr && rr.k === 'ms' && pgUi.tab !== 'plan' && pgUi.tab !== 'reg') pgUi.tab = 'plan'; if (rr && rr.k === 'sh' && pgUi.tab === 'reg') pgUi.reg = 'sh'; pgUi.edit = pgUi.edit === id ? '' : id; paint({ keepScroll: true }); var e2 = document.getElementById('pgr-' + id); if (e2 && pgUi.edit && !t.closest('.pgr')) e2.scrollIntoView({ block: 'center' }); return; }
+    if ((b = t.closest('[data-pgdone]'))) { pgUi.edit = ''; paint({ keepScroll: true }); return; }
+    if ((b = t.closest('[data-pgall]'))) { pgUi.all = !pgUi.all; paint({ keepScroll: true }); return; }
+    if (t.closest('[data-pgfiltx]')) { pgUi.filt = ''; pgUi.cell = ''; paint({ keepScroll: true }); return; }
+    if ((b = t.closest('[data-pgcell]'))) { var key = b.dataset.pgcell; pgUi.cell = pgUi.cell === key ? '' : key; if (pgUi.tab !== 'reg' || pgUi.reg !== 'raid') { pgUi.tab = 'reg'; pgUi.reg = 'raid'; } pgUi.all = true; paint({ keepScroll: true }); return; }
+    if ((b = t.closest('[data-pggrp]'))) { var g = b.dataset.pggrp; pgUi.grp[g] = !(b.getAttribute('aria-expanded') === 'true'); paint({ keepScroll: true }); return; }
+    if ((b = t.closest('[data-pgadd]'))) {
+      pid = b.dataset.pg; var k = b.dataset.pgadd, reg = PG_REG[k], o = { k: k, p: pid, t: '' };
+      if (reg.st && PG_OPT[reg.st]) o[reg.st === 'lvl' ? 'lvl' : reg.st === 'rag' ? 'rag' : 'st'] = PG_OPT[reg.st][0][0];
+      if (k === 'raid') { o.rt = 'R'; o.st = 'open'; } if (k === 'gc') { o.ph = b.dataset.ph || '1'; o.ok = false; } if (k === 'ms') { o.ph = (pgProgOf(pid) || {}).phase || '1'; o.st = 'plan'; o.s = today(); o.e = tdAdd(today(), 14); o.pct = 0; }
+      if (k === 'ws') o.no = pgOf(pid, 'ws').length + 1; if (k === 'kpi') { o.grp = 'build'; o.freq = '30'; } if (k === 'my') { o.per = '30'; o.ok = false; } if (k === 'doc') o.dk = 'doc'; if (k === 'svc') o.stage = '1'; if (k === 'sh') o.freq = '30'; if (k === 'q') o.sec = T('Əlavə suallar', 'Extra questions');
+      if (pgUi.ws && k !== 'ws') o.ws = pgUi.ws;
+      pgUi.rv = null; var nr = pgAdd([o])[0]; pgUi.edit = nr.id; pgUi.all = true; if (k !== 'ms' && k !== 'gc' && k !== 'my' && pgUi.tab !== 'reg') { pgUi.tab = 'reg'; pgUi.reg = k; }
+      paint({ keepScroll: true }); setTimeout(function () { var i = document.querySelector('#pgr-' + nr.id + ' [data-pgf="t"], .gnt__ed [data-pgf="t"], .pggc__ed [data-pgf="t"]'); if (i) { i.focus(); i.scrollIntoView({ block: 'center' }); } }, 40); return;
+    }
+    if ((b = t.closest('[data-pgdel]'))) { r = pgGet(b.dataset.pgdel); if (!r) return; tdUndoable(T('Silindi: ', 'Deleted: ') + (r.t || ''), function () { pgRemove([r.id]); pgUi.edit = ''; }, ['pg']); paint({ keepScroll: true }); return; }
+    if ((b = t.closest('[data-pgtask]'))) {
+      r = pgGet(b.dataset.pgtask); if (!r) return; var P = pgProgOf(r.p) || {};
+      var v = window.prompt(T('Tapşırıq (məs. «Anna: memorandumu göndər cümə»):', 'Task (e.g. “Anna: send the memorandum Friday”):'), (r.k === 'q' ? T('Cavab al: ', 'Get an answer: ') : r.k === 'dec' ? T('Qərarı hazırla: ', 'Prepare the decision: ') : '') + (r.nx || r.act || r.t || '')); if (!v || !v.trim()) return;
+      var o2 = (tdParseNotes('- ' + v.trim())[0]) || tdParseQuick(v.trim()), c2 = {}; Object.keys(o2).forEach(function (kk) { if (kk !== 'on') c2[kk] = o2[kk]; });
+      c2.pg = r.p; c2.pgr = r.id; if (!c2.cat) c2.cat = P.lab || P.t || ''; if (!c2.due && pgDue(r) && pgDue(r) >= today()) c2.due = pgDue(r);
+      tdCreate(c2); toast(T('İş əlavə olundu və qeydə bağlandı.', 'Task added and linked.')); paint({ keepScroll: true }); return;
+    }
+    if ((b = t.closest('[data-pgmet]'))) { pgPatch(b.dataset.pgmet, { last: today() }); toast(T('Son əlaqə: bu gün.', 'Last contact: today.')); paint({ keepScroll: true }); return; }
+    if ((b = t.closest('[data-pgdecide]'))) { r = pgGet(b.dataset.pgdecide); if (!r) return; var out = window.prompt(T('Qərar nə oldu?', 'What was decided?'), r.out || ''); if (out == null) return; pgPatch(r.id, { st: 'made', made: today(), out: out }); paint({ keepScroll: true }); return; }
+    if ((b = t.closest('[data-pgmtdec]'))) { var kk2 = b.dataset.pgmtdec.split(':'), m = typeof mtGet === 'function' ? mtGet(kk2[0]) : null; if (!m) return; var d = (m.dec || [])[+kk2[1]]; if (!d) return; pgAdd([{ k: 'dec', p: b.dataset.pg, t: d.t, st: 'made', made: m.d, out: d.t, src: T('Görüş: ', 'Meeting: ') + m.t + ' · ' + tdShort(m.d), mt: b.dataset.pgmtdec, by: m.kind === 'sc' ? 'Steering Committee' : '' }]); toast(T('Qərar loga əlavə olundu.', 'Decision added to the log.')); paint({ keepScroll: true }); return; }
+    if ((b = t.closest('[data-pgbase]'))) { var n = 0, L = pgAll(); L.forEach(function (x) { if (x.p === b.dataset.pgbase && x.k === 'ms' && x.s && x.e && !x.bs) { x.bs = x.s; x.be = x.e; x.u = Date.now(); n++; } }); pgSave(L); toast(n + T(' elementin bazası təsbit olundu.', ' items baselined.')); paint({ keepScroll: true }); return; }
+    if ((b = t.closest('[data-pgmeet]'))) {
+      P = pgProgOf(b.dataset.pg); if (!P || typeof mtCreate !== 'function') return; var kind = b.dataset.pgmeet, M = pgMeets(P.id).filter(function (q) { return q.kind === kind; }), last = M[M.length - 1];
+      var d0 = last && last.d >= today() ? tdAdd(last.d, +(kind === 'sc' ? P.sc : P.wg) || 7) : kind === 'sc' ? tdAdd(today(), 7) : tdAdd(today(), (8 - tdDow()) % 7 || 7);
+      var mm = mtCreate({ t: (kind === 'sc' ? 'Steering Committee · ' : T('İşçi qrup · ', 'Working group · ')) + (P.lab || P.t), d: d0, tm: kind === 'sc' ? '15:00' : '10:00', ag: pgAgenda(P, kind), rep: kind === 'wg' ? String(P.wg || 7) : String(P.sc || 30) === '30' ? '30' : '' });
+      mtPatch(mm.id, { pg: P.id, kind: kind, cat: P.lab || '' }); toast(T('Görüş yaradıldı, gündəlik hazırdır.', 'Meeting created with its agenda.')); location.hash = '#g-' + mm.id; return;
+    }
+    if ((b = t.closest('[data-pgcopy]'))) { P = pgProgOf(b.dataset.pg); if (P) copyText(b.dataset.pgcopy === 'sc' ? pgScPack(P) : pgStatus(P), T('Kopyalandı.', 'Copied.')); return; }
+    if ((b = t.closest('[data-pgword]'))) { P = pgProgOf(b.dataset.pg); if (P) pgWord(P, b.dataset.pgword); return; }
+    if ((b = t.closest('[data-pgxls]'))) { P = pgProgOf(b.dataset.pgxls); if (P) pgXls(P); return; }
+    if ((b = t.closest('[data-pgsearch]'))) { var s = document.getElementById('q'); if (s) { s.value = b.dataset.pgsearch; s.dispatchEvent(new Event('input', { bubbles: true })); s.focus(); } return; }
+    if ((b = t.closest('[data-pgai]'))) {
+      P = pgProgOf(b.dataset.pg); if (!P || typeof aiUi === 'undefined') return; var kd = b.dataset.pgai;
+      var txt = { pgdoc: T('[proqram: ', '[programme: ') + P.t + ' · ' + P.id + T('] Əlavə etdiyim sənəddən öhdəlikləri, iddiaları (elan/variant/təsdiq), qərarları, riskləri və cari vəziyyət suallarının cavablarını çıxar.', '] From the attached document, extract obligations, claims, decisions, risks and answers to the current-state questions.'),
+        pgwatch: T('[proqram: ', '[programme: ') + P.t + ' · ' + P.id + T('] Bu həftənin diqqət siyahısına bax: nəyi gözdən qaçırıram, hansı 3 məsələ bu həftə həll olunmalıdır?', '] Look at this week’s attention list: what am I missing, which 3 issues must be solved this week?'),
+        pgsc: T('[proqram: ', '[programme: ') + P.t + ' · ' + P.id + T('] Növbəti Steering Committee üçün paketin layihəsini hazırla: gündəlik, qərar üçün məsələlər (variantlar və tövsiyə ilə), risklər, keçid qərarına hazırlıq.', '] Draft the next Steering Committee pack: agenda, items for decision (with options and a recommendation), risks, gate readiness.'),
+        pgstatus: T('[proqram: ', '[programme: ') + P.t + ' · ' + P.id + T('] Rəhbərlik üçün bir səhifəlik statusu redaktə et (6 bölmə). Təsdiqlənməyən iddiaları fakt kimi yazma.', '] Edit the one-page status for leadership (6 sections). Do not state unconfirmed claims as facts.') }[kd];
+      aiUi.kind = kd === 'pgstatus' ? 'pgwatch' : kd; aiUi.draft = txt; go('asistent', function () { var ta = document.getElementById('ai-text'); if (ta) { ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length); } }); return;
+    }
+    if ((b = t.closest('[data-pgrv]'))) { pid = b.dataset.pgrv; pgUi.rv = { pid: pid, list: pgAttention(pid).filter(function (x) { return x.sev !== 'g' && x.k !== 'review'; }), i: 0 }; pgUi.edit = ''; if (current !== 'pg-' + pid) go('pg-' + pid); else paint(); return; }
+    if ((b = t.closest('[data-pgrvstep]'))) { if (!pgUi.rv) return; pgUi.rv.i = Math.max(0, pgUi.rv.i + +b.dataset.pgrvstep); paint(); return; }
+    if (t.closest('[data-pgrvx]')) { pgUi.rv = null; paint(); return; }
+    if ((b = t.closest('[data-pgrvend]'))) { pgEndReview(b.dataset.pgrvend); paint(); return; }
+  });
+  function pgEndReview(pid) {
+    var P = pgProgOf(pid); pgUi.rv = null; if (!P) return;
+    var c = pgAttCount(pid), h = (P.hist || []).filter(function (x) { return x.d !== today(); }).concat([{ d: today(), r: c.r, a: c.a, g: c.g }]).slice(-26);
+    pgPatch(pid, { rvAt: today(), hist: h }); toast(T('Həftəlik baxış qeyd olundu.', 'Weekly review saved.'));
+  }
+  window.__pg = { create: pgCreate, all: pgAll, att: pgAttention, status: pgStatus, sc: pgScPack, tpl: pgTemplate };
 
 
   /* ── routing + paint ────────────────────────────────── */
@@ -7335,16 +8304,17 @@ h1,h2,h3,.phead h1,.today h1{letter-spacing:-.025em}
     go('home', function () { var i = document.getElementById('td-new'); if (i) { i.scrollIntoView({ block: 'center' }); i.focus(); } });
   });
   function paintRail() {
-    var act = current === 'gorusler' || isMeeting(current) ? 'gorusler' : current === 'asistent' || current === 'hesabat' ? 'home' : current === 'home' || current === 'tasks' || current === 'sync' ? current : (current === 'my' || current === 'charters' || isMeasure(current) || isCharter(current)) ? 'my' : 'library';
+    var act = current === 'gorusler' || isMeeting(current) ? 'gorusler' : current === 'asistent' || current === 'hesabat' ? 'home' : current === 'home' || current === 'tasks' || current === 'sync' ? current : (current === 'my' || current === 'charters' || current === 'proqram' || isMeasure(current) || isCharter(current) || (typeof isProg === 'function' && isProg(current))) ? 'my' : 'library';
     var main = [['home', 'house', T('Bu gün', 'Today')], ['tasks', 'list-checks', T('İşlər', 'Tasks')], ['gorusler', 'users', T('Görüşlər', 'Meetings')], ['my', 'folder-kanban', T('Portfel', 'Portfolio')], ['library', 'library', T('Kitabxana', 'Library')]];
     var more = [];
     var late = 0; try { late = tdStats(tdAll()).late || 0; } catch (e) { late = 0; }   // overdue tasks as a badge on «İşlər»
     var aiN = 0; try { aiN = aiNewN() + (aiRepNew() ? 1 : 0); } catch (e) { aiN = 0; }
+    var pgN = 0; try { pgN = pgAttTotal(); } catch (e) { pgN = 0; }
     var link = function (x, cls) {   // a number on the icon (collapsed menu, phone) and a worded pill next to the name
-      var n = x[0] === 'home' ? aiN : x[0] === 'tasks' ? late : 0, word = x[0] === 'home' ? n + T(' yeni', ' new') : n + T(' gecikir', ' overdue');
-      var tip = x[0] === 'home' ? T('Asistentin yeni təklifləri və hesabatı', 'New proposals and the report from the assistant') : T('Gecikən işlər — basın, «Gecikir» qrupu açılsın', 'Overdue tasks — click to open the «Overdue» group');
+      var n = x[0] === 'home' ? aiN : x[0] === 'tasks' ? late : x[0] === 'my' ? pgN : 0, word = x[0] === 'home' ? n + T(' yeni', ' new') : x[0] === 'my' ? n + T(' kritik', ' critical') : n + T(' gecikir', ' overdue');
+      var tip = x[0] === 'home' ? T('Asistentin yeni təklifləri və hesabatı', 'New proposals and the report from the assistant') : x[0] === 'my' ? T('Proqramlarda kritik siqnallar — basın, açılsın', 'Critical programme signals — click to open') : T('Gecikən işlər — basın, «Gecikir» qrupu açılsın', 'Overdue tasks — click to open the «Overdue» group');
       var bdg = n ? '<i class="side__badge' + (x[0] === 'home' ? ' side__badge--ai' : '') + '" aria-hidden="true">' + n + '</i>' : '';
-      var pill = n ? '<em class="side__pill' + (x[0] === 'home' ? ' side__pill--ai' : '') + '"' + (x[0] === 'tasks' ? ' data-golate' : '') + ' title="' + esc(tip) + '">' + esc(word) + '</em>' : '';
+      var pill = n ? '<em class="side__pill' + (x[0] === 'home' ? ' side__pill--ai' : '') + '"' + (x[0] === 'tasks' ? ' data-golate' : x[0] === 'my' ? ' data-gopg' : '') + ' title="' + esc(tip) + '">' + esc(word) + '</em>' : '';
       return '<a href="#' + x[0] + '"' + (cls ? ' class="' + cls + '"' : '') + (x[0] === act ? ' aria-current="page"' : '') + ' title="' + esc(x[2] + (n ? ' · ' + word : '')) + '"' + (n ? ' aria-label="' + esc(x[2] + ', ' + word) + '"' : '') + '><span class="side__ic">' + ic(x[1], 22) + bdg + '</span><span>' + esc(x[2]) + '</span>' + pill + '</a>';
     };
     var mini = document.documentElement.classList.contains('rail-min');
@@ -7377,6 +8347,8 @@ h1,h2,h3,.phead h1,.today h1{letter-spacing:-.025em}
     else if (current === 'hesabat') html = hesabatView();
     else if (current === 'gorusler') html = mtListView();
     else if (isMeeting(current)) html = mtView(current.slice(2));
+    else if (current === 'proqram') html = pgListView();
+    else if (isProg(current)) html = pgView(current.slice(3));
     else if (current === 'videos') html = videosView();
     else if (sections[current]) html = topicView(current);
     else html = pageView(current);
@@ -7386,7 +8358,7 @@ h1,h2,h3,.phead h1,.today h1{letter-spacing:-.025em}
     if (current === 'plantable') paintPlan();
     if (current === 'glossary') paintGlossary();
     if (current === 'quiz') paintQuiz();
-    var tl = current === 'home' ? '' : current === 'topics' ? T('13 həftə', '13 weeks') : isWeek(current) ? wLabel(isWeek(current)) : current === 'my' ? T('Portfelim', 'My portfolio') : current === 'charters' ? T('Charterlər', 'Charters') : isCharter(current) ? (chGet(current.slice(2)) || {}).name : isMeasure(current) ? current.slice(2) + ' · ' + T('Tədbir', 'Measure') : current === 'files' ? T('Fayllar', 'Files') : current === 'sync' ? T('Sinxron', 'Sync') : current === 'asistent' ? T('Asistent', 'Assistant') : current === 'hesabat' ? T('Hesabat paneli', 'Report dashboard') : current === 'gorusler' ? T('Görüşlər', 'Meetings') : isMeeting(current) ? (mtGet(current.slice(2)) || {}).t : current === 'videos' ? T('Videolar', 'Videos') : current === 'tasks' ? T('İşlər', 'Tasks') : current === 'learn' ? T('90 gün: işlər və suallar', '90 days: tasks and questions') : current === 'library' ? T('Kitabxana', 'Library') : current === 'area' ? T('Mənim sahəm', 'My area') : sections[current] ? tname(current) : (secMeta(current) || {}).title;
+    var tl = current === 'proqram' ? T('Proqramlar', 'Programmes') : isProg(current) ? (pgProgOf(current.slice(3)) || {}).t : current === 'home' ? '' : current === 'topics' ? T('13 həftə', '13 weeks') : isWeek(current) ? wLabel(isWeek(current)) : current === 'my' ? T('Portfelim', 'My portfolio') : current === 'charters' ? T('Charterlər', 'Charters') : isCharter(current) ? (chGet(current.slice(2)) || {}).name : isMeasure(current) ? current.slice(2) + ' · ' + T('Tədbir', 'Measure') : current === 'files' ? T('Fayllar', 'Files') : current === 'sync' ? T('Sinxron', 'Sync') : current === 'asistent' ? T('Asistent', 'Assistant') : current === 'hesabat' ? T('Hesabat paneli', 'Report dashboard') : current === 'gorusler' ? T('Görüşlər', 'Meetings') : isMeeting(current) ? (mtGet(current.slice(2)) || {}).t : current === 'videos' ? T('Videolar', 'Videos') : current === 'tasks' ? T('İşlər', 'Tasks') : current === 'learn' ? T('90 gün: işlər və suallar', '90 days: tasks and questions') : current === 'library' ? T('Kitabxana', 'Library') : current === 'area' ? T('Mənim sahəm', 'My area') : sections[current] ? tname(current) : (secMeta(current) || {}).title;
     document.title = (tl ? tl + ' · ' : '') + 'İRİA Bələdçisi';
     if (!opts.keepScroll) window.scrollTo(0, 0);
     Array.prototype.forEach.call(document.querySelectorAll('.gt__scroll'), function (g) { g.scrollLeft = Math.max(0, +g.dataset.today - g.clientWidth * 0.35); });
